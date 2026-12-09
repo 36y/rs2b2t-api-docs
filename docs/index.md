@@ -3,49 +3,54 @@ layout: home
 
 hero:
   name: rs2b2t
-  text: scripting API documentation
-  tagline: Independent, source-grounded documentation for the rs2b2t client API.
+  text: external scripting knowledge base
+  tagline: Revision 289 API reference, game data, mechanics, examples and AI resources — source-grounded and independently maintained.
   actions:
     - theme: brand
-      text: Get started
-      link: /guide/getting-started
+      text: Start learning
+      link: /guide/
     - theme: alt
       text: API reference
-      link: /api/
+      link: /api/reference/
     - theme: alt
-      text: Source on GitHub
-      link: https://github.com/rs2b2t/rs2b0t
+      text: Game database
+      link: /game/
 
 features:
-  - title: Based on rs2b2t source
-    details: The current rs2b2t source, ABI and external package are the authority; older/reference sites are comparison material, not the contract.
-  - title: External API vs client internals
-    details: Surfaces are classified so script authors can distinguish package exports, declaration drift, client-ABI capabilities, implementation details and pending changes.
-  - title: Runtime semantics included
-    details: Covers waits, action confirmation, scene readiness, bank readiness, navigation, loop cadence and watchdog behavior.
+  - title: Exact external API
+    details: Every public @rs2b0t/api export is generated from the official declaration and runtime boundary, with ABI-only internals explicitly excluded.
+  - title: Revision 289 data
+    details: Items, NPCs, world objects, shops, quests, resources and transport extracted from pinned Lost City Content revision 289.
+  - title: Beginner to advanced
+    details: A 20-step learning path, a TypeScript primer, reliable-script guidance and an original, type-checked cookbook.
+  - title: AI-ready
+    details: Modular llms*.txt files, AGENTS.md, machine-readable datasets and a starter prompt that forbids invented APIs and data.
+  - title: Source-grounded
+    details: Exact commit SHAs, per-record provenance, evidence labels and an automated upstream change report.
+  - title: Reproducible
+    details: One command fetches, extracts, generates, validates and builds. No paid services, database or AI inference.
 ---
 
-## What this site documents
+## Quick links
 
-This is independent developer documentation for the **rs2b2t client and scripting API**, whose source currently lives in the `rs2b2t/rs2b0t` repository.
+| I want to… | Go to |
+| --- | --- |
+| Write my first script | [Beginner learning path](/guide/) |
+| Look up a method signature | [Generated API reference](/api/reference/) |
+| Find an item, NPC or object ID | [Game database](/game/) |
+| Understand ticks and completion | [Game mechanics](/mechanics/) |
+| Copy a working example | [Script cookbook](/cookbook/) |
+| Ask an AI assistant | [AI starter prompt](/ai/starter-prompt) |
+| Fix a script | [Troubleshooting](/troubleshooting/) |
+| Regenerate the repository | [Developer resources](/contributing/) |
 
-rs2b2t is based on the rsb0t/rs2b0t lineage, but this documentation follows the current rs2b2t source rather than assuming another project's API remains identical.
+## Pinned sources
 
-The primary external scripting package in the current source is:
+| Source | Revision |
+| --- | --- |
+| rs2b2t/rs2b0t | `2fb49e8a` |
+| LostCityRS/Content | 289, `88f3a11a` |
+| LostCityRS/Engine-TS | 289, `ddd01b3f` |
+| LostCityRS/Server | `0b6a0cb7` |
 
-```ts
-import { ... } from '@rs2b0t/api';
-```
-
-The site uses the same boundary classifications throughout:
-
-- **Public external API** — runtime package export and external declaration agree.
-- **Runtime/declaration drift** — the current runtime and external TypeScript declaration disagree about a member, signature, type or other reachable behavior.
-- **Reachable implementation detail** — technically reachable through an exported runtime object/class, but intended for host plumbing or low-level implementation rather than ordinary scripts.
-- **Client ABI only** — installed on `globalThis.__rs2b0t` but not re-exported by `@rs2b0t/api`.
-- **Internal** — source-only implementation that does not cross the external package/ABI boundary.
-- **Pending** — proposed or unmerged external API.
-
-A declaration bug is recorded as an audit finding when the `.d.ts` promises something the runtime package shim does not actually export.
-
-The current rs2b2t source is the primary authority. The 2004bot API site is useful historical/reference material, but differences are resolved in favor of the current rs2b2t source and package boundary and are called out explicitly.
+Upstream Lost City data is not proof of live rs2b2t behaviour. Verify prices, spawns, quest state and timing in game.

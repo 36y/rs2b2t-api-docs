@@ -1,0 +1,1661 @@
+# rs2b2t original example scripts
+
+Evidence boundary: API signatures and game records are source-verified from the pinned public revisions. They are not tested against the live rs2b2t server. Upstream Lost City behaviour can differ from live behaviour.
+
+All examples compile under strict TypeScript against the official declaration and build as ESM with @rs2b0t/api external.
+
+
+## examples\advanced\navigation-banking-pattern.ts
+
+```ts
+// Advanced 4: reusable navigation + banking helpers.
+// Keep travel policy in one place so multiple scripts use the same rules.
+import {
+    Banking,
+    defineBot,
+    depositAllExcept,
+    Execution,
+    Game,
+    Inventory,
+    LoopingBot,
+    Tile,
+    Traversal
+} from '@rs2b0t/api';
+
+interface BankTripOptions {
+    keep: string[];
+    returnTo: Tile | null;
+    log: (message: string) => void;
+}
+
+async function runBankTrip(options: BankTripOptions): Promise<boolean> {
+    const opened = await Banking.bankNearest({
+        deposit: depositAllExcept(options.keep),
+        returnTo: options.returnTo ?? undefined,
+        log: options.log
+    });
+    if (!opened) options.log('bank trip did not open/complete');
+    return opened;
+}
+
+async function travelTo(tile: Tile, log: (message: string) => void): Promise<boolean> {
+    const ok = await Traversal.walkResilient(tile, {
+        radius: 3,
+        attempts: 3,
+        timeoutMs: 90000,
+        log
+    });
+    if (!ok) log(`could not reach ${tile.x},${tile.z}`);
+    return ok;
+}
+
+class ReusableBankingBot extends LoopingBot {
+    private anchor: Tile | null = null;
+    private banks = 0;
+
+    override async onStart(): Promise<void> {
+        await Execution.delayUntil(() => Game.ingame() && Game.sceneReady(), 0);
+        Traversal.preload();
+        const tile = Game.tile();
+        if (tile) this.anchor = new Tile(tile.x, tile.z, tile.level);
+        this.log('Reusable banking example started');
+    }
+
+    override recoveryAnchor(): Tile | null {
+        return this.anchor;
+    }
+
+    async loop(): Promise<number> {
+        if (!this.anchor) return 600;
+
+        if (!Inventory.isFull()) {
+            // Stand-in for gathering work. Travel back to the anchor.
+            await travelTo(this.anchor, message => this.log(message));
+            return 3000;
+        }
+
+        const ok = await runBankTrip({
+            keep: ['Bronze axe', 'Iron axe', 'Steel axe', 'Coins'],
+            returnTo: this.anchor,
+            log: message => this.log(message)
+        });
+
+        if (ok) {
+            this.banks++;
+            this.log(`bank trips completed: ${this.banks}`);
+        }
+
+        return 3000;
+    }
+}
+
+export default defineBot({
+    name: 'Reusable Banking Pattern',
+    description: 'Shows reusable bank-trip and travel helpers.',
+    version: '1.0.0',
+    category: 'Examples',
+    tags: ['advanced', 'navigation', 'banking'],
+    create: () => new ReusableBankingBot()
+});
+```
+
+
+## examples\advanced\recovery-retry.ts
+
+```ts
+// Advanced 3: retry and recovery helpers.
+// Small actions can fail because of timing, a closed door or a lost scene.
+// Retry a bounded number of times, and let the watchdog walk home if needed.
+import {
+    defineBot,
+    Execution,
+    Game,
+    LoopingBot,
+    Tile,
+    Traversal
+} from '@rs2b0t/api';
+
+async function withRetry<T>(
+    label: string,
+    attempts: number,
+    action: () => Promise<T>,
+    isSuccess: (value: T) => boolean,
+    log: (message: string) => void
+): Promise<T | null> {
+    let last: T | null = null;
+    for (let attempt = 1; attempt <= attempts; attempt++) {
+        try {
+            const value = await action();
+            last = value;
+            if (isSuccess(value)) return value;
+            log(`${label}: attempt ${attempt}/${attempts} did not succeed`);
+        } catch (error) {
+            log(`${label}: attempt ${attempt}/${attempts} threw ${String(error)}`);
+        }
+        await Execution.delayTicks(2);
+    }
+    return last;
+}
+
+class ResilientBot extends LoopingBot {
+    private home: Tile | null = null;
+    private failures = 0;
+
+    override async onStart(): Promise<void> {
+        await Execution.delayUntil(() => Game.ingame() && Game.sceneReady(), 0);
+        const tile = Game.tile();
+        if (tile) this.home = new Tile(tile.x, tile.z, tile.level);
+        this.log('Resilient bot started');
+    }
+
+    override recoveryAnchor(): Tile | null {
+        return this.home;
+    }
+
+    async loop(): Promise<number> {
+        if (!this.home) return 600;
+
+        const ok = await withRetry(
+            'walk home',
+            3,
+            () => Traversal.walkTo(this.home as Tile, { radius: 3, timeoutMs: 30000 }),
+            value => value === true,
+            message => this.log(message)
+        );
+
+        if (ok) {
+            this.failures = 0;
+            return 3000;
+        }
+
+        this.failures++;
+        this.log(`walk failed ${this.failures} times`);
+
+        if (this.failures >= 3) {
+            // Last resort: a resilient walk with retries and scene bridging.
+            await Traversal.walkResilient(this.home, {
+                radius: 3,
+                attempts: 2,
+                timeoutMs: 60000,
+                log: message => this.log(message)
+            });
+            this.failures = 0;
+        }
+
+        return 3000;
+    }
+}
+
+export default defineBot({
+    name: 'Resilient Retry Bot',
+    description: 'Demonstrates bounded retries and watchdog recovery anchors.',
+    version: '1.0.0',
+    category: 'Examples',
+    tags: ['advanced', 'recovery', 'retry'],
+    create: () => new ResilientBot()
+});
+```
+
+
+## examples\advanced\state-machine.ts
+
+```ts
+// Advanced 1: a small explicit state machine.
+// The state is a single value; every loop handles exactly one state and then
+// returns. This keeps long-running scripts easy to reason about.
+import {
+    Banking,
+    defineBot,
+    depositAllExcept,
+    Execution,
+    Game,
+    Inventory,
+    LoopingBot,
+    Locs,
+    Tile,
+    Traversal
+} from '@rs2b0t/api';
+
+type State = 'chopping' | 'banking' | 'recovering';
+
+class StateMachineWoodcutter extends LoopingBot {
+    private state: State = 'chopping';
+    private anchor: Tile | null = null;
+
+    override async onStart(): Promise<void> {
+        await Execution.delayUntil(() => Game.ingame() && Game.sceneReady(), 0);
+        const here = Game.tile();
+        if (here) this.anchor = new Tile(here.x, here.z, here.level);
+        this.log('State machine started in state=chopping');
+    }
+
+    override recoveryAnchor(): Tile | null {
+        return this.anchor;
+    }
+
+    async loop(): Promise<void> {
+        switch (this.state) {
+            case 'chopping':
+                await this.chop();
+                return;
+            case 'banking':
+                await this.bank();
+                return;
+            case 'recovering':
+                await this.recover();
+                return;
+        }
+    }
+
+    private transition(next: State): void {
+        if (this.state === next) return;
+        this.log(`state ${this.state} -> ${next}`);
+        this.state = next;
+    }
+
+    private async chop(): Promise<void> {
+        if (Inventory.isFull()) {
+            this.transition('banking');
+            return;
+        }
+
+        const tree = Locs.query()
+            .name('Tree', 'Oak', 'Willow', 'Yew')
+            .action('Chop down')
+            .within(14)
+            .nearest();
+
+        if (!tree) {
+            this.transition('recovering');
+            return;
+        }
+
+        if (tree.distance() > 1) {
+            await Traversal.walkTo(tree.tile(), { radius: 1, timeoutMs: 15000 });
+            return;
+        }
+
+        const before = Inventory.count('Logs');
+        await tree.interact('Chop down');
+        const gotLogs = await Execution.delayUntil(() => Inventory.count('Logs') > before, 8000);
+        if (!gotLogs) this.log('No logs yet; staying in chopping');
+    }
+
+    private async bank(): Promise<void> {
+        const ok = await Banking.bankNearest({
+            deposit: depositAllExcept(['Bronze axe', 'Iron axe', 'Steel axe']),
+            returnTo: this.anchor ?? undefined,
+            log: message => this.log(message)
+        });
+
+        if (ok) this.transition('recovering');
+        else this.log('Bank failed; staying in banking');
+    }
+
+    private async recover(): Promise<void> {
+        if (this.anchor) {
+            const reached = await Traversal.walkTo(this.anchor, { radius: 4, timeoutMs: 30000 });
+            if (!reached) {
+                await Execution.delayTicks(5);
+                return;
+            }
+        }
+        this.transition('chopping');
+    }
+}
+
+export default defineBot({
+    name: 'State Machine Woodcutter',
+    description: 'A compact chopping/banking/recovery state machine.',
+    version: '1.0.0',
+    category: 'Woodcutting',
+    tags: ['advanced', 'state-machine', 'woodcutting'],
+    create: () => new StateMachineWoodcutter()
+});
+```
+
+
+## examples\advanced\statistics-tracking.ts
+
+```ts
+// Advanced 5: generic script statistics with events and a paint overlay.
+import {
+    defineBot,
+    Execution,
+    Game,
+    LoopingBot
+} from '@rs2b0t/api';
+
+interface Stats {
+    startedAt: number;
+    xpBySkill: Map<string, number>;
+    inventoryChanges: number;
+    levels: number;
+}
+
+class StatsBot extends LoopingBot {
+    private stats: Stats = {
+        startedAt: Date.now(),
+        xpBySkill: new Map(),
+        inventoryChanges: 0,
+        levels: 0
+    };
+
+    override async onStart(): Promise<void> {
+        await Execution.delayUntil(() => Game.ingame(), 0);
+
+        this.on('skill.xp', event => {
+            const current = this.stats.xpBySkill.get(event.name) ?? 0;
+            this.stats.xpBySkill.set(event.name, current + event.delta);
+        });
+
+        this.on('skill.level', () => {
+            this.stats.levels++;
+        });
+
+        this.on('inventory.changed', () => {
+            this.stats.inventoryChanges++;
+        });
+
+        this.log('Statistics example started');
+    }
+
+    async loop(): Promise<number> {
+        return 600;
+    }
+
+    override onPaint(ctx: CanvasRenderingContext2D): void {
+        const minutes = Math.max(1, (Date.now() - this.stats.startedAt) / 60000);
+        const lines = ['Statistics Example', `runtime ${minutes.toFixed(1)}m`];
+
+        for (const [skill, xp] of this.stats.xpBySkill) {
+            lines.push(`${skill}: ${xp} xp (${Math.round(xp / minutes)}/min)`);
+        }
+
+        lines.push(`levels ${this.stats.levels} | inv changes ${this.stats.inventoryChanges}`);
+
+        ctx.font = '12px monospace';
+        ctx.textBaseline = 'top';
+        const width = Math.max(...lines.map(line => ctx.measureText(line).width)) + 16;
+        const height = lines.length * 16 + 12;
+
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.68)';
+        ctx.fillRect(8, 8, width, height);
+        ctx.fillStyle = '#93c5fd';
+        lines.forEach((line, index) => ctx.fillText(line, 16, 14 + index * 16));
+    }
+
+    override onStop(): void {
+        const total = [...this.stats.xpBySkill.values()].reduce((sum, xp) => sum + xp, 0);
+        this.log(`Stopped with ${total} total xp and ${this.stats.levels} level-ups`);
+    }
+}
+
+export default defineBot({
+    name: 'Statistics Tracking',
+    description: 'Tracks XP, level-ups and inventory changes for the overlay.',
+    version: '1.0.0',
+    category: 'Examples',
+    tags: ['advanced', 'statistics', 'paint'],
+    create: () => new StatsBot()
+});
+```
+
+
+## examples\advanced\task-bot.ts
+
+```ts
+// Advanced 2: task-based architecture with TaskBot.
+// The first task whose validate() is true runs; put urgent tasks first.
+import {
+    defineBot,
+    Execution,
+    Game,
+    GroundItems,
+    Inventory,
+    Npcs,
+    TaskBot,
+    Traversal,
+    type Task
+} from '@rs2b0t/api';
+
+class ChickenTaskBot extends TaskBot {
+    override onStart(): void {
+        const buryBones: Task = {
+            label: 'bury bones',
+            validate: () => Inventory.contains('Bones'),
+            execute: async () => {
+                const bones = Inventory.first('Bones');
+                if (!bones) return;
+                const before = Inventory.count('Bones');
+                await bones.interact('Bury');
+                await Execution.delayUntil(() => Inventory.count('Bones') < before, 3000);
+            }
+        };
+
+        const lootBones: Task = {
+            label: 'loot bones',
+            validate: () => !Inventory.isFull() && GroundItems.query().name('Bones').within(8).exists(),
+            execute: async () => {
+                const bones = GroundItems.query().name('Bones').within(8).nearest();
+                if (!bones) return;
+                const before = Inventory.count('Bones');
+                await bones.interact('Take');
+                await Execution.delayUntil(() => Inventory.count('Bones') > before, 5000);
+            }
+        };
+
+        const attackChicken: Task = {
+            label: 'attack chicken',
+            validate: () => !Game.inCombat() && Npcs.query().name('Chicken').action('Attack').within(10).exists(),
+            execute: async () => {
+                const chicken = Npcs.query().name('Chicken').action('Attack').within(10).nearest();
+                if (!chicken) return;
+                if (chicken.distance() > 1) {
+                    await Traversal.walkTo(chicken.tile(), { radius: 1, timeoutMs: 10000 });
+                    return;
+                }
+                await chicken.interact('Attack');
+                await Execution.delayTicks(2);
+            }
+        };
+
+        this.add(buryBones, lootBones, attackChicken);
+    }
+
+}
+
+export default defineBot({
+    name: 'Chicken Task Bot',
+    description: 'TaskBot example that buries, loots and attacks in priority order.',
+    version: '1.0.0',
+    category: 'Combat',
+    tags: ['advanced', 'taskbot', 'combat'],
+    create: () => new ChickenTaskBot()
+});
+```
+
+
+## examples\beginner\basic-fisher.ts
+
+```ts
+// Beginner 4: fish at a nearby fishing spot and drop the catch.
+import {
+    defineBot,
+    Execution,
+    Game,
+    Inventory,
+    LoopingBot,
+    Npcs,
+    Traversal
+} from '@rs2b0t/api';
+
+const FISH_NAMES = [
+    'Raw shrimps', 'Raw anchovies', 'Raw sardine', 'Raw herring',
+    'Raw trout', 'Raw salmon', 'Raw pike', 'Raw tuna', 'Raw lobster',
+    'Raw swordfish', 'Raw shark'
+];
+
+class BasicFisher extends LoopingBot {
+    override async onStart(): Promise<void> {
+        await Execution.delayUntil(() => Game.ingame() && Game.sceneReady(), 0);
+        this.log('Basic fisher started');
+    }
+
+    async loop(): Promise<void> {
+        for (const name of FISH_NAMES) {
+            const fish = Inventory.first(name);
+            if (fish) {
+                const before = Inventory.count(name);
+                await fish.interact('Drop');
+                await Execution.delayUntil(() => Inventory.count(name) < before, 3000);
+                return;
+            }
+        }
+
+        const spot = Npcs.query()
+            .name('Fishing spot')
+            .within(12)
+            .where(npc => npc.actions().some(action => /Net|Bait|Lure|Cage|Harpoon/i.test(action)))
+            .nearest();
+
+        if (!spot) {
+            await Execution.delayTicks(2);
+            return;
+        }
+
+        if (spot.distance() > 1) {
+            const reached = await Traversal.walkTo(spot.tile(), { radius: 1, timeoutMs: 15000 });
+            if (!reached) return;
+        }
+
+        const action = spot.actions().find(a => /Net|Bait|Lure|Cage|Harpoon/i.test(a));
+        if (!action) return;
+
+        const before = Inventory.items().length;
+        await spot.interact(action);
+        await Execution.delayUntil(
+            () => Inventory.items().length > before || FISH_NAMES.some(name => Inventory.contains(name)),
+            8000
+        );
+    }
+}
+
+export default defineBot({
+    name: 'Basic Fisher',
+    description: 'Fishes at the nearest fishing spot and drops the catch.',
+    version: '1.0.0',
+    category: 'Fishing',
+    tags: ['beginner', 'fishing'],
+    create: () => new BasicFisher()
+});
+```
+
+
+## examples\beginner\basic-miner.ts
+
+```ts
+// Beginner 3: mine rocks and drop the ore.
+import {
+    defineBot,
+    Execution,
+    Game,
+    Inventory,
+    LoopingBot,
+    Locs,
+    Traversal
+} from '@rs2b0t/api';
+
+const ORE_NAMES = [
+    'Clay', 'Copper ore', 'Tin ore', 'Iron ore', 'Silver ore',
+    'Coal', 'Gold ore', 'Mithril ore', 'Adamantite ore', 'Runite ore'
+];
+
+class BasicMiner extends LoopingBot {
+    override async onStart(): Promise<void> {
+        await Execution.delayUntil(() => Game.ingame() && Game.sceneReady(), 0);
+        this.log('Basic miner started');
+    }
+
+    async loop(): Promise<void> {
+        // Drop any ore we are carrying.
+        for (const name of ORE_NAMES) {
+            const ore = Inventory.first(name);
+            if (ore) {
+                const before = Inventory.count(name);
+                await ore.interact('Drop');
+                await Execution.delayUntil(() => Inventory.count(name) < before, 3000);
+                return;
+            }
+        }
+
+        const rock = Locs.query()
+            .name('Rocks')
+            .action('Mine')
+            .within(12)
+            .nearest();
+
+        if (!rock) {
+            await Execution.delayTicks(2);
+            return;
+        }
+
+        if (rock.distance() > 1) {
+            const reached = await Traversal.walkTo(rock.tile(), { radius: 1, timeoutMs: 15000 });
+            if (!reached) return;
+        }
+
+        await rock.interact('Mine');
+        // Mining is not instant; wait for an ore to appear in the pack.
+        await Execution.delayUntil(
+            () => ORE_NAMES.some(name => Inventory.contains(name)),
+            8000
+        );
+    }
+}
+
+export default defineBot({
+    name: 'Basic Miner',
+    description: 'Mines the nearest rocks and drops the ore.',
+    version: '1.0.0',
+    category: 'Mining',
+    tags: ['beginner', 'mining'],
+    create: () => new BasicMiner()
+});
+```
+
+
+## examples\beginner\basic-woodcutter.ts
+
+```ts
+// Beginner 2: chop nearby trees and drop the logs.
+// This deliberately avoids banking so the control flow stays small.
+import {
+    defineBot,
+    Execution,
+    Game,
+    Inventory,
+    LoopingBot,
+    Locs,
+    Traversal
+} from '@rs2b0t/api';
+
+
+class BasicWoodcutter extends LoopingBot {
+    override async onStart(): Promise<void> {
+        await Execution.delayUntil(() => Game.ingame() && Game.sceneReady(), 0);
+        this.log('Basic woodcutter started');
+    }
+
+    async loop(): Promise<void> {
+        // Drop logs first so the backpack never fills up.
+        const logs = Inventory.first('Logs');
+        if (logs) {
+            const before = Inventory.count('Logs');
+            await logs.interact('Drop');
+            await Execution.delayUntil(() => Inventory.count('Logs') < before, 3000);
+            return;
+        }
+
+        const tree = Locs.query()
+            .name('Tree', 'Oak', 'Willow', 'Yew')
+            .action('Chop down')
+            .within(12)
+            .nearest();
+
+        if (!tree) {
+            await Execution.delayTicks(2);
+            return;
+        }
+
+        // interact() does not walk for you. Walk into reach first.
+        if (tree.distance() > 1) {
+            const reached = await Traversal.walkTo(tree.tile(), { radius: 1, timeoutMs: 15000 });
+            if (!reached) return;
+        }
+
+        const before = Inventory.count('Logs');
+        await tree.interact('Chop down');
+        await Execution.delayUntil(() => Inventory.count('Logs') > before, 8000);
+    }
+}
+
+export default defineBot({
+    name: 'Basic Woodcutter',
+    description: 'Chops the nearest tree and drops the logs.',
+    version: '1.0.0',
+    category: 'Woodcutting',
+    tags: ['beginner', 'woodcutting'],
+    create: () => new BasicWoodcutter()
+});
+```
+
+
+## examples\beginner\chicken-combat.ts
+
+```ts
+// Beginner 5: attack chickens and bury the bones they drop.
+import {
+    defineBot,
+    Execution,
+    Game,
+    GroundItems,
+    Inventory,
+    LoopingBot,
+    Npcs,
+    Traversal
+} from '@rs2b0t/api';
+
+class ChickenFighter extends LoopingBot {
+    override async onStart(): Promise<void> {
+        await Execution.delayUntil(() => Game.ingame() && Game.sceneReady(), 0);
+        this.log('Chicken fighter started');
+    }
+
+    async loop(): Promise<void> {
+        const bones = Inventory.first('Bones');
+        if (bones) {
+            const before = Inventory.count('Bones');
+            await bones.interact('Bury');
+            await Execution.delayUntil(() => Inventory.count('Bones') < before, 3000);
+            return;
+        }
+
+        const groundBones = GroundItems.query().name('Bones').within(8).nearest();
+        if (groundBones && !Inventory.isFull()) {
+            const before = Inventory.count('Bones');
+            await groundBones.interact('Take');
+            await Execution.delayUntil(() => Inventory.count('Bones') > before, 5000);
+            return;
+        }
+
+        if (Game.inCombat()) {
+            await Execution.delayTicks(1);
+            return;
+        }
+
+        const chicken = Npcs.query()
+            .name('Chicken')
+            .action('Attack')
+            .within(10)
+            .nearest();
+
+        if (!chicken) {
+            await Execution.delayTicks(2);
+            return;
+        }
+
+        if (chicken.distance() > 1) {
+            const reached = await Traversal.walkTo(chicken.tile(), { radius: 1, timeoutMs: 10000 });
+            if (!reached) return;
+        }
+
+        await chicken.interact('Attack');
+        await Execution.delayTicks(2);
+    }
+}
+
+export default defineBot({
+    name: 'Chicken Fighter',
+    description: 'Attacks nearby chickens, loots bones and buries them.',
+    version: '1.0.0',
+    category: 'Combat',
+    tags: ['beginner', 'combat'],
+    create: () => new ChickenFighter()
+});
+```
+
+
+## examples\beginner\event-subscription.ts
+
+```ts
+// Beginner 8: subscribe to game events.
+// Event callbacks run mid-frame; keep them small and do work in loop().
+import {
+    defineBot,
+    Execution,
+    Game,
+    LoopingBot
+} from '@rs2b0t/api';
+
+class EventBot extends LoopingBot {
+    private xpGained = 0;
+    private itemsChanged = 0;
+    private lastChat = '';
+
+    override async onStart(): Promise<void> {
+        await Execution.delayUntil(() => Game.ingame(), 0);
+
+        this.on('skill.xp', event => {
+            this.xpGained += event.delta;
+        });
+
+        this.on('inventory.changed', () => {
+            this.itemsChanged++;
+        });
+
+        this.on('chat.message', event => {
+            if (event.text) this.lastChat = event.text;
+        });
+
+        this.log('Event bot started');
+    }
+
+    async loop(): Promise<number> {
+        this.log(`xpGained=${this.xpGained} inventoryChanges=${this.itemsChanged} lastChat=${this.lastChat || '(none)'}`);
+        return 600;
+    }
+
+    override onStop(): void {
+        this.log(`Stopped after ${this.xpGained} xp and ${this.itemsChanged} inventory changes`);
+    }
+}
+
+export default defineBot({
+    name: 'Event Subscription Example',
+    description: 'Subscribes to XP, inventory and chat events.',
+    version: '1.0.0',
+    category: 'Examples',
+    tags: ['beginner', 'events'],
+    create: () => new EventBot()
+});
+```
+
+
+## examples\beginner\inventory-management.ts
+
+```ts
+// Beginner 6: inventory housekeeping.
+// Keeps a small allow-list and drops everything else one item at a time.
+import {
+    defineBot,
+    Execution,
+    Game,
+    Inventory,
+    LoopingBot
+} from '@rs2b0t/api';
+
+const KEEP = new Set([
+    'Bronze pickaxe',
+    'Iron pickaxe',
+    'Steel pickaxe',
+    'Bronze axe',
+    'Iron axe',
+    'Steel axe',
+    'Tinderbox',
+    'Coins'
+]);
+
+class InventoryManager extends LoopingBot {
+    override async onStart(): Promise<void> {
+        await Execution.delayUntil(() => Game.ingame(), 0);
+        this.log('Inventory manager started');
+    }
+
+    async loop(): Promise<void> {
+        const junk = Inventory.items().find(item => item.name !== null && !KEEP.has(item.name));
+        if (!junk) {
+            await Execution.delayTicks(3);
+            return;
+        }
+
+        const before = Inventory.used();
+        await junk.interact('Drop');
+        const dropped = await Execution.delayUntil(() => Inventory.used() < before, 3000);
+        if (!dropped) {
+            this.log(`Could not drop ${junk.name}; checking again next loop`);
+        }
+    }
+}
+
+export default defineBot({
+    name: 'Inventory Manager',
+    description: 'Drops items that are not on a small keep-list.',
+    version: '1.0.0',
+    category: 'Examples',
+    tags: ['beginner', 'inventory'],
+    create: () => new InventoryManager()
+});
+```
+
+
+## examples\beginner\logging-bot.ts
+
+```ts
+// Beginner 1: the smallest useful external script.
+// It waits for the world, then logs once per server tick.
+import { defineBot, Execution, Game, LoopingBot } from '@rs2b0t/api';
+
+class LoggingBot extends LoopingBot {
+    override async onStart(): Promise<void> {
+        // Wait for login and scene load. The 0 timeout means "no timeout".
+        await Execution.delayUntil(() => Game.ingame() && Game.sceneReady(), 0);
+        this.log(`Logged in as ${Game.myName() ?? 'unknown'}`);
+    }
+
+    async loop(): Promise<number> {
+        const tile = Game.tile();
+        if (!tile) return 600;
+
+        this.log(`tick=${Game.tick()} tile=${tile.x},${tile.z},${tile.level}`);
+        // Returning 600 paces the next loop to roughly one server tick.
+        return 600;
+    }
+}
+
+export default defineBot({
+    name: 'Logging Bot',
+    description: 'Logs the local player tile once per game tick.',
+    version: '1.0.0',
+    category: 'Examples',
+    tags: ['beginner', 'logging'],
+    create: () => new LoggingBot()
+});
+```
+
+
+## examples\beginner\settings-example.ts
+
+```ts
+// Beginner 7: declare script settings and read them at runtime.
+import {
+    defineBot,
+    Execution,
+    Game,
+    LoopingBot,
+    type SettingsSchema
+} from '@rs2b0t/api';
+
+const settingsSchema: SettingsSchema = {
+    message: {
+        type: 'string',
+        default: 'Hello from a setting',
+        label: 'Log message',
+        help: 'Printed once after login.'
+    },
+    ticks: {
+        type: 'number',
+        default: 5,
+        label: 'Ticks between logs',
+        min: 1,
+        max: 100,
+        step: 1
+    },
+    enabled: {
+        type: 'boolean',
+        default: true,
+        label: 'Enable logging'
+    }
+};
+
+class SettingsBot extends LoopingBot {
+    override async onStart(): Promise<void> {
+        await Execution.delayUntil(() => Game.ingame(), 0);
+
+        // Settings are resolved from the manifest defaults, the run panel and
+        // URL overrides. Always provide a fallback for safety.
+        const message = this.settings.str('message', 'Hello');
+        const ticks = this.settings.num('ticks', 5);
+        const enabled = this.settings.bool('enabled', true);
+
+        this.log(`Settings loaded: message=${message} ticks=${ticks} enabled=${enabled}`);
+    }
+
+    async loop(): Promise<number> {
+        if (!this.settings.bool('enabled', true)) {
+            return 600;
+        }
+
+        this.log(this.settings.str('message', 'Hello from a setting'));
+        return Math.max(1, this.settings.num('ticks', 5)) * 600;
+    }
+}
+
+export default defineBot({
+    name: 'Settings Example',
+    description: 'Shows how to declare and read script settings.',
+    version: '1.0.0',
+    category: 'Examples',
+    tags: ['beginner', 'settings'],
+    settingsSchema,
+    create: () => new SettingsBot()
+});
+```
+
+
+## examples\intermediate\banking-fisher.ts
+
+```ts
+// Intermediate 2: fishing with banking.
+import {
+    Banking,
+    defineBot,
+    depositAllExcept,
+    Execution,
+    Game,
+    Inventory,
+    LoopingBot,
+    Npcs,
+    Tile,
+    Traversal
+} from '@rs2b0t/api';
+
+const KEEP = [
+    'Small fishing net', 'Fishing rod', 'Fly fishing rod', 'Harpoon',
+    'Lobster pot', 'Fishing bait', 'Feather'
+];
+
+class BankingFisher extends LoopingBot {
+    private anchor: Tile | null = null;
+
+    override async onStart(): Promise<void> {
+        await Execution.delayUntil(() => Game.ingame() && Game.sceneReady(), 0);
+        const here = Game.tile();
+        if (here) this.anchor = new Tile(here.x, here.z, here.level);
+        this.log('Banking fisher started');
+    }
+
+    override recoveryAnchor(): Tile | null {
+        return this.anchor;
+    }
+
+    async loop(): Promise<void> {
+        if (Inventory.isFull()) {
+            const returnTo = this.anchor ?? undefined;
+            const opened = await Banking.bankNearest({
+                deposit: depositAllExcept(KEEP),
+                returnTo,
+                log: message => this.log(message)
+            });
+            if (!opened) await Execution.delayTicks(5);
+            return;
+        }
+
+        const spot = Npcs.query()
+            .name('Fishing spot')
+            .within(14)
+            .where(npc => npc.actions().some(action => /Net|Bait|Lure|Cage|Harpoon/i.test(action)))
+            .nearest();
+
+        if (!spot) {
+            if (this.anchor) await Traversal.walkTo(this.anchor, { radius: 4, timeoutMs: 30000 });
+            await Execution.delayTicks(2);
+            return;
+        }
+
+        if (spot.distance() > 1) {
+            await Traversal.walkTo(spot.tile(), { radius: 1, timeoutMs: 15000 });
+            return;
+        }
+
+        const action = spot.actions().find(a => /Net|Bait|Lure|Cage|Harpoon/i.test(a));
+        if (!action) return;
+
+        const before = Inventory.used();
+        await spot.interact(action);
+        await Execution.delayUntil(() => Inventory.used() > before, 8000);
+    }
+}
+
+export default defineBot({
+    name: 'Banking Fisher',
+    description: 'Fishes and banks the catch when the inventory fills.',
+    version: '1.0.0',
+    category: 'Fishing',
+    tags: ['intermediate', 'fishing', 'banking'],
+    create: () => new BankingFisher()
+});
+```
+
+
+## examples\intermediate\banking-woodcutter.ts
+
+```ts
+// Intermediate 1: woodcutting with banking.
+// Keeps an axe, banks logs when the pack is full, then returns to the trees.
+import {
+    Banking,
+    defineBot,
+    depositAllExcept,
+    Execution,
+    Game,
+    Inventory,
+    LoopingBot,
+    Locs,
+    Tile,
+    Traversal
+} from '@rs2b0t/api';
+
+class BankingWoodcutter extends LoopingBot {
+    private anchor: Tile | null = null;
+
+    override async onStart(): Promise<void> {
+        await Execution.delayUntil(() => Game.ingame() && Game.sceneReady(), 0);
+        const here = Game.tile();
+        if (here) this.anchor = new Tile(here.x, here.z, here.level);
+        this.log('Banking woodcutter started');
+    }
+
+    override recoveryAnchor(): Tile | null {
+        return this.anchor;
+    }
+
+    async loop(): Promise<void> {
+        if (Inventory.isFull()) {
+            await this.bankLogs();
+            return;
+        }
+
+        const tree = Locs.query()
+            .name('Tree', 'Oak', 'Willow', 'Yew')
+            .action('Chop down')
+            .within(14)
+            .nearest();
+
+        if (!tree) {
+            if (this.anchor) await Traversal.walkTo(this.anchor, { radius: 4, timeoutMs: 30000 });
+            await Execution.delayTicks(2);
+            return;
+        }
+
+        if (tree.distance() > 1) {
+            await Traversal.walkTo(tree.tile(), { radius: 1, timeoutMs: 15000 });
+            return;
+        }
+
+        const before = Inventory.count('Logs');
+        await tree.interact('Chop down');
+        await Execution.delayUntil(() => Inventory.count('Logs') > before, 8000);
+    }
+
+    private async bankLogs(): Promise<void> {
+        const returnTo = this.anchor ?? undefined;
+        const opened = await Banking.bankNearest({
+            deposit: depositAllExcept(['Bronze axe', 'Iron axe', 'Steel axe', 'Tinderbox']),
+            returnTo,
+            log: message => this.log(message)
+        });
+
+        if (!opened) {
+            this.log('Bank trip failed; will retry');
+            await Execution.delayTicks(5);
+        }
+    }
+}
+
+export default defineBot({
+    name: 'Banking Woodcutter',
+    description: 'Banks logs when the inventory fills, then returns to the trees.',
+    version: '1.0.0',
+    category: 'Woodcutting',
+    tags: ['intermediate', 'woodcutting', 'banking'],
+    create: () => new BankingWoodcutter()
+});
+```
+
+
+## examples\intermediate\dialogue-interaction.ts
+
+```ts
+// Intermediate 6: talk to an NPC and advance a dialogue safely.
+import {
+    ChatDialog,
+    defineBot,
+    Execution,
+    Game,
+    LoopingBot,
+    Npcs,
+    Traversal
+} from '@rs2b0t/api';
+
+const NPC_NAME = 'Man';
+
+class DialogueBot extends LoopingBot {
+    override async onStart(): Promise<void> {
+        await Execution.delayUntil(() => Game.ingame() && Game.sceneReady(), 0);
+        this.log('Dialogue bot started');
+    }
+
+    async loop(): Promise<void> {
+        if (ChatDialog.isOpen()) {
+            if (ChatDialog.options().length > 0) {
+                // Pick the first option. In a real script, match the option text
+                // that represents the outcome you actually want.
+                await ChatDialog.chooseOption();
+                return;
+            }
+
+            if (ChatDialog.canContinue()) {
+                await ChatDialog.continue();
+                return;
+            }
+
+            await Execution.delayTicks(1);
+            return;
+        }
+
+        const npc = Npcs.query()
+            .name(NPC_NAME)
+            .action('Talk-to')
+            .within(10)
+            .nearest();
+
+        if (!npc) {
+            await Execution.delayTicks(3);
+            return;
+        }
+
+        if (npc.distance() > 1) {
+            await Traversal.walkTo(npc.tile(), { radius: 1, timeoutMs: 10000 });
+            return;
+        }
+
+        await npc.interact('Talk-to');
+        await Execution.delayTicks(2);
+    }
+}
+
+export default defineBot({
+    name: 'Dialogue Bot',
+    description: 'Starts a conversation and advances pages and options.',
+    version: '1.0.0',
+    category: 'Examples',
+    tags: ['intermediate', 'dialogue'],
+    create: () => new DialogueBot()
+});
+```
+
+
+## examples\intermediate\equipment-management.ts
+
+```ts
+// Intermediate 5: equip and unequip gear using the public Equipment API.
+import {
+    defineBot,
+    Equipment,
+    Execution,
+    Game,
+    Inventory,
+    LoopingBot
+} from '@rs2b0t/api';
+
+class EquipmentManager extends LoopingBot {
+    private wantsEquipped = true;
+
+    override async onStart(): Promise<void> {
+        await Execution.delayUntil(() => Game.ingame(), 0);
+        this.log('Equipment manager started');
+    }
+
+    async loop(): Promise<void> {
+        if (this.wantsEquipped) {
+            if (Equipment.contains('Bronze axe')) {
+                this.wantsEquipped = false;
+                await Execution.delayTicks(2);
+                return;
+            }
+
+            if (Inventory.contains('Bronze axe')) {
+                const ok = await Equipment.equip('Bronze axe');
+                this.log(ok ? 'Equipped bronze axe' : 'Equip failed');
+                await Execution.delayTicks(2);
+                return;
+            }
+        } else {
+            if (!Equipment.contains('Bronze axe')) {
+                this.wantsEquipped = true;
+                await Execution.delayTicks(2);
+                return;
+            }
+
+            const ok = await Equipment.unequip('Bronze axe');
+            this.log(ok ? 'Unequipped bronze axe' : 'Unequip failed');
+        }
+
+        await Execution.delayTicks(5);
+    }
+}
+
+export default defineBot({
+    name: 'Equipment Manager',
+    description: 'Toggles a bronze axe between the backpack and the worn slot.',
+    version: '1.0.0',
+    category: 'Examples',
+    tags: ['intermediate', 'equipment'],
+    create: () => new EquipmentManager()
+});
+```
+
+
+## examples\intermediate\navigation.ts
+
+```ts
+// Intermediate 7: walk to a configurable destination.
+import {
+    defineBot,
+    Execution,
+    Game,
+    LoopingBot,
+    Tile,
+    Traversal,
+    type SettingsSchema
+} from '@rs2b0t/api';
+
+const settingsSchema: SettingsSchema = {
+    destination: {
+        type: 'tile',
+        default: new Tile(3208, 3219, 0),
+        label: 'Destination tile'
+    },
+    radius: {
+        type: 'number',
+        default: 2,
+        label: 'Arrival radius',
+        min: 0,
+        max: 10,
+        step: 1
+    }
+};
+
+class NavigationBot extends LoopingBot {
+    private arrived = false;
+
+    override async onStart(): Promise<void> {
+        await Execution.delayUntil(() => Game.ingame() && Game.sceneReady(), 0);
+        // Warm the navigation worker before the first long walk.
+        Traversal.preload();
+        this.log('Navigation bot started');
+    }
+
+    async loop(): Promise<number> {
+        if (this.arrived) return 600;
+
+        const destination = this.settings.tile('destination', new Tile(3208, 3219, 0));
+        const radius = Math.max(0, this.settings.num('radius', 2));
+
+        const here = Game.tile();
+        if (here && new Tile(here.x, here.z, here.level).distanceTo(destination) <= radius) {
+            this.arrived = true;
+            this.log('Arrived at the destination');
+            return 600;
+        }
+
+        const ok = await Traversal.walkTo(destination, {
+            radius,
+            timeoutMs: 60000,
+            log: message => this.log(message)
+        });
+
+        if (!ok) this.log('Walk did not complete; retrying next loop');
+        return ok ? 600 : 3000;
+    }
+}
+
+export default defineBot({
+    name: 'Navigation Example',
+    description: 'Walks to a tile selected in the settings panel.',
+    version: '1.0.0',
+    category: 'Navigation',
+    tags: ['intermediate', 'navigation'],
+    settingsSchema,
+    create: () => new NavigationBot()
+});
+```
+
+
+## examples\intermediate\paint-overlay.ts
+
+```ts
+// Intermediate 9: draw a small status overlay with the Canvas 2D context.
+import {
+    defineBot,
+    Execution,
+    Game,
+    Inventory,
+    LoopingBot
+} from '@rs2b0t/api';
+
+class PaintBot extends LoopingBot {
+    private started = Date.now();
+    private loops = 0;
+
+    override async onStart(): Promise<void> {
+        await Execution.delayUntil(() => Game.ingame(), 0);
+        this.log('Paint example started');
+    }
+
+    async loop(): Promise<number> {
+        this.loops++;
+        return 600;
+    }
+
+    override onPaint(ctx: CanvasRenderingContext2D): void {
+        const seconds = Math.max(1, Math.round((Date.now() - this.started) / 1000));
+        const tile = Game.tile();
+        const lines = [
+            'Paint Example',
+            `loops ${this.loops} | ${Math.round(this.loops / seconds * 60)}/min`,
+            `tile ${tile ? `${tile.x},${tile.z},${tile.level}` : 'not loaded'}`,
+            `items ${Inventory.used()}/28`
+        ];
+
+        ctx.font = '12px monospace';
+        ctx.textBaseline = 'top';
+
+        const width = Math.max(...lines.map(line => ctx.measureText(line).width)) + 16;
+        const height = lines.length * 16 + 12;
+
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.65)';
+        ctx.fillRect(8, 8, width, height);
+
+        ctx.fillStyle = '#e5e7eb';
+        lines.forEach((line, index) => ctx.fillText(line, 16, 14 + index * 16));
+    }
+}
+
+export default defineBot({
+    name: 'Paint Example',
+    description: 'Draws loop count, tile and inventory usage on the overlay.',
+    version: '1.0.0',
+    category: 'Examples',
+    tags: ['intermediate', 'paint'],
+    create: () => new PaintBot()
+});
+```
+
+
+## examples\intermediate\prayer-management.ts
+
+```ts
+// Intermediate 8: keep a protection/stat prayer active while there are points.
+import {
+    defineBot,
+    Execution,
+    Game,
+    LoopingBot,
+    Prayer
+} from '@rs2b0t/api';
+
+const PRAYER_NAME = 'Thick Skin';
+
+class PrayerBot extends LoopingBot {
+    private wasActive = false;
+
+    override async onStart(): Promise<void> {
+        await Execution.delayUntil(() => Game.ingame(), 0);
+        if (!Prayer.known(PRAYER_NAME)) {
+            this.log(`Prayer "${PRAYER_NAME}" is not known; stopping`);
+            this.requestFinish('unknown prayer');
+            return;
+        }
+        this.log('Prayer bot started');
+    }
+
+    async loop(): Promise<number> {
+        if (!Prayer.available(PRAYER_NAME)) {
+            await Execution.delayTicks(5);
+            return 600;
+        }
+
+        if (Prayer.points() <= 0) {
+            if (this.wasActive) {
+                await Prayer.clear();
+                this.wasActive = false;
+                this.log('Prayer points are empty');
+            }
+            return 600;
+        }
+
+        if (!Prayer.active(PRAYER_NAME)) {
+            const ok = await Prayer.set(PRAYER_NAME, true);
+            this.wasActive = ok;
+            this.log(ok ? `Activated ${PRAYER_NAME}` : `Could not activate ${PRAYER_NAME}`);
+        }
+
+        return 1200;
+    }
+
+    override onStop(): void {
+        if (this.wasActive) {
+            void Prayer.clear();
+        }
+    }
+}
+
+export default defineBot({
+    name: 'Prayer Bot',
+    description: 'Keeps a chosen prayer active while points are available.',
+    version: '1.0.0',
+    category: 'Prayer',
+    tags: ['intermediate', 'prayer'],
+    create: () => new PrayerBot()
+});
+```
+
+
+## examples\intermediate\production-script.ts
+
+```ts
+// Intermediate 3: basic production using an item on scenery.
+// Cooking raw fish on a range is the same "use item on object" flow used by
+// many processing skills.
+import {
+    ChatDialog,
+    defineBot,
+    Execution,
+    Game,
+    Inventory,
+    LoopingBot,
+    Locs,
+    Traversal
+} from '@rs2b0t/api';
+
+const RAW_FISH = [
+    'Raw shrimps', 'Raw anchovies', 'Raw sardine', 'Raw herring',
+    'Raw trout', 'Raw salmon', 'Raw pike', 'Raw tuna', 'Raw lobster',
+    'Raw swordfish', 'Raw shark'
+];
+
+class CookingBot extends LoopingBot {
+    override async onStart(): Promise<void> {
+        await Execution.delayUntil(() => Game.ingame() && Game.sceneReady(), 0);
+        this.log('Cooking bot started');
+    }
+
+    async loop(): Promise<void> {
+        const raw = Inventory.items().find(item => item.name !== null && RAW_FISH.includes(item.name));
+        if (!raw) {
+            await Execution.delayTicks(3);
+            return;
+        }
+
+        const range = Locs.query()
+            .name('Range', 'Cooking range', 'Fire', 'Furnace')
+            .within(8)
+            .nearest();
+
+        if (!range) {
+            await Execution.delayTicks(2);
+            return;
+        }
+
+        if (range.distance() > 1) {
+            await Traversal.walkTo(range.tile(), { radius: 1, timeoutMs: 15000 });
+            return;
+        }
+
+        const before = Inventory.count(raw.name ?? '');
+        const used = await raw.useOn(range);
+        if (!used) {
+            this.log('Use-on was not dispatched');
+            return;
+        }
+
+        // A production menu may open. Pick the first product by name match.
+        if (await Execution.delayUntil(() => ChatDialog.isMakeMenu(), 3000)) {
+            const products = ChatDialog.makeProducts();
+            if (products.length > 0) {
+                await ChatDialog.make(products[0]);
+            }
+        }
+
+        await Execution.delayUntil(
+            () => raw.name !== null && Inventory.count(raw.name) < before,
+            10000
+        );
+    }
+}
+
+export default defineBot({
+    name: 'Cooking Bot',
+    description: 'Uses raw fish on a nearby range and handles the make menu.',
+    version: '1.0.0',
+    category: 'Cooking',
+    tags: ['intermediate', 'production', 'cooking'],
+    create: () => new CookingBot()
+});
+```
+
+
+## examples\intermediate\shop-purchasing.ts
+
+```ts
+// Intermediate 4: buy an item from a shop.
+// Shop.open() expects the keeper to be reachable already; it does not walk.
+import {
+    defineBot,
+    Execution,
+    Game,
+    Inventory,
+    LoopingBot,
+    Npcs,
+    Shop,
+    Traversal
+} from '@rs2b0t/api';
+
+const KEEPER = 'Shop keeper';
+const ITEM = 'Bronze axe';
+
+class ShopBuyer extends LoopingBot {
+    override async onStart(): Promise<void> {
+        await Execution.delayUntil(() => Game.ingame() && Game.sceneReady(), 0);
+        this.log('Shop buyer started');
+    }
+
+    async loop(): Promise<void> {
+        if (Shop.isOpen()) {
+            await Shop.close();
+            return;
+        }
+
+        const keeper = Npcs.query()
+            .name(KEEPER, 'Shopkeeper', 'General store owner')
+            .action('Trade')
+            .within(10)
+            .nearest();
+
+        if (!keeper) {
+            await Execution.delayTicks(3);
+            return;
+        }
+
+        if (keeper.distance() > 2) {
+            await Traversal.walkTo(keeper.tile(), { radius: 2, timeoutMs: 15000 });
+            return;
+        }
+
+        const opened = await Shop.open(keeper.name ?? KEEPER);
+        if (!opened) {
+            this.log('Could not open the shop');
+            await Execution.delayTicks(3);
+            return;
+        }
+
+        const stock = Shop.stock().find(row => row.name === ITEM);
+        if (!stock || stock.count <= 0) {
+            this.log(`${ITEM} is out of stock`);
+            await Shop.close();
+            return;
+        }
+
+        if (Inventory.count('Coins') <= 0) {
+            this.log('No coins in the backpack');
+            await Shop.close();
+            return;
+        }
+
+        const bought = await Shop.buy(ITEM, 1);
+        this.log(`Bought ${bought} ${ITEM}`);
+        await Shop.close();
+    }
+}
+
+export default defineBot({
+    name: 'Shop Buyer',
+    description: 'Walks to a shopkeeper, buys one item and closes the shop.',
+    version: '1.0.0',
+    category: 'Shops',
+    tags: ['intermediate', 'shop'],
+    create: () => new ShopBuyer()
+});
+```

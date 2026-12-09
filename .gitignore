@@ -2,3 +2,14 @@ node_modules
 docs/.vitepress/cache
 docs/.vitepress/dist
 .DS_Store
+
+# Upstream checkouts (never commit)
+workspace/
+research/
+examples/dist/
+node_modules/
+
+docs/public/data/
+docs/public/ai/
+docs/public/llms.txt
+docs/public/examples/

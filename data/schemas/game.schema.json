@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://36y.github.io/rs2b2t-api-docs/schemas/game.schema.json",
+  "title": "rs2b2t revision 289 game dataset",
+  "type": "object",
+  "required": ["meta", "records"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["schemaVersion", "generatedAt", "revision", "source", "evidence", "limitations"],
+      "properties": {
+        "schemaVersion": { "type": "integer", "minimum": 1 },
+        "generatedAt": { "type": "string" },
+        "revision": { "type": "integer", "const": 289 },
+        "source": {
+          "type": "object",
+          "required": ["repository", "branch", "commit"],
+          "properties": {
+            "repository": { "type": "string" },
+            "branch": { "type": "string" },
+            "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+            "engineRepository": { "type": "string" },
+            "engineBranch": { "type": "string" },
+            "engineCommit": { "type": "string" }
+          }
+        },
+        "evidence": { "type": "object" },
+        "limitations": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source"],
+        "properties": {
+          "id": { "type": ["integer", "string"] },
+          "identifier": { "type": "string" },
+          "name": { "type": ["string", "null"] },
+          "source": { "type": "object" }
+        }
+      }
+    }
+  }
+}

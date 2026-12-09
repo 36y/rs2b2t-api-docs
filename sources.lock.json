@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-09",
+  "target": {
+    "server": "rs2b2t",
+    "revision": 289,
+    "revisionLabel": "17 January 2005",
+    "notes": "Lost City Content branch 289 and LostCityRS/Engine-TS branch 289 are the upstream engine/content pair. rs2b2t is a separate live server; upstream behaviour is not proof of live-server behaviour."
+  },
+  "sources": [
+    {
+      "id": "rs2b0t",
+      "url": "https://github.com/rs2b2t/rs2b0t",
+      "branch": "main",
+      "commit": "2fb49e8a2a6f40878d7d68e4567eab09fe24a640",
+      "verifiedAt": "2026-12-09",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "role": "External scripting API, client runtime ABI and official reference/template documentation."
+    },
+    {
+      "id": "lostcity-content",
+      "url": "https://github.com/LostCityRS/Content",
+      "branch": "289",
+      "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc",
+      "verifiedAt": "2026-12-09",
+      "license": "MIT (source); game assets are Jagex Ltd intellectual property",
+      "licenseFile": "LICENSE",
+      "role": "Revision 289 game content: item/NPC/loc/inventory configs, maps, shops, quests and RuneScript definitions."
+    },
+    {
+      "id": "lostcity-engine",
+      "url": "https://github.com/LostCityRS/Engine-TS",
+      "branch": "289",
+      "commit": "ddd01b3f32f0a04a18f05a468da962f57d0a1708",
+      "verifiedAt": "2026-12-09",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "role": "Public TypeScript server engine used by the Lost City Server launcher for revision 289. Source of gameplay mechanics and content formats."
+    },
+    {
+      "id": "lostcity-server",
+      "url": "https://github.com/LostCityRS/Server",
+      "branch": "main",
+      "commit": "0b6a0cb7d11667be0828ccec95ef02057763b768",
+      "verifiedAt": "2026-12-09",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "role": "Launcher that selects the engine/content pair. Verified to clone Engine-TS and Content at the selected branch."
+    }
+  ],
+  "excludedSources": [
+    {
+      "url": "https://github.com/36y/rs2b0t",
+      "reason": "Explicitly excluded private/unauthorised source."
+    }
+  ],
+  "extraction": {
+    "api": [
+      "packages/rs2b0t-api/index.js",
+      "packages/rs2b0t-api/index.d.ts",
+      "src/bot/runtime/abi.ts"
+    ],
+    "content": [
+      "pack/*.pack",
+      "scripts/**/*.obj",
+      "scripts/**/*.npc",
+      "scripts/**/*.loc",
+      "scripts/**/*.inv",
+      "scripts/**/*.dbtable",
+      "scripts/**/*.dbrow",
+      "scripts/**/*.rs2",
+      "maps/*.jm2"
+    ]
+  },
+  "reproduction": "npm run upstream:fetch && npm run extract && npm run generate && npm run validate"
+}

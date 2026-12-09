@@ -1,16 +1,42 @@
 {
   "name": "rs2b2t-docs",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
+  "description": "Source-grounded revision 289 external scripting knowledge base for rs2b2t.",
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
-    "docs:dev": "vitepress docs",
-    "docs:build": "vitepress build docs",
+    "docs:dev": "npm run generate && vitepress dev docs --host 127.0.0.1",
+    "docs:build": "npm run generate && vitepress build docs",
     "docs:preview": "vitepress preview docs",
-    "audit:api": "node tools/audit-api-v2.mjs"
+    "upstream:fetch": "node tools/upstream/fetch.mjs",
+    "upstream:report": "node tools/upstream/change-report.mjs",
+    "audit:api": "node tools/extraction/extract-api.mjs workspace/rs2b0t data/api/api.json",
+    "audit:members": "node tools/validation/audit-members.mjs",
+    "extract:api": "node tools/extraction/extract-api.mjs workspace/rs2b0t data/api/api.json",
+    "extract:content": "node tools/extraction/extract-content.mjs workspace/lostcity-content data/game",
+    "extract": "npm run extract:api && npm run extract:content",
+    "generate:api": "node tools/generation/generate-api-docs.mjs",
+    "generate:game": "node tools/generation/generate-game-docs.mjs",
+    "generate:ai": "node tools/generation/generate-ai.mjs",
+    "generate": "npm run generate:api && npm run generate:game && npm run generate:ai",
+    "examples:typecheck": "tsc -p examples/tsconfig.json",
+    "examples:build": "node tools/validation/build-examples.mjs",
+    "validate": "node tools/validation/validate.mjs",
+    "test": "node --test tests/extraction.test.mjs tests/api-extraction.test.mjs tests/data.test.mjs tests/data-edge-cases.test.mjs",
+    "regenerate": "npm run upstream:fetch && npm run extract && npm run audit:members && npm test && npm run generate && npm run examples:typecheck && npm run examples:build && npm run validate && npm run docs:build"
   },
   "devDependencies": {
     "typescript": "^5.9.2",
     "vitepress": "^1.6.4"
   }
 }
+
+
+
+
+
+
+

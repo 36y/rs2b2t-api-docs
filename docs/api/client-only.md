@@ -4,33 +4,15 @@ The installed client object `globalThis.__rs2b0t` contains more than the public 
 
 Checked against [official rs2b2t/rs2b0t main](https://github.com/rs2b2t/rs2b0t/tree/main), tree `2fb49e8a2a6f40878d7d68e4567eab09fe24a640`.
 
-## Now public external APIs
+## Public external APIs
 
-These were previously listed here incorrectly as ABI-only:
+Names that appear in both `packages/rs2b0t-api/index.js` and `packages/rs2b0t-api/index.d.ts` are public external APIs. Import them from `@rs2b0t/api`.
 
-- [`Prayer`](/api/skills) — prayer state and toggles.
-- [`Reachability`](/api/reachability) — same-scene reachability predicates.
-- [`SettingsStore`](/api/settings) — saved settings, change listeners, resolved Global settings.
-
-All three now appear in `packages/rs2b0t-api/index.js` **and** `index.d.ts`. Import them directly from `@rs2b0t/api`.
+Examples of public surfaces include [`Prayer`](/api/reference/Prayer), [`Reachability`](/api/reference/Reachability) and [`SettingsStore`](/api/reference/SettingsStore).
 
 ## Not exported from `@rs2b0t/api`
 
-The following names are installed on the client ABI (or exist inside its source), but are **not external package exports**:
-
-```ts
-questLive
-EssenceSession
-Loadouts
-PathPublish
-isNavPathPaintEnabled
-KNOWN_DANGER_ZONES
-knownDangerZone
-knownDangerZoneIds
-resolveDangerZones
-tileInDangerZones
-BUILD_INFO
-```
+Some client-installed names are harness-only, packet-path, loadout or deployment internals. They are **not** external package exports. Their identifiers are intentionally not republished here; the [coverage audit](/api/coverage) publishes only the count.
 
 These are **not** recommended `@rs2b0t/api` imports. Use supported higher-level alternatives such as `Traversal` options when possible.
 

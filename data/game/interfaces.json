@@ -1,0 +1,2477 @@
+{
+  "meta": {
+    "schemaVersion": 1,
+    "generatedAt": "2026-12-09T00:00:00.000Z",
+    "revision": 289,
+    "revisionLabel": "17 January 2005",
+    "source": {
+      "repository": "https://github.com/LostCityRS/Content",
+      "branch": "289",
+      "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc",
+      "engineRepository": "https://github.com/LostCityRS/Engine-TS",
+      "engineBranch": "289",
+      "engineCommit": "ddd01b3f32f0a04a18f05a468da962f57d0a1708"
+    },
+    "evidence": {
+      "source-verified": "Parsed directly from revision 289 Content config, map or pack files.",
+      "derived": "Computed from source files, e.g. noted-item display names and nearest data joins.",
+      "unverified": "Not confirmed on the live rs2b2t server. Upstream mechanics can differ from live behaviour."
+    },
+    "limitations": [
+      "Interactive loc coordinates are stored compactly in data/game/loc-locations.json. Decorative locs keep a spawn count but omit coordinate arrays to keep the repository and website small.",
+      "Quest requirements are extracted from journal scripts where present. Rewards and some prerequisites are not reliably machine-readable and are marked partial.",
+      "Fishing spot requirements are documented as levels mentioned in spot scripts; they are not individually joined to every spot variant.",
+      "Map coordinates can include quest, minigame or instance map squares outside the ordinary surface world. They are source placements, not proof of reachability or access.",
+      "Conditional access requirements such as quests, keys, tolls and quest-locked areas are not fully modelled in the game datasets. Verify them in game."
+    ]
+  },
+  "records": [
+    {
+      "file": "scripts/areas/area_gnome/interfaces/blurberry_cocktail_guide.if",
+      "components": [
+        "text_left",
+        "cook_obj",
+        "page_title",
+        "text_right",
+        "leftarrow_layer",
+        "leftarrow",
+        "rightarrow_layer",
+        "rightarrow",
+        "index"
+      ],
+      "componentCount": 9,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/areas/area_gnome/interfaces/blurberry_cocktail_guide2.if",
+      "components": [
+        "cocktail_index_layer",
+        "cocktail_index",
+        "blurberry_special",
+        "chocolate_saturday",
+        "drunk_dragon",
+        "fruit_blast",
+        "pineapple_punch",
+        "sgg",
+        "wizard_blizzard",
+        "rightarrow_layer",
+        "rightarrow",
+        "gnome_food_index_layer",
+        "gnome_bowls",
+        "chocolate_bomb",
+        "tangled_toads_legs",
+        "worm_hole",
+        "veg_ball",
+        "gnome_crunchies",
+        "premade_worm_crunchies",
+        "chocchip_crunchies",
+        "premade_spicy_crunchies",
+        "premade_toad_crunchies",
+        "gnome_battas",
+        "premade_worm_batta",
+        "toads_legs_batta",
+        "cheese_tomato_batta",
+        "premade_fruit_batta",
+        "premade_vegetable_batta",
+        "book_title"
+      ],
+      "componentCount": 29,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/areas/area_gnome/interfaces/giannes_cook_book.if",
+      "components": [
+        "book_background",
+        "text_left",
+        "cook_obj",
+        "title",
+        "text_right",
+        "leftarrow_layer",
+        "leftarrow",
+        "rightarrow_layer",
+        "rightarrow",
+        "index"
+      ],
+      "componentCount": 10,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/areas/area_seers/interfaces/thormac.if",
+      "components": [
+        "air",
+        "water",
+        "earth",
+        "fire",
+        "lava"
+      ],
+      "componentCount": 5,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/areas/area_varrock/interfaces/player_kit_tailor_legs_man.if",
+      "components": [
+        "khaki",
+        "black",
+        "crimson",
+        "navy",
+        "straw",
+        "white",
+        "red",
+        "blue",
+        "green",
+        "yellow",
+        "purple",
+        "orange",
+        "rose",
+        "lime",
+        "cyan",
+        "emerald",
+        "confirm",
+        "plain",
+        "shorts",
+        "flares",
+        "turn_ups"
+      ],
+      "componentCount": 21,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/areas/area_varrock/interfaces/player_kit_tailor_legs_woman.if",
+      "components": [
+        "confirm"
+      ],
+      "componentCount": 1,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/areas/area_varrock/interfaces/player_kit_tailor_torso_man.if",
+      "components": [
+        "khaki",
+        "black",
+        "crimson",
+        "navy",
+        "straw",
+        "white",
+        "red",
+        "blue",
+        "green",
+        "yellow",
+        "purple",
+        "orange",
+        "rose",
+        "lime",
+        "cyan",
+        "emerald",
+        "confirm",
+        "plain",
+        "light_buttons",
+        "jacket",
+        "dark_buttons",
+        "stitching",
+        "shirt",
+        "two_toned",
+        "regular",
+        "musclebound",
+        "loose_sleeved",
+        "large_cuffed",
+        "thin_sleeved",
+        "shoulder_pads"
+      ],
+      "componentCount": 30,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/areas/area_varrock/interfaces/player_kit_tailor_torso_woman.if",
+      "components": [
+        "confirm",
+        "plain",
+        "crop_top",
+        "polo_neck",
+        "simple",
+        "torn",
+        "short_sleeves",
+        "bare_arms",
+        "muscley",
+        "long_sleeved",
+        "large_cuffs"
+      ],
+      "componentCount": 11,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/areas/area_vt/interfaces/shoestore.if",
+      "components": [
+        "confirm",
+        "shoe1",
+        "shoe2",
+        "shoe3",
+        "shoe4",
+        "shoe5",
+        "shoe6",
+        "brown",
+        "khaki",
+        "ashen",
+        "dark",
+        "terracotta",
+        "grey"
+      ],
+      "componentCount": 13,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/general/interfaces/book.if",
+      "components": [
+        "close",
+        "book_title",
+        "page_left_index_1",
+        "page_left_model_1",
+        "page_left_index_2",
+        "page_left_model_2",
+        "page_left_index_3",
+        "page_left_model_3",
+        "page_left_index_4",
+        "page_left_model_4",
+        "page_left_index_5",
+        "page_left_model_5",
+        "page_left_index_6",
+        "page_left_model_6",
+        "page_left_index_7",
+        "page_left_model_7",
+        "page_left_index_8",
+        "page_left_model_8",
+        "page_left_index_9",
+        "page_left_model_9",
+        "page_left_index_10",
+        "page_left_model_10",
+        "page_left_index_11",
+        "page_left_model_11",
+        "page_right_index_1",
+        "page_right_model_1",
+        "page_right_index_2",
+        "page_right_model_2",
+        "page_right_index_3",
+        "page_right_model_3",
+        "page_right_index_4",
+        "page_right_model_4",
+        "page_right_index_5",
+        "page_right_model_5",
+        "page_right_index_6",
+        "page_right_model_6",
+        "page_right_index_7",
+        "page_right_model_7",
+        "page_right_index_8",
+        "page_right_model_8",
+        "page_right_index_9",
+        "page_right_model_9",
+        "page_right_index_10",
+        "page_right_model_10",
+        "page_right_index_11",
+        "page_right_model_11",
+        "page_left_button",
+        "page_right_button",
+        "page_left_text_1",
+        "page_left_text_2",
+        "page_left_text_3",
+        "page_left_text_4",
+        "page_left_text_5",
+        "page_left_text_6",
+        "page_left_text_7",
+        "page_left_text_8",
+        "page_left_text_9",
+        "page_left_text_10",
+        "page_left_text_11",
+        "page_right_text_1",
+        "page_right_text_2",
+        "page_right_text_3",
+        "page_right_text_4",
+        "page_right_text_5",
+        "page_right_text_6",
+        "page_right_text_7",
+        "page_right_text_8",
+        "page_right_text_9",
+        "page_right_text_10",
+        "page_right_text_11"
+      ],
+      "componentCount": 70,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/general/interfaces/xplamp.if",
+      "components": [
+        "title",
+        "close",
+        "attack",
+        "strength",
+        "ranged",
+        "magic",
+        "defence",
+        "hitpoints",
+        "prayer",
+        "agility",
+        "herblore",
+        "thieving",
+        "crafting",
+        "runecraft",
+        "mining",
+        "smithing",
+        "fishing",
+        "cooking",
+        "firemaking",
+        "woodcutting",
+        "fletching",
+        "confirm"
+      ],
+      "componentCount": 22,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/interface_bank/interfaces/bank_main.if",
+      "components": [
+        "inv"
+      ],
+      "componentCount": 1,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/interface_bank/interfaces/bank_side.if",
+      "components": [
+        "inv"
+      ],
+      "componentCount": 1,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/interface_chat/interfaces/multiobj2.if",
+      "components": [
+        "obj1",
+        "obj2",
+        "objtext1",
+        "objtext2",
+        "title"
+      ],
+      "componentCount": 5,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/interface_chat/interfaces/skill_multi2.if",
+      "components": [
+        "swordl",
+        "swordr",
+        "model_a",
+        "model_b",
+        "makex_a",
+        "make10_a",
+        "make5_a",
+        "make1_a",
+        "makex_b",
+        "make10_b",
+        "make5_b",
+        "make1_b",
+        "prompt"
+      ],
+      "componentCount": 13,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/interface_chat/interfaces/skill_multi3.if",
+      "components": [
+        "swordl",
+        "swordr",
+        "model_a",
+        "model_b",
+        "model_c",
+        "makex_a",
+        "make10_a",
+        "make5_a",
+        "make1_a",
+        "makex_b",
+        "make10_b",
+        "make5_b",
+        "make1_b",
+        "makex_c",
+        "make10_c",
+        "make5_c",
+        "make1_c",
+        "prompt"
+      ],
+      "componentCount": 18,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/interface_chat/interfaces/skill_multi4.if",
+      "components": [
+        "swordl",
+        "swordr",
+        "model_a",
+        "model_b",
+        "model_c",
+        "model_d",
+        "makex_a",
+        "make10_a",
+        "make5_a",
+        "make1_a",
+        "makex_b",
+        "make10_b",
+        "make5_b",
+        "make1_b",
+        "makex_c",
+        "make10_c",
+        "make5_c",
+        "make1_c",
+        "makex_d",
+        "make10_d",
+        "make5_d",
+        "make1_d",
+        "prompt"
+      ],
+      "componentCount": 23,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/interface_chat/interfaces/skill_multi5.if",
+      "components": [
+        "swordl",
+        "swordr",
+        "model_a",
+        "model_b",
+        "model_c",
+        "model_d",
+        "model_e",
+        "makex_a",
+        "make10_a",
+        "make5_a",
+        "make1_a",
+        "makex_b",
+        "make10_b",
+        "make5_b",
+        "make1_b",
+        "makex_c",
+        "make10_c",
+        "make5_c",
+        "make1_c",
+        "makex_d",
+        "make10_d",
+        "make5_d",
+        "make1_d",
+        "makex_e",
+        "make10_e",
+        "make5_e",
+        "make1_e",
+        "prompt"
+      ],
+      "componentCount": 28,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/interface_trade/interfaces/tradeconfirm.if",
+      "components": [
+        "otherinv1",
+        "inv2",
+        "otherinv2",
+        "inv1",
+        "accept",
+        "decline",
+        "inv_nothing",
+        "otherinv_nothing"
+      ],
+      "componentCount": 8,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/interface_trade/interfaces/trademain.if",
+      "components": [
+        "inv",
+        "otherinv",
+        "otherplayer",
+        "accept",
+        "decline",
+        "status",
+        "close"
+      ],
+      "componentCount": 7,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/interface_trade/interfaces/tradeside.if",
+      "components": [
+        "inv"
+      ],
+      "componentCount": 1,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/interfaces/castlewars_trade.if",
+      "components": [
+        "helm",
+        "body",
+        "legs",
+        "sword",
+        "shield",
+        "manual"
+      ],
+      "componentCount": 6,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/interfaces/horror_metaldoor.if",
+      "components": [
+        "horror_fire",
+        "horror_air",
+        "horror_earth",
+        "horror_water",
+        "horror_ranging",
+        "horror_melee"
+      ],
+      "componentCount": 6,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/interfaces/swamp_boatjourney.if",
+      "components": [
+        "shipmodel"
+      ],
+      "componentCount": 1,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/levelup/interfaces/levelup_agility.if",
+      "components": [
+        "line1",
+        "line2",
+        "continue",
+        "icon"
+      ],
+      "componentCount": 4,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/levelup/interfaces/levelup_attack.if",
+      "components": [
+        "line1",
+        "line2",
+        "continue",
+        "icon",
+        "icon2"
+      ],
+      "componentCount": 5,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/levelup/interfaces/levelup_cooking.if",
+      "components": [
+        "line1",
+        "line2",
+        "continue",
+        "icon"
+      ],
+      "componentCount": 4,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/levelup/interfaces/levelup_crafting.if",
+      "components": [
+        "line1",
+        "line2",
+        "continue",
+        "icon",
+        "icon2"
+      ],
+      "componentCount": 5,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/levelup/interfaces/levelup_defence.if",
+      "components": [
+        "line1",
+        "line2",
+        "continue",
+        "icon"
+      ],
+      "componentCount": 4,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/levelup/interfaces/levelup_firemaking.if",
+      "components": [
+        "line1",
+        "line2",
+        "continue",
+        "icon"
+      ],
+      "componentCount": 4,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/levelup/interfaces/levelup_fishing.if",
+      "components": [
+        "line1",
+        "line2",
+        "continue",
+        "icon"
+      ],
+      "componentCount": 4,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/levelup/interfaces/levelup_fletching.if",
+      "components": [
+        "line1",
+        "line2",
+        "continue",
+        "icon",
+        "icon2"
+      ],
+      "componentCount": 5,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/levelup/interfaces/levelup_herblore.if",
+      "components": [
+        "line1",
+        "line2",
+        "continue",
+        "icon"
+      ],
+      "componentCount": 4,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/levelup/interfaces/levelup_hitpoints.if",
+      "components": [
+        "line1",
+        "line2",
+        "continue",
+        "icon"
+      ],
+      "componentCount": 4,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/levelup/interfaces/levelup_magic.if",
+      "components": [
+        "line1",
+        "line2",
+        "continue",
+        "icon"
+      ],
+      "componentCount": 4,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/levelup/interfaces/levelup_mining.if",
+      "components": [
+        "line1",
+        "line2",
+        "continue",
+        "icon"
+      ],
+      "componentCount": 4,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/levelup/interfaces/levelup_prayer.if",
+      "components": [
+        "line1",
+        "line2",
+        "continue",
+        "icon"
+      ],
+      "componentCount": 4,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/levelup/interfaces/levelup_ranged.if",
+      "components": [
+        "line1",
+        "line2",
+        "continue",
+        "icon",
+        "icon2"
+      ],
+      "componentCount": 5,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/levelup/interfaces/levelup_runecraft.if",
+      "components": [
+        "line1",
+        "line2",
+        "continue",
+        "icon"
+      ],
+      "componentCount": 4,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/levelup/interfaces/levelup_smithing.if",
+      "components": [
+        "line1",
+        "line2",
+        "continue",
+        "icon"
+      ],
+      "componentCount": 4,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/levelup/interfaces/levelup_strength.if",
+      "components": [
+        "line1",
+        "line2",
+        "continue",
+        "icon"
+      ],
+      "componentCount": 4,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/levelup/interfaces/levelup_thieving.if",
+      "components": [
+        "line1",
+        "line2",
+        "continue",
+        "icon"
+      ],
+      "componentCount": 4,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/levelup/interfaces/levelup_woodcutting.if",
+      "components": [
+        "line1",
+        "line2",
+        "continue",
+        "icon"
+      ],
+      "componentCount": 4,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/macro events/interfaces/macro_cube.if",
+      "components": [
+        "center_shape_model",
+        "side_shape_model",
+        "top_shape_model",
+        "question",
+        "answer_button1",
+        "answer_button2",
+        "answer_button3",
+        "answer_box1",
+        "answer_box2",
+        "answer_box3"
+      ],
+      "componentCount": 10,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/minigames/game_duelarena/interfaces/duel_confirm.if",
+      "components": [
+        "inv",
+        "inv_nothing",
+        "otherinv_nothing",
+        "otherinv",
+        "before_rule_line2",
+        "before_rule_line3",
+        "accept_text",
+        "before_rule_line4",
+        "before_rule_line5",
+        "during_rule_line1",
+        "during_rule_line2",
+        "during_rule_line3",
+        "during_rule_line4",
+        "status",
+        "during_rule_line5",
+        "during_rule_line6",
+        "during_rule_line7",
+        "during_rule_line8",
+        "before_rule_line1",
+        "during_rule_line9",
+        "during_rule_line10",
+        "during_rule_line11",
+        "decline_text",
+        "accept",
+        "decline"
+      ],
+      "componentCount": 25,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/minigames/game_duelarena/interfaces/duel_scoreboard.if",
+      "components": [
+        "duel2",
+        "duel1",
+        "duel3",
+        "duel4",
+        "duel5",
+        "duel6",
+        "duel7",
+        "duel8",
+        "duel9",
+        "duel10",
+        "duel11",
+        "duel12",
+        "duel13",
+        "duel14",
+        "duel15",
+        "duel16",
+        "duel17",
+        "duel18",
+        "duel19",
+        "duel20",
+        "duel21",
+        "duel22",
+        "duel23",
+        "duel24",
+        "duel25",
+        "duel26",
+        "duel27",
+        "duel28",
+        "duel29",
+        "duel30",
+        "duel31",
+        "duel32",
+        "duel33",
+        "duel34",
+        "duel35",
+        "duel36",
+        "duel37",
+        "duel38",
+        "duel39",
+        "duel40",
+        "duel41",
+        "duel42",
+        "duel43",
+        "duel44",
+        "duel45",
+        "duel46",
+        "duel47",
+        "duel48",
+        "duel49",
+        "duel50"
+      ],
+      "componentCount": 50,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/minigames/game_duelarena/interfaces/duel_select_type.if",
+      "components": [
+        "inv",
+        "otherinv",
+        "accept",
+        "accept_text",
+        "decline",
+        "decline_text",
+        "otherplayer",
+        "status",
+        "no_forfeit_text",
+        "no_magic_text",
+        "no_ranged_text",
+        "no_melee_text",
+        "no_weapons_text",
+        "no_potions_text",
+        "no_food_text",
+        "no_prayer_text",
+        "no_movement_text",
+        "no_armour_text",
+        "no_forfeit",
+        "no_movement",
+        "no_weapons",
+        "no_armour",
+        "no_ranged",
+        "no_melee",
+        "no_magic",
+        "no_potions",
+        "no_food",
+        "no_prayer",
+        "obstacle_text",
+        "obstacles",
+        "no_jewelry_text",
+        "flower_power_text",
+        "flower_power",
+        "no_jewelry",
+        "no_specs",
+        "no_specs_text"
+      ],
+      "componentCount": 36,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/minigames/game_duelarena/interfaces/duel_side.if",
+      "components": [
+        "inv"
+      ],
+      "componentCount": 1,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/minigames/game_duelarena/interfaces/duel_win.if",
+      "components": [
+        "spoils",
+        "combat_level",
+        "displayname"
+      ],
+      "componentCount": 3,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/minigames/game_gamesroom/boardgames_draughts/interfaces/boardgames_draughts_options.if",
+      "components": [
+        "challenge",
+        "30seconds_text",
+        "30seconds_radio",
+        "1minute_radio",
+        "2minutes_radio",
+        "15seconds_radio",
+        "1minute_text",
+        "2minutes_text",
+        "15seconds_text",
+        "firerune_radio",
+        "firerune_model",
+        "waterrune_model",
+        "earthrune_model",
+        "airrune_model",
+        "mindrune_model",
+        "bodyrune_model",
+        "naturerune_model",
+        "chaosrune_model",
+        "lawrune_model",
+        "cosmicrune_model",
+        "bloodrune_model",
+        "soulrune_model",
+        "waterrune_radio",
+        "earthrune_radio",
+        "airrune_radio",
+        "mindrune_radio",
+        "bodyrune_radio",
+        "naturerune_radio",
+        "chaosrune_radio",
+        "lawrune_radio",
+        "cosmicrune_radio",
+        "bloodrune_radio",
+        "soulrune_radio",
+        "ranked_text",
+        "ranked_radio"
+      ],
+      "componentCount": 35,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/minigames/game_gamesroom/boardgames_draughts/interfaces/boardgames_draughts_view.if",
+      "components": [
+        "p1_name",
+        "p2_name",
+        "boardinv",
+        "winner",
+        "p1_rune",
+        "p2_rune",
+        "status1",
+        "status2"
+      ],
+      "componentCount": 8,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/minigames/game_gamesroom/boardgames_draughts/interfaces/boardgames_draughts.if",
+      "components": [
+        "p1_name",
+        "p2_name",
+        "resign",
+        "offer_draw",
+        "turn_name",
+        "status2",
+        "runeflash",
+        "boardinv",
+        "status1",
+        "winner",
+        "p1_rune",
+        "p2_rune",
+        "sandtimer"
+      ],
+      "componentCount": 13,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/minigames/game_gamesroom/boardgames_runelink/interfaces/boardgames_runelink_options.if",
+      "components": [
+        "challenge",
+        "30seconds_text",
+        "30seconds_radio",
+        "1minute_radio",
+        "2minutes_radio",
+        "15seconds_radio",
+        "1minute_text",
+        "2minutes_text",
+        "15seconds_text",
+        "firerune_radio",
+        "firerune_model",
+        "waterrune_model",
+        "earthrune_model",
+        "airrune_model",
+        "mindrune_model",
+        "bodyrune_model",
+        "naturerune_model",
+        "chaosrune_model",
+        "lawrune_model",
+        "cosmicrune_model",
+        "bloodrune_model",
+        "soulrune_model",
+        "waterrune_radio",
+        "earthrune_radio",
+        "airrune_radio",
+        "mindrune_radio",
+        "bodyrune_radio",
+        "naturerune_radio",
+        "chaosrune_radio",
+        "lawrune_radio",
+        "cosmicrune_radio",
+        "bloodrune_radio",
+        "soulrune_radio",
+        "ranked_text",
+        "ranked_radio"
+      ],
+      "componentCount": 35,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/minigames/game_gamesroom/boardgames_runelink/interfaces/boardgames_runelink_view.if",
+      "components": [
+        "p1_name",
+        "p2_name",
+        "boardinv",
+        "winner",
+        "p1_rune",
+        "p2_rune",
+        "status1",
+        "status2"
+      ],
+      "componentCount": 8,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/minigames/game_gamesroom/boardgames_runelink/interfaces/boardgames_runelink.if",
+      "components": [
+        "p1_name",
+        "p2_name",
+        "sandtimer",
+        "offer_draw",
+        "turn_name",
+        "runeflash",
+        "boardinv",
+        "status2",
+        "status1",
+        "column_1",
+        "column_2",
+        "column_3",
+        "column_4",
+        "column_5",
+        "column_6",
+        "column_7",
+        "winner",
+        "p1_rune",
+        "p2_rune"
+      ],
+      "componentCount": 19,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/minigames/game_gamesroom/general/interfaces/boardgames_challenge.if",
+      "components": [
+        "select",
+        "draughts_radio",
+        "runelink_radio",
+        "draughts_text",
+        "runelink_text",
+        "draughts_rank",
+        "runelink_rank"
+      ],
+      "componentCount": 7,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/minigames/game_partyroom/interfaces/party_drop_chest_side.if",
+      "components": [
+        "inv"
+      ],
+      "componentCount": 1,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/minigames/game_partyroom/interfaces/party_drop_chest.if",
+      "components": [
+        "inv",
+        "playerinv"
+      ],
+      "componentCount": 2,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/minigames/game_trail/interfaces/trail_reward.if",
+      "components": [
+        "inv"
+      ],
+      "componentCount": 1,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/minigames/game_trail/interfaces/trail_sextant.if",
+      "components": [
+        "get_location"
+      ],
+      "componentCount": 1,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/minigames/game_trawler/interfaces/trawler_catch.if",
+      "components": [
+        "inv"
+      ],
+      "componentCount": 1,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/music/interfaces/music.if",
+      "components": [
+        "adventure",
+        "al_kharid",
+        "alone",
+        "ambient_jungle",
+        "arabian",
+        "arabian2",
+        "arabian3",
+        "arabique",
+        "army_of_darkness",
+        "arrival",
+        "attack1",
+        "attack2",
+        "attack3",
+        "attack4",
+        "attack5",
+        "attack6",
+        "attention",
+        "autumn_voyage",
+        "background",
+        "ballad_of_enchantment",
+        "baroque",
+        "beyond",
+        "big_chords",
+        "book_of_spells",
+        "camelot",
+        "cave_background",
+        "cavern",
+        "chain_of_command",
+        "crystal_cave",
+        "crystal_sword",
+        "dangerous",
+        "dark",
+        "deep_wildy",
+        "desert_voyage",
+        "doorways",
+        "dream",
+        "dunjun",
+        "egypt",
+        "emotion",
+        "expanse",
+        "expecting",
+        "faerie",
+        "fanfare",
+        "fanfare2",
+        "fanfare3",
+        "fishing",
+        "flute_salad",
+        "forever",
+        "gaol",
+        "garden",
+        "gnome_king",
+        "gnome_theme",
+        "gnome_village",
+        "gnome_village2",
+        "gnome",
+        "gnomeball",
+        "greatness",
+        "harmony",
+        "high_seas",
+        "horizon",
+        "iban",
+        "in_the_manor",
+        "inspiration",
+        "intrepid",
+        "jollyr",
+        "jungle_island",
+        "jungly1",
+        "jungly2",
+        "jungly3",
+        "knightly",
+        "lasting",
+        "legion",
+        "lightness",
+        "lightwalk",
+        "long_ago",
+        "long_way_home",
+        "march",
+        "lullaby",
+        "mage_arena",
+        "magic_dance",
+        "magical_journey",
+        "medieval",
+        "mellow",
+        "miles_away",
+        "miracle_dance",
+        "monarch_waltz",
+        "moody",
+        "neverland",
+        "newbie_melody",
+        "nightfall",
+        "oriental",
+        "overture",
+        "parade",
+        "quest",
+        "regal",
+        "reggae",
+        "reggae2",
+        "riverside",
+        "royale",
+        "rune_essence",
+        "sad_meadow",
+        "scape_cave",
+        "scape_main",
+        "scape_sad",
+        "scape_wild",
+        "sea_shanty",
+        "sea_shanty2",
+        "serenade",
+        "serene",
+        "shine",
+        "soundscape",
+        "spirit",
+        "splendour",
+        "spooky",
+        "spooky_jungle",
+        "starlight",
+        "still_night",
+        "the_desert",
+        "the_shadow",
+        "the_tower",
+        "trawler",
+        "trawler_minor",
+        "tree_spirits",
+        "tribal_background",
+        "tribal",
+        "tribal2",
+        "trinity",
+        "troubled",
+        "underground",
+        "unknown_land",
+        "underground_pass",
+        "upcoming",
+        "venture",
+        "vision",
+        "voodoo_cult",
+        "voyage",
+        "wander",
+        "waterfall",
+        "wilderness2",
+        "wilderness3",
+        "wilderness4",
+        "witching",
+        "wonder",
+        "wonderous",
+        "workshop",
+        "start",
+        "talking_forest",
+        "theme",
+        "expedition",
+        "emperor",
+        "scape_soft",
+        "yesteryear",
+        "shining",
+        "lonesome",
+        "tomorrow",
+        "duel_arena",
+        "ice_melody",
+        "wolf_mountain",
+        "harmony2",
+        "venture2",
+        "landlubber",
+        "undercurrent",
+        "zealot",
+        "cellar_song",
+        "escape",
+        "close_quarters",
+        "heart_and_mind",
+        "nomad",
+        "chompy_hunt",
+        "grumpy",
+        "forbidden",
+        "cursed",
+        "understanding",
+        "stratosphere",
+        "twilight",
+        "mausoleum",
+        "morytania",
+        "village",
+        "grotto",
+        "natural",
+        "waterlogged",
+        "stagnant",
+        "dead_quiet",
+        "aztec",
+        "time_out",
+        "principality",
+        "hermit",
+        "karamja_jam",
+        "contest",
+        "tremble",
+        "sojourn",
+        "mad_eadgar",
+        "marzipan",
+        "righteousness",
+        "insect_queen",
+        "breeze",
+        "well_of_voyage",
+        "crystal_castle",
+        "exposed",
+        "lost_soul"
+      ],
+      "componentCount": 265,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/player/interfaces/inventory.if",
+      "components": [
+        "inv"
+      ],
+      "componentCount": 1,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/player/interfaces/logout.if",
+      "components": [
+        "try_logout"
+      ],
+      "componentCount": 1,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/player/interfaces/questlist.if",
+      "components": [
+        "fortress",
+        "cook",
+        "demon",
+        "runemysteries",
+        "doric",
+        "priest",
+        "gobdip",
+        "haunted",
+        "imp",
+        "hunt",
+        "prince",
+        "romeojuliet",
+        "sheep",
+        "blackarmgang",
+        "squire",
+        "vampire",
+        "hetty",
+        "itwatchtower",
+        "waterfall",
+        "ball",
+        "biohazard",
+        "cog",
+        "itexam",
+        "chompybird",
+        "mcannon",
+        "crest",
+        "arena",
+        "fishingcompo",
+        "fluffs",
+        "grandtree",
+        "hazeelcult",
+        "hero",
+        "junglepotion",
+        "legends",
+        "zanaris",
+        "arthur",
+        "drunkmonk",
+        "murder",
+        "itgronigen",
+        "elena",
+        "scorpcatcher",
+        "seaslug",
+        "sheepherder",
+        "zombiequeen",
+        "ikov",
+        "desertrescue",
+        "tree",
+        "totem",
+        "upass",
+        "dragon",
+        "elemental_workshop",
+        "druid",
+        "priestperil",
+        "druidspirit",
+        "death",
+        "troll",
+        "eadgar",
+        "tbwt",
+        "regicide",
+        "mortton",
+        "misc",
+        "viking",
+        "grail",
+        "horror",
+        "hauntedmine",
+        "mm",
+        "troll_love",
+        "routequest"
+      ],
+      "componentCount": 68,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/player/interfaces/skill_guide.if",
+      "components": [
+        "skill_name",
+        "back",
+        "level1",
+        "level2",
+        "level3",
+        "level4",
+        "level5",
+        "level6",
+        "level7",
+        "level8",
+        "level9",
+        "level10",
+        "level11",
+        "level12",
+        "level13",
+        "level14",
+        "level15",
+        "level16",
+        "level17",
+        "level18",
+        "level19",
+        "level20",
+        "level21",
+        "level22",
+        "level23",
+        "level24",
+        "level25",
+        "level26",
+        "level27",
+        "level28",
+        "level29",
+        "level30",
+        "level31",
+        "level32",
+        "level33",
+        "level34",
+        "level35",
+        "level36",
+        "level37",
+        "level38",
+        "level39",
+        "level40",
+        "text1",
+        "text2",
+        "text3",
+        "text4",
+        "text5",
+        "text6",
+        "text7",
+        "text8",
+        "text9",
+        "text10",
+        "text11",
+        "text12",
+        "text13",
+        "text14",
+        "text15",
+        "text16",
+        "text17",
+        "text18",
+        "text19",
+        "text20",
+        "text21",
+        "text22",
+        "text23",
+        "text24",
+        "text25",
+        "text26",
+        "text27",
+        "text28",
+        "text29",
+        "text30",
+        "text31",
+        "text32",
+        "text33",
+        "text34",
+        "text35",
+        "text36",
+        "text37",
+        "text38",
+        "text39",
+        "text40",
+        "levelinv",
+        "levelinv2",
+        "level",
+        "advancement",
+        "opbacktop",
+        "guide23",
+        "op2",
+        "op3",
+        "guide4",
+        "op4",
+        "guide5",
+        "op5",
+        "guide6",
+        "op6",
+        "guide7",
+        "op7",
+        "guide1",
+        "op1",
+        "skill_members",
+        "guide8",
+        "op8",
+        "guide9",
+        "op9",
+        "guide10",
+        "op10"
+      ],
+      "componentCount": 107,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/player/interfaces/stats.if",
+      "components": [
+        "attack",
+        "hitpoints",
+        "mining",
+        "strength",
+        "agility",
+        "smithing",
+        "defence",
+        "herblore",
+        "fishing",
+        "ranged",
+        "thieving",
+        "cooking",
+        "prayer",
+        "crafting",
+        "firemaking",
+        "magic",
+        "fletching",
+        "woodcutting",
+        "runecrafting"
+      ],
+      "componentCount": 19,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/player/interfaces/wornitems.if",
+      "components": [
+        "stabattack",
+        "slashattack",
+        "crushattack",
+        "magicattack",
+        "rangeattack",
+        "stabdefence",
+        "slashdefence",
+        "crushdefence",
+        "magicdefence",
+        "rangedefence",
+        "strengthbonus",
+        "prayerbonus",
+        "wear"
+      ],
+      "componentCount": 13,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/quests/interfaces/questjournal_scroll.if",
+      "components": [
+        "scrollback",
+        "close",
+        "scroll",
+        "qj1",
+        "qj2",
+        "qj3",
+        "qj4",
+        "qj5",
+        "qj6",
+        "qj7",
+        "qj8",
+        "qj9",
+        "qj10",
+        "qj11",
+        "qj12",
+        "qj13",
+        "qj14",
+        "qj15",
+        "qj16",
+        "qj17",
+        "qj18",
+        "qj19",
+        "qj20",
+        "qj21",
+        "qj22",
+        "qj23",
+        "qj24",
+        "qj25",
+        "qj26",
+        "qj27",
+        "qj28",
+        "qj29",
+        "qj30",
+        "qj31",
+        "qj32",
+        "qj33",
+        "qj34",
+        "qj35",
+        "qj36",
+        "qj37",
+        "qj38",
+        "qj39",
+        "qj40",
+        "qj41",
+        "qj42",
+        "qj43",
+        "qj44",
+        "qj45",
+        "qj46",
+        "qj47",
+        "qj48",
+        "qj49",
+        "qj50",
+        "ifquestname"
+      ],
+      "componentCount": 54,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/quests/quest_priestperil/interfaces/priestperil_gravemonument.if",
+      "components": [
+        "monumentmodel",
+        "monumenttext"
+      ],
+      "componentCount": 2,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/shop/interfaces/shop_template_side.if",
+      "components": [
+        "inv"
+      ],
+      "componentCount": 1,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/shop/interfaces/shop_template.if",
+      "components": [
+        "inv"
+      ],
+      "componentCount": 1,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/skill_combat/interfaces/magic/combat_staff_2.if",
+      "components": [
+        "preview",
+        "name",
+        "staff2c",
+        "staff2b",
+        "staff2a",
+        "auto_toggle",
+        "auto_spell",
+        "auto_choose"
+      ],
+      "componentCount": 8,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/skill_combat/interfaces/magic/staff_spells.if",
+      "components": [
+        "ssb0",
+        "ssb1",
+        "ssb2",
+        "ssb3",
+        "ssb4",
+        "ssb5",
+        "ssb6",
+        "ssb7",
+        "ssb8",
+        "ssb9",
+        "ssb10",
+        "ssb11",
+        "ssb12",
+        "ssb13",
+        "ssb14",
+        "ssb15",
+        "cancelspell"
+      ],
+      "componentCount": 17,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/skill_combat/interfaces/melee/combat_axe.if",
+      "components": [
+        "preview",
+        "name",
+        "axe101",
+        "axe0",
+        "axe3",
+        "axe2",
+        "axe1",
+        "specbar_layer",
+        "specbar"
+      ],
+      "componentCount": 9,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/skill_combat/interfaces/melee/combat_blunt.if",
+      "components": [
+        "preview",
+        "name",
+        "blunt101",
+        "blunt2",
+        "blunt1",
+        "blunt0",
+        "specbar_layer",
+        "specbar"
+      ],
+      "componentCount": 8,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/skill_combat/interfaces/melee/combat_claw.if",
+      "components": [
+        "preview",
+        "name",
+        "claw101",
+        "claw0",
+        "claw3",
+        "claw2",
+        "claw1",
+        "specbar_layer",
+        "specbar"
+      ],
+      "componentCount": 9,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/skill_combat/interfaces/melee/combat_hacksword.if",
+      "components": [
+        "preview",
+        "name",
+        "hack101",
+        "hack0",
+        "hack3",
+        "hack2",
+        "hack1",
+        "specbar_layer",
+        "specbar"
+      ],
+      "componentCount": 9,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/skill_combat/interfaces/melee/combat_heavysword.if",
+      "components": [
+        "preview",
+        "name",
+        "heavy101",
+        "heavy0",
+        "heavy3",
+        "heavy2",
+        "heavy1",
+        "specbar_layer",
+        "specbar"
+      ],
+      "componentCount": 9,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/skill_combat/interfaces/melee/combat_pickaxe.if",
+      "components": [
+        "preview",
+        "name",
+        "pickaxe101",
+        "pickaxe0",
+        "pickaxe3",
+        "pickaxe2",
+        "pickaxe1",
+        "specbar_layer",
+        "specbar"
+      ],
+      "componentCount": 9,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/skill_combat/interfaces/melee/combat_polearm.if",
+      "components": [
+        "preview",
+        "name",
+        "polearm101",
+        "polearm0",
+        "polearm2",
+        "polearm1",
+        "specbar_layer",
+        "specbar"
+      ],
+      "componentCount": 8,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/skill_combat/interfaces/melee/combat_scythe.if",
+      "components": [
+        "preview",
+        "name",
+        "scythe101",
+        "scythe0",
+        "scythe3",
+        "scythe2",
+        "scythe1"
+      ],
+      "componentCount": 7,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/skill_combat/interfaces/melee/combat_spear.if",
+      "components": [
+        "preview",
+        "name",
+        "spear101",
+        "spear0",
+        "spear3",
+        "spear2",
+        "spear1",
+        "specbar_layer",
+        "specbar"
+      ],
+      "componentCount": 9,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/skill_combat/interfaces/melee/combat_spiked.if",
+      "components": [
+        "preview",
+        "name",
+        "spiked101",
+        "spiked0",
+        "spiked3",
+        "spiked2",
+        "spiked1",
+        "specbar_layer",
+        "specbar"
+      ],
+      "componentCount": 9,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/skill_combat/interfaces/melee/combat_stabsword.if",
+      "components": [
+        "preview",
+        "name",
+        "stab101",
+        "stab0",
+        "stab3",
+        "stab2",
+        "stab1",
+        "specbar_layer",
+        "specbar"
+      ],
+      "componentCount": 9,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/skill_combat/interfaces/melee/combat_unarmed.if",
+      "components": [
+        "name",
+        "unarmed101",
+        "unarmed0",
+        "unarmed2",
+        "unarmed1",
+        "specbar_layer",
+        "specbar"
+      ],
+      "componentCount": 7,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/skill_combat/interfaces/ranged/combat_bow.if",
+      "components": [
+        "preview",
+        "name",
+        "bow101",
+        "bow2",
+        "bow1",
+        "bow0",
+        "specbar_layer",
+        "specbar"
+      ],
+      "componentCount": 8,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/skill_combat/interfaces/ranged/combat_crossbow.if",
+      "components": [
+        "preview",
+        "name",
+        "crossbow101",
+        "crossbow2",
+        "crossbow1",
+        "crossbow0",
+        "specbar_layer",
+        "specbar"
+      ],
+      "componentCount": 8,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/skill_combat/interfaces/ranged/combat_thrown.if",
+      "components": [
+        "preview",
+        "name",
+        "thrown101",
+        "thrown2",
+        "thrown1",
+        "thrown0",
+        "specbar_layer",
+        "specbar"
+      ],
+      "componentCount": 8,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/skill_crafting/interfaces/crafting_jewelry.if",
+      "components": [
+        "ring_mould",
+        "rings_title",
+        "rings_layer",
+        "rings_inv",
+        "rings1",
+        "rings2",
+        "rings3",
+        "rings4",
+        "rings5",
+        "necklace_mould",
+        "necklaces_title",
+        "necklaces_layer",
+        "necklaces_inv",
+        "necklaces1",
+        "necklaces2",
+        "necklaces3",
+        "necklaces4",
+        "necklaces5",
+        "amulet_mould",
+        "amulets_title",
+        "amulets_layer",
+        "amulets_inv",
+        "amulets1",
+        "amulets2",
+        "amulets3",
+        "amulets4",
+        "amulets5"
+      ],
+      "componentCount": 27,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/skill_magic/interfaces/magic.if",
+      "components": [
+        "wind_strike",
+        "confuse",
+        "water_strike",
+        "enchant_lvl1",
+        "earth_strike",
+        "weaken",
+        "fire_strike",
+        "bones_to_bananas",
+        "wind_bolt",
+        "curse",
+        "lowlvl_alchemy",
+        "water_bolt",
+        "varrock_teleport",
+        "enchant_lvl2",
+        "earth_bolt",
+        "lumbridge_teleport",
+        "telekinetic_grab",
+        "fire_bolt",
+        "falador_teleport",
+        "crumble_undead",
+        "wind_blast",
+        "superheat_item",
+        "camelot_teleport",
+        "water_blast",
+        "enchant_lvl3",
+        "earth_blast",
+        "highlvl_alchemy",
+        "water_orb",
+        "enchant_lvl4",
+        "fire_blast",
+        "earth_orb",
+        "wind_wave",
+        "fire_orb",
+        "water_wave",
+        "air_orb",
+        "enchant_lvl5",
+        "earth_wave",
+        "fire_wave",
+        "saradomin_strike",
+        "claws_of_guthix",
+        "flames_of_zamorak",
+        "charge",
+        "iban_blast",
+        "ardougne_teleport",
+        "watchtower_teleport",
+        "vulnerability",
+        "enfeeble",
+        "stun",
+        "bind",
+        "snare",
+        "entangle",
+        "trollheim_teleport"
+      ],
+      "componentCount": 52,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/skill_prayer/interfaces/prayer.if",
+      "components": [
+        "prayer_thickskin",
+        "prayer_strengthburst",
+        "prayer_clarity",
+        "prayer_rockskin",
+        "prayer_superhumanstrength",
+        "prayer_improvedreflexes",
+        "prayer_rapidrestore",
+        "prayer_rapidheal",
+        "prayer_protectitems",
+        "prayer_steelskin",
+        "prayer_ultimatestrength",
+        "prayer_incrediblereflexes",
+        "prayer_protectfrommagic",
+        "prayer_protectfrommissiles",
+        "prayer_protectfrommelee"
+      ],
+      "componentCount": 15,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/skill_smithing/interfaces/smithing.if",
+      "components": [
+        "other_layer",
+        "column1",
+        "column2",
+        "column3",
+        "column4",
+        "column5",
+        "stud_layer",
+        "claws_layer",
+        "column_claws"
+      ],
+      "componentCount": 9,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/tutorial/interfaces/player_kit.if",
+      "components": [
+        "accept"
+      ],
+      "componentCount": 1,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    },
+    {
+      "file": "scripts/tutorial/interfaces/tutorial_text.if",
+      "components": [
+        "title",
+        "line1",
+        "line2",
+        "line3",
+        "line4"
+      ],
+      "componentCount": 5,
+      "source": {
+        "repository": "https://github.com/LostCityRS/Content",
+        "branch": "289",
+        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+      }
+    }
+  ]
+}

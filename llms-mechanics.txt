@@ -1,0 +1,475 @@
+# rs2b2t game mechanics excerpts
+
+Evidence boundary: API signatures and game records are source-verified from the pinned public revisions. They are not tested against the live rs2b2t server. Upstream Lost City behaviour can differ from live behaviour.
+
+
+<!-- docs/mechanics/combat-prayer-dialogue.md -->
+
+# Combat, prayer and dialogue
+
+**Source verified:** rs2b0t exposes `Npcs`, `Game`, `Special`, `Prayer` and `ChatDialog` as external package exports. Their public documentation describes combat state, auto-retaliate, special energy, prayer points and dialogue/make menus.
+
+## Combat state
+
+Useful reads:
+
+```ts
+Game.inCombat()
+Game.animating()
+Npc.inCombat
+Npc.health
+Npc.targetsMe()
+Player.combatLevel
+Game.attackedByPlayer()
+```
+
+Useful actions:
+
+```ts
+await npc.interact('Attack')
+Game.setAutoRetaliate(true)
+await Special.arm()
+```
+
+`Npc.health` is the client-visible health value for the NPC, not a promise about its exact server-side hitpoints in every case. `interact('Attack')` dispatches an action; confirm the fight with `Game.inCombat` or the NPC's state.
+
+Avoid clicking Attack every frame. Wait for a state change or use a sensible tick cadence.
+
+## Prayer
+
+`Prayer.points()`, `max()`, `full()`, `known(name)`, `available(name)`, `active(name)`, `set(name, on)` and `clear()` are public.
+
+Prayer names are client-visible strings. Check `known(name)` before relying on a name. When points reach zero, `clear()` is the safe cleanup step.
+
+## Dialogue
+
+`ChatDialog` handles ordinary dialogue, option lists and make menus:
+
+```ts
+if (ChatDialog.isOpen()) {
+    if (ChatDialog.options().length) await ChatDialog.chooseOption('Yes');
+    else if (ChatDialog.canContinue()) await ChatDialog.continue();
+}
+```
+
+For production menus, `isMakeMenu()` and `make(match)` handle the “What would you like to make?” panel. `isMainMakePanel()` and `makeFromPanel()` cover the larger smithing/fletching panel.
+
+`chooseOption()` with no match picks the first option. In a real script, prefer matching the exact option text that represents the outcome you want.
+
+## Evidence boundary
+
+Dialogue option text, prayer names and combat behaviour can differ between the upstream revision and the live server. Treat the public API as the control surface and verify names and outcomes in game.
+
+## Related
+
+- [Npcs](/api/reference/Npcs)
+- [Npc](/api/reference/Npc)
+- [Prayer](/api/reference/Prayer)
+- [ChatDialog](/api/reference/ChatDialog)
+- [Combat mechanic sources](https://github.com/LostCityRS/Engine-TS/tree/289)
+
+
+<!-- docs/mechanics/completion.md -->
+
+# Observable action completion
+
+A script should know when an action actually landed. The safest proof is observable state: an inventory change, an XP change, a tile change, a scene change, a quest status change or a dialogue transition.
+
+## Patterns
+
+### Inventory change
+
+```ts
+const before = Inventory.count('Logs');
+await tree.interact('Chop down');
+const ok = await Execution.delayUntil(() => Inventory.count('Logs') > before, 8000);
+```
+
+### Position change
+
+```ts
+const before = Game.tile()?.toString();
+await Traversal.walkTo(destination, { radius: 2 });
+const arrived = await Execution.delayUntil(() => {
+    const tile = Game.tile();
+    return !!tile && new Tile(tile.x, tile.z, tile.level).distanceTo(destination) <= 2;
+}, 5000);
+```
+
+### XP change
+
+Subscribe to `skill.xp` or compare `Skills.xp(name)` before and after. XP can be a more reliable proof of gathering or production than an animation.
+
+### Scene / entity change
+
+After a level change, loc queries can be empty for about a tick. Wait and re-query.
+
+## What is not proof
+
+- A `true` return from `interact()`.
+- A `true` return from `Game.teleport()`.
+- An animation starting.
+- A menu opening, unless the menu state itself is what you need.
+- A click being dispatched.
+
+## Timeouts
+
+Set a timeout that reflects the action. A short timeout is useful for UI actions; gathering or long walks need more time. On timeout, log the observed state and retry with a backoff rather than spamming the same click.
+
+## Watchdog progress
+
+`Execution.noteProgress()` tells the watchdog about progress that movement and XP cannot see, such as a completed trade. Call it only after the work was observed. Calling it every loop disables stall detection.
+
+## Related
+
+- [Execution](/api/reference/Execution)
+- [Game](/api/reference/Game)
+- [Inventory](/api/reference/Inventory)
+- [Skills](/api/reference/Skills)
+- [Ticks and actions](/mechanics/ticks-and-actions)
+
+
+<!-- docs/mechanics/index.md -->
+
+# Game mechanics for external scripts
+
+This section explains ordinary revision 289 gameplay mechanics that matter when writing external scripts. It is grounded in the public Lost City Engine-TS and Content sources and the public rs2b0t client/API documentation.
+
+It deliberately does **not** document vulnerabilities, packet manipulation, action-spam techniques or private optimisations.
+
+## Evidence labels
+
+Each mechanics page uses these labels:
+
+- **Source verified** — stated by, or directly readable from, the pinned public source.
+- **Derived** — a reasonable conclusion from the source, but not a direct statement.
+- **Unverified** — not confirmed for the live rs2b2t server.
+
+Upstream Lost City behaviour is not automatically identical to live rs2b2t behaviour. When a script depends on exact timing, prices, spawns or quest state, verify it in game.
+
+## Pages
+
+- [Ticks, frames and actions](/mechanics/ticks-and-actions)
+- [Movement, scene readiness and reachability](/mechanics/movement)
+- [Inventory, equipment and banking](/mechanics/inventory-banking)
+- [Skills, resources and production](/mechanics/skills-production)
+- [Combat, prayer and dialogue](/mechanics/combat-prayer-dialogue)
+- [Shops, quests and transport](/mechanics/shops-quests-transport)
+- [Observable action completion](/mechanics/completion)
+
+## Source anchor
+
+- Engine: [LostCityRS/Engine-TS branch 289](https://github.com/LostCityRS/Engine-TS/tree/289)
+- Content: [LostCityRS/Content branch 289](https://github.com/LostCityRS/Content/tree/289)
+- Client API docs: [rs2b2t/rs2b0t docs/reference](https://github.com/rs2b2t/rs2b0t/tree/main/docs/reference)
+
+
+<!-- docs/mechanics/inventory-banking.md -->
+
+# Inventory, equipment and banking
+
+**Source verified:** rs2b0t's `Inventory`, `Equipment`, `Bank` and `Banking` APIs are external package exports. Their docs describe backpack slots, exact-count helpers, bank snapshots, deposit matchers and bank readiness.
+
+## Inventory
+
+```ts
+Inventory.items(): InvItem[]
+Inventory.first(name): InvItem | null
+Inventory.contains(name): boolean
+Inventory.count(name): number
+Inventory.countById(id): number
+Inventory.used(): number
+Inventory.free(): number
+Inventory.isFull(): boolean
+```
+
+`count(name)` sums all matching slots and stacks. `countById(id)` is safer when two different objects share a display name. `free()` is 0 until the pack interface has loaded, so do not treat an early 0 as “full” without checking.
+
+## Item actions
+
+`InvItem.interact(action)` uses a held-item menu label such as `Bury`, `Eat`, `Drop` or `Wield`. `useOn(target)` is “use X with Y”: knife on logs, raw fish on a range, essence on an altar.
+
+Confirm the result with inventory state. For example, dropping reduces `Inventory.used()`; eating reduces the item count.
+
+## Equipment
+
+```ts
+Equipment.items()
+Equipment.contains(name)
+await Equipment.equip(name)
+await Equipment.equipById(id)
+await Equipment.unequip(name)
+```
+
+`equip` and `equipById` act on an item in the backpack. They return after dispatch; verify with `Equipment.contains` if the next step depends on the item being worn.
+
+## Bank readiness
+
+The bank item list arrives after the interface opens. `Bank.loaded()` means “the list is non-empty”, so an empty bank never satisfies it. Use `Bank.ready()` to distinguish an empty snapshot from missing data, or use `Bank.waitReady()`.
+
+After a deposit, `ready()` may already be true from the previous snapshot. Capture `snapshotGeneration()` before the change and wait with `waitSnapshotAfter(generation)`.
+
+## Banking helpers
+
+`Banking.open()` prefers a nearby bank and can use a preset stand. `Banking.bankNearest()` opens a bank, deposits matching items, optionally runs work, and can walk to a return tile.
+
+```ts
+await Banking.bankNearest({
+    deposit: depositAllExcept(['Bronze axe', 'Tinderbox']),
+    returnTo: anchor
+});
+```
+
+**Source verified:** rs2b0t warns not to hand-roll walk + booth clicks in new scripts; prefer `Banking.open`.
+
+## Evidence boundary
+
+This describes the public API contract and documented upstream behaviour. It does not promise that the live rs2b2t bank UI, item names or bank locations are identical.
+
+## Related
+
+- [Inventory](/api/reference/Inventory)
+- [Equipment](/api/reference/Equipment)
+- [Bank](/api/reference/Bank)
+- [Banking](/api/reference/Banking)
+- [Items data](/game/items)
+
+
+<!-- docs/mechanics/movement.md -->
+
+# Movement, scene readiness and reachability
+
+**Source verified:** rs2b0t exposes `Game.sceneReady()`, `Game.sceneState()`, `Traversal`, `DirectNavigator` and `Reachability`. Its docs state that input sent before the scene is ready can be dropped or retried, and that `interact()` sends an action in place without walking to a distant target.
+
+## Scene readiness
+
+```ts
+await Execution.delayUntil(() => Game.ingame() && Game.sceneReady(), 0);
+```
+
+`sceneState()` values documented by rs2b0t:
+
+| Value | Meaning |
+| ---: | - |
+| 0 | idle/loading |
+| 1 | building |
+| 2 | ready |
+
+Do not send menu or walk actions before `sceneReady()` is true.
+
+## Walking
+
+`Traversal.walkTo(dest, opts)` uses the collision pack and door/transport graph. It returns false on timeout or no path and can snap a blocked destination to a reachable tile.
+
+`Traversal.walkResilient(dest, opts)` retries walking, repaths and can bridge a baked-walk gap with scene walking. Retries continue forever by default unless `attempts` is set.
+
+`DirectNavigator` is for same-scene clicks only. Prefer `Traversal` for cross-scene or long routes.
+
+```ts
+const ok = await Traversal.walkTo(new Tile(3208, 3219, 0), { radius: 2, timeoutMs: 60000 });
+```
+
+## Interacting
+
+`interact()` does not path to the target. Walk into reach first:
+
+```ts
+if (tree.distance() > 1) {
+    await Traversal.walkTo(tree.tile(), { radius: 1, timeoutMs: 15000 });
+}
+await tree.interact('Chop down');
+```
+
+Distances are Chebyshev tiles (`Tile.distanceTo`).
+
+## Reachability probes
+
+`Reachability` performs client-side probes against the loaded scene:
+
+- `canReach(tile)`
+- `canStep(from, to)`
+- `lineOfSight(from, to, size?)`
+- `walkable(tile)`
+- `probeable(tile)`
+- `routeProbe(me, maxSteps)`
+- `arrivalProbe()`
+
+These answer “can the loaded scene reach this tile?”, not “will the server accept this route?”. They are useful for arrival checks and small local decisions.
+
+## Scene changes and queries
+
+**Source verified:** rs2b0t documents that loc query results can be empty for about a tick after changing floors. Wait and re-query after a level change instead of concluding the object does not exist.
+
+## Transport
+
+Normal doors, gates, stairs, ladders, boats and portals are handled by the navigation graph and by ordinary `Loc.interact` actions. `Traversal` is the preferred interface.
+
+**Unverified:** Exact route behaviour on live rs2b2t may differ from a local Lost City server if the live world or navigation data differs.
+
+## Related
+
+- [Traversal](/api/reference/Traversal)
+- [Reachability](/api/reference/Reachability)
+- [Game](/api/reference/Game)
+- [World objects](/game/locs)
+- [Transport data](/game/transport)
+
+
+<!-- docs/mechanics/shops-quests-transport.md -->
+
+# Shops, quests and transport
+
+**Source verified:** rs2b0t exports `Shop`, `Quests`, `Traversal` and related helpers. Revision 289 Content contains public shop inventories, quest journals and transport scenery configs.
+
+## Shops
+
+`Shop.open(npcName)` requires the player to be near the keeper; it does not walk. `Shop.stock()` reads the open shop, and `buy(name, n)` / `sell(name, n)` return the units moved.
+
+Shop data extracted from Content is in [Shops](/game/shops). Prices in that dataset are the public source price fields, not a live price simulation.
+
+Confirm a purchase by checking stock or inventory. A returned count of 0 means no units moved.
+
+## Quests
+
+`Quests.all()` lists quest-tab entries and statuses. `Quests.status(name)` returns `notStarted`, `inProgress`, `complete` or `unknown`. `Quests.journal(name)` opens the journal and reads lines.
+
+**Source verified:** rs2b0t's declaration says the quest tab is the authoritative source of quest progress; do not infer it from varps.
+
+Quest data extracted from Content is in [Quests](/game/quests). Requirements are extracted where the public journal scripts express them. Rewards are not invented.
+
+## Transport
+
+`Traversal.walkTo` and `walkResilient` use the public navigation graph. Doors, gates, stairs, ladders, boats and portals are ordinary transport objects. The extracted [Transport](/game/transport) data lists config-level actions and `next_loc_stage` links.
+
+`next_loc_stage` is a config relationship between object variants. It does not prove that the live server transition is unlocked or available.
+
+## Evidence boundary
+
+Quest state, shop stock and transport access are server state. The public data describes revision 289 upstream content, not the current live rs2b2t world.
+
+## Related
+
+- [Shop](/api/reference/Shop)
+- [Quests](/api/reference/Quests)
+- [Traversal](/api/reference/Traversal)
+- [Shops data](/game/shops)
+- [Quests data](/game/quests)
+- [Transport data](/game/transport)
+
+
+<!-- docs/mechanics/skills-production.md -->
+
+# Skills, resources and production
+
+**Source verified:** revision 289 Content defines woodcutting and mining rows in public `.dbtable`/`.dbrow` files, and fishing spot behaviour in public RuneScript. The extracted rows are in [Resources](/game/resources).
+
+## Skill state
+
+```ts
+Skills.level(name)      // base level
+Skills.effective(name)  // boosted/drained level
+Skills.xp(name)
+```
+
+`Skills.index('woodcutting')` returns the client's skill index or `-1`. Skill names are lowercase in the API.
+
+## Gathering model
+
+**Source verified:** Woodcutting and mining scripts check the player's skill level, require a suitable tool, check backpack space, then roll success. The public tables provide level, XP and product data.
+
+Example source facts from revision 289:
+
+- Normal trees: level 0, 25 XP in the table's internal unit, product `logs`.
+- Mining rows provide `rock_level`, `rock_exp`, `rock_output` and respawn values.
+
+The extracted JSON keeps the source numbers as published. Do not assume a particular XP scaling without checking the exact row.
+
+## Tools
+
+The API exports tool catalogs such as `PICKAXES`, `AXES`, `pickaxeReq`, `axeReq`, `bestPickaxe` and `bestAxe`. These are planning helpers built from public data. A tool requirement is not a guarantee that the tool is in your bank or that the live server has the same item IDs.
+
+## Production
+
+Production usually follows one of these flows:
+
+1. Use an item on scenery (`InvItem.useOn(loc)`), then handle a make menu with `ChatDialog.make*`.
+2. Use an item on another item (`useOn(item)`).
+3. Interact with a production loc and choose a product or quantity.
+
+Confirm production by observing inventory or XP changes, not by assuming a menu click completed.
+
+## Resource locations
+
+The [resources dataset](/game/resources) includes source-derived spawn coordinates for tree and rock tables. Use [loc-locations.json](https://github.com/36y/rs2b2t-api-docs/blob/main/data/game/loc-locations.json) for the full interactive loc coordinate index.
+
+Bank proximity is **not** fabricated. Compute it from published bank locations or use the API's public bank catalogs (`BANK_LOCATIONS`, `nearestBank`) at runtime.
+
+## Evidence boundary
+
+The tables are revision 289 upstream data. Live rs2b2t may use different resource placements, rates or requirements.
+
+## Related
+
+- [Skills](/api/reference/Skills)
+- [Inventory](/api/reference/Inventory)
+- [Resources data](/game/resources)
+- [Cooking example](/cookbook/intermediate#production-script)
+
+
+<!-- docs/mechanics/ticks-and-actions.md -->
+
+# Ticks, frames and actions
+
+**Source verified:** rs2b0t's public API documentation describes server ticks as roughly 600 ms and states that `Execution.delayTicks(n)` waits `n` server ticks. `Execution.delay(ms)` waits wall-clock milliseconds. `Game.tick()` returns server ticks observed since the client booted.
+
+## Three different clocks
+
+| Clock | API | Use |
+| - | - | - |
+| Client frame | `Execution.delayUntil`, `loopCadence: { kind: 'frame' }` | React to a state change quickly. |
+| Server tick | `Execution.delayTicks`, `return 600` from `LoopingBot.loop` | Pace actions in game time. |
+| Wall clock | `Execution.delay(ms)` | Short UI settle waits only; not game logic. |
+
+Do not use bare `setTimeout`/`setInterval` inside a script. The client's runtime owns waits so Stop can cancel them and the watchdog can see progress.
+
+## Loop cadence
+
+`LoopingBot.loop()` can return a number to choose the next delay:
+
+- `0` — next client frame.
+- `600` — next server tick.
+- another number — wall-clock milliseconds.
+
+`AbstractBot.loopCadence` can instead be set explicitly to a frame, server-tick or time policy.
+
+## Action dispatch is not completion
+
+Many methods return `boolean | Promise<boolean>`:
+
+- `Npc.interact`, `Loc.interact`, `GroundItem.interact`
+- `InvItem.interact`, `InvItem.useOn`
+- `Game.setCameraYaw`, `Game.setCombatStyle`, `Game.teleport`
+- bank and shop helpers
+
+A `true` value means the client dispatched the action, not that the server completed it. For important actions, wait for observable state:
+
+```ts
+const before = Inventory.count('Logs');
+await tree.interact('Chop down');
+const gotLogs = await Execution.delayUntil(() => Inventory.count('Logs') > before, 8000);
+```
+
+Similarly, `Game.teleport('Camelot')` returning true only means the spell click was dispatched. Wait for the expected tile or plane change before assuming arrival.
+
+## Server tick processing
+
+**Derived:** Server-side actions are processed on world cycles. Movement, skilling, combat and interface changes are not guaranteed to resolve within one client frame. A script that clicks every frame without waiting can issue duplicate or ineffective actions.
+
+Use the minimum cadence that works and confirm the result before retrying.
+
+## Related APIs
+
+- [Execution](/api/reference/Execution)
+- [LoopingBot](/api/reference/LoopingBot)
+- [Game](/api/reference/Game)
+- [Observable completion](/mechanics/completion)

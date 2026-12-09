@@ -36,3 +36,7 @@ Member presence is also not enough to prove API equality. Parameter lists, callb
 ## Updating This Site
 
 When rs2b0t changes, run the generated symbol/member audit, manually verify every new boundary mismatch against source and declarations, check signature/type drift, update semantics and examples, and only document an open PR as stable after it merges.
+
+## Generated evidence
+
+The API dataset at [\data/api/api.json\](https://github.com/36y/rs2b2t-api-docs/blob/main/data/api/api.json) is produced by \	ools/extraction/extract-api.mjs\ from the pinned declaration and runtime shim. Game datasets under \data/game/\ are produced by \	ools/extraction/extract-content.mjs\ from the pinned revision 289 Content checkout. The current audit summary is [\/api/generated-audit\](/api/generated-audit).
