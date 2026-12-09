@@ -145,7 +145,7 @@ export default defineConfig({
       }
     ],
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/rs2b2t/rs2b0t' }
+      { icon: 'github', link: 'https://github.com/36y/rs2b2t-api-docs' }
     ],
     footer: {
       message: 'Independent, source-grounded documentation. Upstream Lost City data is not proof of live rs2b2t behaviour.',
