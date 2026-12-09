@@ -1,0 +1,102 @@
+name: upstream-check
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Compare pinned sources with remote heads
+        run: npm run upstream:report
+
+      - name: Upload change report
+        uses: actions/upload-artifact@v4
+        with:
+          name: upstream-change-report
+          path: research/
+          if-no-files-found: ignore
+
+      - name: Update lock to remote heads
+        id: lock
+        shell: bash
+        run: |
+          node tools/upstream/update-lock.mjs
+          if git diff --quiet -- sources.lock.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Fetch updated pinned sources
+        if: steps.lock.outputs.changed == 'true'
+        run: npm run upstream:fetch
+
+      - name: Regenerate extracted data and documentation
+        if: steps.lock.outputs.changed == 'true'
+        run: |
+          npm run extract
+          npm run audit:members
+          npm run generate
+          npm test
+
+      - name: Type-check and build examples
+        if: steps.lock.outputs.changed == 'true'
+        run: |
+          npm run examples:typecheck
+          npm run examples:build
+
+      - name: Validate proposed update
+        if: steps.lock.outputs.changed == 'true'
+        run: npm run validate
+
+      - name: Open or update reviewable pull request
+        if: steps.lock.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          base: main
+          branch: chore/upstream-refresh
+          delete-branch: true
+          commit-message: 'chore: refresh pinned upstream sources'
+          title: 'chore: refresh pinned upstream sources'
+          labels: upstream
+          body: |
+            Automated upstream refresh proposal.
+
+            This pull request updates `sources.lock.json` to the current public
+            branch heads, then regenerates the API dataset, revision 289 game
+            datasets, documentation and AI resources.
+
+            Review required:
+            - API drift and signature changes
+            - game data counts and extractor limitations
+            - example type-check/build results
+            - licence and revision compatibility
+
+            No upstream change is auto-merged. See the workflow artifact
+            `upstream-change-report` for the before/after comparison.
+
+
+
+

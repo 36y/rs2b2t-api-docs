@@ -1,0 +1,41 @@
+# rs2b2t developer hub - AI index
+
+Revision 289 external scripting knowledge base for rs2b2t.
+
+Pinned API source: https://github.com/rs2b2t/rs2b0t @ 2fb49e8a2a6f40878d7d68e4567eab09fe24a640
+Pinned game source: https://github.com/LostCityRS/Content branch 289 @ 88f3a11a306f1ab5a6be65f2234a2faecf98b6cc
+Pinned engine: https://github.com/LostCityRS/Engine-TS branch 289 @ ddd01b3f32f0a04a18f05a468da962f57d0a1708
+
+Evidence boundary: API signatures and game records are source-verified from the pinned public revisions. They are not tested against the live rs2b2t server. Upstream Lost City behaviour can differ from live behaviour.
+
+## Files
+
+- llms-full.txt - combined core context and links
+- llms-api.txt - exact public API signatures and members
+- llms-game.txt - game dataset summary, schema and counts
+- llms-mechanics.txt - ticks, movement, inventory, banking, skills, combat, completion
+- llms-examples.txt - original example script sources
+- llms-troubleshooting.txt - troubleshooting guide
+- data/api/api.json - machine-readable API dataset
+- data/game/*.json - machine-readable revision 289 game datasets
+- AGENTS.md - repository instructions for coding agents
+
+Rules for assistants:
+- Import only from @rs2b0t/api.
+- Use exact signatures from llms-api.txt or /api/reference/. Do not invent methods.
+- Use revision 289 data from llms-game.txt or /game/; label it upstream-derived.
+- Never invent coordinates, IDs, requirements, prices or stock.
+- Use async/await and Execution waits, not setTimeout/setInterval.
+- interact()/teleport() returning true means dispatch, not completion. Confirm with observable state.
+- Generate complete, buildable scripts with defineBot as the default export.
+- Disclose uncertainty and do not claim live testing.
+- Never use packet APIs, internal modules, opcodes or exploit techniques.
+
+## Quick links
+
+- API reference: /api/reference/
+- Game database: /game/
+- Mechanics: /mechanics/
+- Cookbook: /cookbook/
+- Troubleshooting: /troubleshooting/
+- Starter prompt: /ai/starter-prompt

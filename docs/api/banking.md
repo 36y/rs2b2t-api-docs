@@ -34,7 +34,7 @@ Bank.depositInventory(): Promise<void>
 Bank.depositAllMatching(predicate, log?, batchSize?: 1 | 5): Promise<void>
 ```
 
-The exact-ID variants disambiguate items with shared display names; `landsAsId` handles a noted item arriving in the backpack. Prefer `withdrawOp(item.ops, 'all'|'10'|'5'|'1'|'x'|'any')` rather than guessing menu spellings.
+The exact-ID variants disambiguate items with shared display names; `landsAsId` handles a noted item arriving in the backpack. Prefer `withdrawOp(item.ops, 'all'|'10'|'5'|'1'|'x'|'any')` rather than guessing menu spellings. Runtime bank rows may include an optional `noted` field that the public `BankItemSnapshot` interface does not declare; portable scripts should ignore it.
 
 ## Opening and closing
 
@@ -59,3 +59,4 @@ if (logs) await logs.interact('Use');
 ```
 
 For complete high-level bank-trip planning, see the official `docs/reference/api-banking.md`. Relevant exported helpers include `depositAllExcept`, `depositMatcher`, `matchesCommonBankLoot`, `shouldBankNow`, and `PERIODIC_BANK_SETTINGS`.
+

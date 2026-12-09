@@ -3,7 +3,6 @@ name: docs
 on:
   push:
     branches: [main]
-  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -20,24 +19,49 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check out current rs2b2t source
-        uses: actions/checkout@v4
-        with:
-          repository: rs2b2t/rs2b0t
-          path: upstream-rs2b0t
+
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-      - run: npm install
-      - name: Generate API symbol/member audit
-        run: npm run audit:api -- upstream-rs2b0t --docs . --out docs/api/generated-audit.md --json research/generated-api-audit.json
-      - run: npm run docs:build
+          node-version: 24
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Fetch pinned upstream sources
+        run: npm run upstream:fetch
+
+      - name: Run extraction tests
+        run: npm test
+
+      - name: Extract pinned API and revision 289 data
+        run: npm run extract
+
+      - name: Run member-level API audit
+        run: npm run audit:members
+
+      - name: Generate documentation and AI resources
+        run: npm run generate
+
+      - name: Type-check and build examples
+        run: |
+          npm run examples:typecheck
+          npm run examples:build
+
+      - name: Validate
+        run: npm run validate
+
+      - name: Build site
+        run: npx vitepress build docs
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs/.vitepress/dist
 
   deploy:
-    if: github.event_name != 'pull_request'
     needs: build
     environment:
       name: rs2b2t-api-docs
@@ -47,3 +71,6 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+
+

@@ -1,0 +1,449 @@
+# rs2b2t developer hub - full core context
+
+Generated from the pinned public sources on 2026-12-09.
+
+Evidence boundary: API signatures and game records are source-verified from the pinned public revisions. They are not tested against the live rs2b2t server. Upstream Lost City behaviour can differ from live behaviour.
+
+Rules for assistants:
+- Import only from @rs2b0t/api.
+- Use exact signatures from llms-api.txt or /api/reference/. Do not invent methods.
+- Use revision 289 data from llms-game.txt or /game/; label it upstream-derived.
+- Never invent coordinates, IDs, requirements, prices or stock.
+- Use async/await and Execution waits, not setTimeout/setInterval.
+- interact()/teleport() returning true means dispatch, not completion. Confirm with observable state.
+- Generate complete, buildable scripts with defineBot as the default export.
+- Disclose uncertainty and do not claim live testing.
+- Never use packet APIs, internal modules, opcodes or exploit techniques.
+
+## Repository map
+
+- API signatures: llms-api.txt, data/api/api.json, /api/reference/
+- Game data: llms-game.txt, data/game/*.json, /game/
+- Mechanics: llms-mechanics.txt, /mechanics/
+- Examples: llms-examples.txt, /cookbook/
+- Troubleshooting: llms-troubleshooting.txt, /troubleshooting/
+
+
+<!-- docs/guide/index.md -->
+
+# Beginner learning path
+
+This path assumes you have never written TypeScript or used an AI assistant to build a script. Work through it in order. You do not need to read the full API reference first.
+
+## The 20-step path
+
+| Step | Topic | Where |
+| ---: | - | - |
+| 1 | What external scripting is | [Getting started](/guide/getting-started) |
+| 2 | Install Git, Bun and an editor | [Development setup](/guide/development-setup) |
+| 3 | Use the official script template | [Development setup](/guide/development-setup) |
+| 4 | TypeScript fundamentals | [TypeScript primer](/guide/typescript-primer) |
+| 5 | Imports, variables, functions and classes | [TypeScript primer](/guide/typescript-primer) |
+| 6 | Async/await and `Execution` | [TypeScript primer](/guide/typescript-primer) |
+| 7 | Understand the bot lifecycle | [Bot lifecycle](/guide/bot-lifecycle) |
+| 8 | Write your first script | [Bot lifecycle](/guide/bot-lifecycle) |
+| 9 | Build and load an external script | [Development setup](/guide/development-setup) |
+| 10 | Understand game ticks | [Ticks and actions](/mechanics/ticks-and-actions) |
+| 11 | Query NPCs and world objects | [Scripting basics](/guide/scripting-basics) |
+| 12 | Manage inventory and equipment | [Scripting basics](/guide/scripting-basics) |
+| 13 | Navigate | [Scripting basics](/guide/scripting-basics) |
+| 14 | Bank | [Scripting basics](/guide/scripting-basics) |
+| 15 | Settings | [Events, settings and paint](/guide/events-settings-paint) |
+| 16 | Events | [Events, settings and paint](/guide/events-settings-paint) |
+| 17 | Canvas paint overlays | [Events, settings and paint](/guide/events-settings-paint) |
+| 18 | State machines | [Reliable scripts](/guide/reliability) |
+| 19 | Error handling and recovery | [Reliable scripts](/guide/reliability) |
+| 20 | Debugging and maintaining scripts | [Reliable scripts](/guide/reliability) and [Troubleshooting](/troubleshooting/) |
+
+## Recommended first session
+
+1. Install the tools and build the official template.
+2. Change one log message.
+3. Build and load it.
+4. Run the [logging bot](https://github.com/36y/rs2b2t-api-docs/blob/main/examples/beginner/logging-bot.ts) example.
+5. Then try the [basic woodcutter](https://github.com/36y/rs2b2t-api-docs/blob/main/examples/beginner/basic-woodcutter.ts).
+
+Do not start with a bank-standing, multi-skill script. The first goal is a script that builds, loads, starts, stops and logs correctly.
+
+## How to read the API reference
+
+Every generated API page shows the exact TypeScript signature and its public members. The focused manual pages under **API Reference** explain the common workflows. The generated pages are the canonical signature list; the cookbook shows complete examples.
+
+## Ask an AI safely
+
+Use the [AI starter prompt](/ai/starter-prompt) and [AGENTS.md](https://github.com/36y/rs2b2t-api-docs/blob/main/AGENTS.md). Tell the assistant to use only verified imports, exact signatures, revision 289 game data and observable completion checks.
+
+
+<!-- docs/guide/bot-lifecycle.md -->
+
+# Bot lifecycle and first script
+
+## What the client does with your bundle
+
+The client loads the URL you provide, evaluates the bundle, and registers the default export from `defineBot({...})`. If the bundle does not default-export a bot manifest, the script will not appear or start.
+
+## Minimal script
+
+```ts
+import { defineBot, Execution, Game, LoopingBot } from '@rs2b0t/api';
+
+class HelloBot extends LoopingBot {
+    override async onStart(): Promise<void> {
+        await Execution.delayUntil(() => Game.ingame() && Game.sceneReady(), 0);
+        this.log('Hello from my first script');
+    }
+
+    async loop(): Promise<number> {
+        return 600;
+    }
+}
+
+export default defineBot({
+    name: 'Hello Bot',
+    description: 'Logs one line after login.',
+    version: '1.0.0',
+    create: () => new HelloBot()
+});
+```
+
+Build it with the official template's `bun run build`, then load `dist/bot.js` in the client.
+
+## Lifecycle
+
+| Hook | When it runs | Use it for |
+| - | - | - |
+| `onStart()` | Before the first loop | Wait for login/scene, subscribe to events, set up state |
+| `loop()` | Repeatedly while running | One unit of work |
+| `onStop()` | After clean stop or crash | Cleanup, final stats |
+| `onPause()` / `onResume()` | When the runner pauses/resumes | Optional state changes |
+| `onPaint(ctx)` | Every client redraw | Overlay HUD |
+
+`onStop` runs on both a clean stop and a crash. Do not rely on it for actions that must never be repeated; make the main logic idempotent.
+
+## Loop cadence
+
+Return `600` for one server tick, `0` for the next frame, or another number of milliseconds. Set `loopDelay` or `loopCadence` when you want one policy for the whole script.
+
+Do not do expensive work every frame if the action can only resolve on a server tick. Gathering, combat and walking normally belong on a tick cadence or on state-change waits.
+
+## First-script checklist
+
+- The bundle default-exports `defineBot`.
+- `onStart` waits for `Game.ingame()` and `Game.sceneReady()`.
+- `loop` has a clear return value.
+- Important actions are confirmed with `Execution.delayUntil`.
+- The script does not use `setTimeout`, `setInterval` or internal imports.
+- `onStop` produces a useful log line.
+
+## Build and load
+
+Follow [Script development setup](/guide/development-setup). The short version:
+
+```bash
+bun install
+bun run build
+```
+
+Serve `dist/bot.js` over HTTP and load it from the client's script panel. Do not load TypeScript source directly.
+
+## Next
+
+- [Scripting basics](/guide/scripting-basics)
+- [Logging bot example](https://github.com/36y/rs2b2t-api-docs/blob/main/examples/beginner/logging-bot.ts)
+- [Ticks and actions](/mechanics/ticks-and-actions)
+
+
+<!-- docs/guide/reliability.md -->
+
+# Reliable scripts: state machines, errors and debugging
+
+## Use explicit state
+
+A long script becomes hard to reason about when everything lives in one loop. Keep a single state value and handle one state per iteration.
+
+```ts
+type State = 'gathering' | 'banking' | 'recovering';
+private state: State = 'gathering';
+```
+
+Each state should answer:
+
+- What do I need to see before leaving this state?
+- What observable condition proves success?
+- What is the fallback if it fails?
+
+See the [state machine example](https://github.com/36y/rs2b2t-api-docs/blob/main/examples/advanced/state-machine.ts).
+
+## Bounded retries
+
+Retry with a limit and a delay. Do not loop forever clicking the same target.
+
+```ts
+for (let attempt = 1; attempt <= 3; attempt++) {
+    const ok = await Traversal.walkTo(destination, { radius: 2, timeoutMs: 30000 });
+    if (ok) break;
+    await Execution.delayTicks(3);
+}
+```
+
+Reserve `walkResilient` for cases where retries and scene bridging are acceptable, and give it explicit attempts when you do not want an unbounded retry.
+
+## Recovery anchors
+
+Implement `recoveryAnchor()` with the tile the script should walk back to. The client watchdog uses it when the bot drifts away or looks stuck.
+
+```ts
+override recoveryAnchor(): Tile | null {
+    return this.anchor;
+}
+```
+
+## Progress and the watchdog
+
+The watchdog can see tile movement and XP. If your script does real work that produces neither, such as reading a trade or waiting on chat, call `Execution.noteProgress()` after the work was observed. Do not call it unconditionally every loop; that turns stall detection off.
+
+## Debugging checklist
+
+1. Does the bundle build without TypeScript errors?
+2. Does the client show the script in the library?
+3. Does `onStart` log after login?
+4. Is `Game.sceneReady()` true before actions?
+5. Does the query return anything? Try a wider radius.
+6. Did `interact` return true? If yes, what observable state did not change?
+7. Is the loop cadence too fast or too slow?
+8. Did a level change make loc queries empty for a tick?
+9. Is the bank ready, or is the item list still loading?
+10. Is a dialogue or make menu actually open?
+
+## Logging that helps
+
+Log the decision, not just the action:
+
+```ts
+this.log(`chopping ${tree.name} at ${tree.tile()} d=${tree.distance()}`);
+```
+
+Log the observed outcome:
+
+```ts
+this.log(gotLogs ? 'logs confirmed' : 'no logs after timeout');
+```
+
+## Maintenance
+
+- Pin the client version you tested against.
+- Re-run the API audit after upstream updates.
+- Update examples and troubleshooting notes when signatures change.
+- Do not copy private optimisations into public examples.
+
+## Next
+
+- [Troubleshooting](/troubleshooting/)
+- [Observable completion](/mechanics/completion)
+- [Advanced examples](/cookbook/advanced)
+
+
+<!-- docs/mechanics/index.md -->
+
+# Game mechanics for external scripts
+
+This section explains ordinary revision 289 gameplay mechanics that matter when writing external scripts. It is grounded in the public Lost City Engine-TS and Content sources and the public rs2b0t client/API documentation.
+
+It deliberately does **not** document vulnerabilities, packet manipulation, action-spam techniques or private optimisations.
+
+## Evidence labels
+
+Each mechanics page uses these labels:
+
+- **Source verified** — stated by, or directly readable from, the pinned public source.
+- **Derived** — a reasonable conclusion from the source, but not a direct statement.
+- **Unverified** — not confirmed for the live rs2b2t server.
+
+Upstream Lost City behaviour is not automatically identical to live rs2b2t behaviour. When a script depends on exact timing, prices, spawns or quest state, verify it in game.
+
+## Pages
+
+- [Ticks, frames and actions](/mechanics/ticks-and-actions)
+- [Movement, scene readiness and reachability](/mechanics/movement)
+- [Inventory, equipment and banking](/mechanics/inventory-banking)
+- [Skills, resources and production](/mechanics/skills-production)
+- [Combat, prayer and dialogue](/mechanics/combat-prayer-dialogue)
+- [Shops, quests and transport](/mechanics/shops-quests-transport)
+- [Observable action completion](/mechanics/completion)
+
+## Source anchor
+
+- Engine: [LostCityRS/Engine-TS branch 289](https://github.com/LostCityRS/Engine-TS/tree/289)
+- Content: [LostCityRS/Content branch 289](https://github.com/LostCityRS/Content/tree/289)
+- Client API docs: [rs2b2t/rs2b0t docs/reference](https://github.com/rs2b2t/rs2b0t/tree/main/docs/reference)
+
+
+<!-- docs/mechanics/completion.md -->
+
+# Observable action completion
+
+A script should know when an action actually landed. The safest proof is observable state: an inventory change, an XP change, a tile change, a scene change, a quest status change or a dialogue transition.
+
+## Patterns
+
+### Inventory change
+
+```ts
+const before = Inventory.count('Logs');
+await tree.interact('Chop down');
+const ok = await Execution.delayUntil(() => Inventory.count('Logs') > before, 8000);
+```
+
+### Position change
+
+```ts
+const before = Game.tile()?.toString();
+await Traversal.walkTo(destination, { radius: 2 });
+const arrived = await Execution.delayUntil(() => {
+    const tile = Game.tile();
+    return !!tile && new Tile(tile.x, tile.z, tile.level).distanceTo(destination) <= 2;
+}, 5000);
+```
+
+### XP change
+
+Subscribe to `skill.xp` or compare `Skills.xp(name)` before and after. XP can be a more reliable proof of gathering or production than an animation.
+
+### Scene / entity change
+
+After a level change, loc queries can be empty for about a tick. Wait and re-query.
+
+## What is not proof
+
+- A `true` return from `interact()`.
+- A `true` return from `Game.teleport()`.
+- An animation starting.
+- A menu opening, unless the menu state itself is what you need.
+- A click being dispatched.
+
+## Timeouts
+
+Set a timeout that reflects the action. A short timeout is useful for UI actions; gathering or long walks need more time. On timeout, log the observed state and retry with a backoff rather than spamming the same click.
+
+## Watchdog progress
+
+`Execution.noteProgress()` tells the watchdog about progress that movement and XP cannot see, such as a completed trade. Call it only after the work was observed. Calling it every loop disables stall detection.
+
+## Related
+
+- [Execution](/api/reference/Execution)
+- [Game](/api/reference/Game)
+- [Inventory](/api/reference/Inventory)
+- [Skills](/api/reference/Skills)
+- [Ticks and actions](/mechanics/ticks-and-actions)
+
+
+<!-- docs/cookbook/index.md -->
+
+# Script cookbook
+
+All examples are original, use only public `@rs2b0t/api` imports, are type-checked against the official declaration and are built as ESM bundles. They are teaching references, not competitive optimisation scripts.
+
+Download the source files from the deployed site under /examples/ or from the repository's examples/ directory. They have **not** been tested in the live game by this repository. Verify names, coordinates, shop stock and requirements in game before relying on them.
+
+## Example directories
+
+- [Beginner examples](/cookbook/beginner)
+- [Intermediate examples](/cookbook/intermediate)
+- [Advanced examples](/cookbook/advanced)
+
+## How to use an example
+
+1. Copy the `.ts` file into your script project's `src/` directory.
+2. Change the file name and manifest name/description.
+3. Build with the official template.
+4. Load the resulting `dist/bot.js`.
+5. Observe, log and adjust instead of assuming coordinates or names are live.
+
+## Rules every example follows
+
+- Imports only from `@rs2b0t/api`.
+- Default-exports `defineBot({...})`.
+- Waits for `Game.ingame()` / `Game.sceneReady()` before acting.
+- Uses `Execution` waits, never bare timers.
+- Confirms important actions with observable state.
+- Handles ordinary failure by logging and retrying with a delay.
+- Avoids packet APIs, internal modules and private techniques.
+
+## Source
+
+The files are in [\`examples/\`](https://github.com/36y/rs2b2t-api-docs/tree/main/examples). They are also ready to download as text from GitHub.
+
+
+<!-- docs/contributing/provenance.md -->
+
+# Provenance and accuracy
+
+## Evidence labels
+
+| Label | Meaning |
+| - | - |
+| **Source verified** | Read directly from a pinned public upstream file. |
+| **Derived from verified source** | Computed from verified data, such as a noted-item display label. |
+| **Runtime tested** | Observed on a running server. This repository does not claim this for generated datasets. |
+| **Unverified** | Not confirmed. Live rs2b2t behaviour is the main example. |
+
+## Where provenance lives
+
+- `sources.lock.json` — repository, branch, commit, revision and verification date.
+- `data/api/api.json` — source files and commit.
+- `data/game/*.json` — `meta.source` plus per-record config file/line and map source files.
+- Generated docs — source links and commit on each API page.
+- AI resources — a header stating the pinned revision and evidence boundary.
+
+## What is not claimed
+
+- Upstream Lost City behaviour is not automatically live rs2b2t behaviour.
+- A parsed spawn coordinate is not proof that the entity is present on live rs2b2t.
+- A config `next_loc_stage` is not proof of a usable live transition.
+- An extracted shop price is not a live price simulation.
+- Quest rewards are not invented when the source does not express them machine-readably.
+
+## Updating
+
+1. Update `sources.lock.json` with the new commit and date.
+2. Run `npm run regenerate`.
+3. Review the generated diff, especially API drift and game data counts.
+4. Update manual explanations where the source changed.
+5. Open a pull request. Never auto-merge upstream changes.
+
+
+<!-- docs/contributing/licensing.md -->
+
+# Licensing and attribution
+
+## Upstream licences
+
+| Source | Licence | Redistribution notes |
+| - | - | - |
+| [rs2b2t/rs2b0t](https://github.com/rs2b2t/rs2b0t) | MIT | Public API declaration and documentation may be used with the MIT notice. |
+| [LostCityRS/Content](https://github.com/LostCityRS/Content) | MIT for source; assets are Jagex Ltd intellectual property | This repository extracts and republishes **textual data records** (IDs, names, stats, coordinates), not game assets. |
+| [LostCityRS/Engine-TS](https://github.com/LostCityRS/Engine-TS) | MIT | Used as a source reference. No engine source is redistributed. |
+| [LostCityRS/Server](https://github.com/LostCityRS/Server) | MIT | Launcher verification reference only. |
+
+## What this repository redistributes
+
+- Independently written documentation.
+- Extracted factual records from public Content configs and maps (IDs, names, actions, coordinates, stats, shop stock, quest hints).
+- An unmodified copy of the public `@rs2b0t/api` declaration and shim under `vendor/rs2b0t-api/`, with its MIT licence, for type-checking examples.
+- Original example scripts written for this repository.
+
+## What it does not redistribute
+
+- Complete upstream repositories.
+- Game assets (models, textures, sprites, music, maps as binary assets).
+- Private scripts, private methods or private optimisation research.
+- Packet APIs, opcode tables or exploit material.
+
+## Attribution
+
+If you reuse the extracted datasets or documentation, keep the source URLs, commit SHAs and evidence labels from `sources.lock.json` and the dataset `meta` block.
+
+## Takedown
+
+If an upstream licence or rights holder requires a change, remove the affected generated dataset first and retain the source links and independently written explanation. This repository is designed so the documentation remains useful without a disputed dataset.

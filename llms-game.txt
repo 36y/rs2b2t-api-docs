@@ -1,0 +1,67 @@
+# rs2b2t revision 289 game data
+
+Evidence boundary: API signatures and game records are source-verified from the pinned public revisions. They are not tested against the live rs2b2t server. Upstream Lost City behaviour can differ from live behaviour.
+
+Source: https://github.com/LostCityRS/Content branch 289 commit 88f3a11a306f1ab5a6be65f2234a2faecf98b6cc. Engine: https://github.com/LostCityRS/Engine-TS branch 289 commit ddd01b3f32f0a04a18f05a468da962f57d0a1708.
+
+## Dataset counts
+
+- items: 4089
+- itemsWithConfig: 2756
+- notedVariants: 1333
+- npcs: 1596
+- npcSpawns: 8141
+- locs: 5116
+- interactiveLocs: 2567
+- locSpawns: 940219
+- interactiveLocSpawns: 390715
+- groundItemSpawns: 1204
+- shops: 126
+- quests: 69
+- resources: 80
+- transportLocs: 1143
+- interfaces: 95
+
+## Datasets
+
+- data/game/items.json - items, noted variants, equipment slots, actions, source parameters
+- data/game/npcs.json - NPCs, combat stats, actions, shops, spawns
+- data/game/locs.json - world objects, actions, categories, spawn counts
+- data/game/loc-locations.json - compact coordinate map for interactive locs (id -> "x,z,level;...")
+- data/game/shops.json - shop stock, prices, keepers
+- data/game/quests.json - journal names, start hints, extracted requirements
+- data/game/resources.json - woodcutting, mining and fishing resources
+- data/game/transport.json - doors, gates, stairs, ladders, boats, portals and config stages
+- data/game/ground-items.json - ground item spawns
+- data/game/summary.json - counts and limitations
+
+## Schema
+
+All datasets use { meta, records }. Each record has source provenance where available. Evidence labels: source-verified, derived, runtime-tested (not claimed here), unverified.
+
+## Key fields
+
+- items: id, identifier, name, stackable, members, cost, wearSlot, inventoryActions, groundActions, noted, baseIdentifier, requirements, params
+- npcs: id, identifier, name, combatLevel, hitpoints, attack, strength, defence, actions, ownedShop, spawnCount, spawns [[x,z,level]]
+- locs: id, identifier, name, actions, category, transport, interactive, spawnCount, nextStage
+- loc-locations: records[id] = "x,z,level;x,z,level;..." for interactive loc coordinates
+- shops: identifier, title, stock [{ identifier, id, name, count, price }], keepers [{ id, name, spawns }]
+- quests: identifier, name, startHint, requirements { skills, questPoints, itemsMentioned }, journalFile, partial
+- resources: skill, kind, level, experience (player XP), experienceInternal (source tenths), product, identifiers, spawns, nearestBank, source
+- transport: id, identifier, name, actions, category, nextStage, spawnCount
+
+## Query examples
+
+```js
+const items = require('./data/game/items.json').records;
+const axe = items.find(i => i.identifier === 'bronze_axe');
+const zeke = require('./data/game/shops.json').records.find(s => s.identifier === 'scimitarshop');
+```
+
+## Limitations
+
+- Interactive loc coordinates are stored compactly in data/game/loc-locations.json. Decorative locs keep a spawn count but omit coordinate arrays to keep the repository and website small.
+- Quest requirements are extracted from journal scripts where present. Rewards and some prerequisites are not reliably machine-readable and are marked partial.
+- Fishing spot requirements are documented as levels mentioned in spot scripts; they are not individually joined to every spot variant.
+- Map coordinates can include quest, minigame or instance map squares outside the ordinary surface world. They are source placements, not proof of reachability or access.
+- Conditional access requirements such as quests, keys, tolls and quest-locked areas are not fully modelled in the game datasets. Verify them in game.

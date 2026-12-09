@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://36y.github.io/rs2b2t-api-docs/schemas/api.schema.json",
+  "title": "rs2b2t API dataset",
+  "type": "object",
+  "required": ["schemaVersion", "generatedAt", "source", "stats", "exports", "events", "excluded"],
+  "properties": {
+    "schemaVersion": { "type": "integer", "minimum": 1 },
+    "generatedAt": { "type": "string" },
+    "source": {
+      "type": "object",
+      "required": ["repository", "branch", "commit", "files"],
+      "properties": {
+        "repository": { "type": "string" },
+        "branch": { "type": "string" },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "files": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "stats": {
+      "type": "object",
+      "required": ["runtimeExports", "declaredExports", "publicExports", "runtimeDrift", "documentedMembers"],
+      "properties": {
+        "runtimeExports": { "type": "integer" },
+        "declaredExports": { "type": "integer" },
+        "publicExports": { "type": "integer" },
+        "runtimeDrift": { "type": "integer" },
+        "documentedMembers": { "type": "integer" }
+      }
+    },
+    "exports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "classification", "runtimeExported", "declared", "kind", "signature", "members"],
+        "properties": {
+          "name": { "type": "string" },
+          "classification": { "type": "string", "enum": ["public-external", "runtime-drift", "client-abi-only"] },
+          "runtimeExported": { "type": "boolean" },
+          "declared": { "type": "boolean" },
+          "kind": { "type": "string" },
+          "signature": { "type": "string" },
+          "members": { "type": "array" }
+        }
+      }
+    },
+    "events": { "type": "array" },
+    "excluded": {
+      "type": "object",
+      "required": ["abiOnlyCount"],
+      "properties": { "abiOnlyCount": { "type": "integer", "minimum": 0 } }
+    }
+  }
+}
+
