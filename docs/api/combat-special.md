@@ -14,6 +14,7 @@ Special.cost(weaponName: string): number | null
 Special.ready(weaponName: string): boolean
 Special.barComponent(): number
 Special.arm(): Promise<boolean>
+Special.disarm(): Promise<boolean>
 ```
 
 - `energy()` uses the client's **0–1000** scale (100 means 10%).
@@ -44,4 +45,6 @@ The current implementation includes dragon dagger (including poison variant), lo
 
 ## Source and compatibility
 
-Verified against `src/bot/api/combat/Special.ts`, `src/bot/runtime/abi.ts`, `packages/rs2b0t-api/index.js`, and `packages/rs2b0t-api/index.d.ts` on `36y/rs2b0t` main. The source also contains the `SA_MAX_ENERGY` constant, but that constant is not an external `@rs2b0t/api` export.
+Verified against `src/bot/api/combat/Special.ts`, `src/bot/runtime/abi.ts`, `packages/rs2b0t-api/index.js`, and `packages/rs2b0t-api/index.d.ts` on official `rs2b2t/rs2b0t` main. The source also contains the `SA_MAX_ENERGY` constant, but that constant is not an external `@rs2b0t/api` export.
+
+`disarm()` requests cancellation of an armed special and returns a boolean confirmation.
