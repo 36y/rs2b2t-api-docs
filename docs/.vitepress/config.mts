@@ -9,7 +9,7 @@ export default defineConfig({
   head: [
     ['meta', { name: 'theme-color', content: '#111827' }],
     ['meta', { name: 'description', content: 'Source-grounded revision 289 external scripting documentation for rs2b2t.' }],
-    ['link', { rel: 'icon', href: '/rs2b2t-api-docs/favicon.svg', type: 'image/svg+xml' }]
+    ['link', { rel: 'icon', href: 'https://rs2b2t.com/img/rs2b2t-shield-goldlit.png?v=1', type: 'image/png' }]
   ],
   markdown: {
     lineNumbers: true
