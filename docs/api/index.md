@@ -13,21 +13,21 @@ The supported external surface is defined by the intersection of the client ABI,
 | Inventory | `Inventory`, `InvItem` |
 | Equipment | `Equipment` |
 | Weapon special attacks | [`Special`](/api/combat-special) |
-| Skills | `Skills` |
+| Skills | `Skills`, `Prayer` |
 | Banking | `Bank`, `Banking`, helpers |
 | Shops | `Shop` |
 | Player trade | `Trade` |
 | Dialogue | `ChatDialog` |
 | Quests | `Quests` |
-| Navigation | `Traversal`, `DirectNavigator` |
+| Navigation | `Traversal`, `DirectNavigator`, [`Reachability`](/api/reachability) |
 | Events | `events` and bot-scoped `this.on(...)` |
-| Settings | `SettingsBag`, `SettingsSchema` |
+| Settings | `SettingsBag`, `SettingsSchema`, `SettingsStore` |
 | Acquisition | `AcquireTask`, tool and gear planners |
 | Catalogs | Banks, fishing, mining, woodcutting, walking, cows, runecrafting |
 | Escape hatch | `reader` |
 
 ## Audit matrix
 
-See [API coverage and drift](/api/coverage) for the symbol-by-symbol runtime export inventory, type-only exports, client-ABI-only names, and confirmed mismatches between `index.js`, `index.d.ts` and current implementation source.
+See [API coverage and drift](/api/coverage) for the revision-pinned export comparison, client-ABI-only names, and selected confirmed mismatches between `index.js`, `index.d.ts` and current implementation source.
 
 Use the left navigation for detailed API pages.
