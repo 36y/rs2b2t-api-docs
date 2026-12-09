@@ -67,14 +67,12 @@ await new Promise(resolve => setTimeout(resolve, 1000));
 
 That wait is not owned by the rs2b0t scheduler and does not participate correctly in runtime Stop/unwind behavior.
 
-## `noteProgress()` — pending
-
-PR #776 proposes:
+## `noteProgress()` — runtime available
 
 ```ts
 Execution.noteProgress(): void
 ```
 
-for healthy external scripts that intentionally remain stationary and may not generate XP.
+`noteProgress()` is now exported through the current external runtime package and declared in `index.d.ts`. Use it when the bot has **actually completed meaningful work** without movement or XP (for example, a completed player trade). The watchdog can otherwise mistake a productive stationary script for a stalled one.
 
-Until that PR is merged into upstream `main`, this method should be treated as **pending**, not part of the released upstream API.
+**Do not call it unconditionally on every loop.** That would defeat stall detection. Record progress only after a confirmed result.
