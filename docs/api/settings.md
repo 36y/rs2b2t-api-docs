@@ -54,6 +54,12 @@ interface SettingDef {
   label?: string;
   min?: number;
   max?: number;
+  step?: number;
+  color?: boolean;
+  optionsFrom?: 'loadouts' | 'priceBooks';
+  csvToggle?: string;
+  selectionMode?: 'includeExclude';
+  optionStatuses?: () => Record<string, 'complete' | 'incomplete' | 'unknown'>;
   help?: string;
   options?: string[];
   optionLabels?: Record<string, string>;
@@ -62,25 +68,16 @@ interface SettingDef {
 }
 ```
 
-### Runtime type-field drift
+### Presentation fields
 
-The current client-side `SettingDef` additionally supports four presentation fields that the inspected external `.d.ts` omits:
-
-```ts
-step?: number
-color?: boolean
-optionsFrom?: 'loadouts' | 'priceBooks'
-csvToggle?: string
-```
-
-Their current meanings are:
+The current public declaration includes the following presentation fields. Their meanings are:
 
 - `step` — step size for numeric/range controls, such as `0.05` for an opacity setting.
 - `color` — render a freeform string setting with a colour picker and hex field.
 - `optionsFrom` — refresh options from player data when the parameters modal opens; currently `loadouts` or `priceBooks`.
 - `csvToggle` — for `string[]`, switch to a CSV textarea when the named setting has the value `csv`.
 
-These fields are real current runtime capabilities but are declaration drift. If an external script needs one, extend only the schema type locally rather than assuming every installed client version supports it.
+These fields are fully declared on official main.
 
 ## Reading settings
 
@@ -94,3 +91,32 @@ list(key, fallback?)
 tile(key, fallback)
 raw()
 ```
+
+## SettingsStore
+
+Public external persistence API:
+
+```ts
+export const SettingsStore: {
+    saved(name: string, key: string): string | undefined;
+    save(name: string, key: string, rawString: string): void;
+    onChange(listener: (name: string, key: string, value: string) => void): () => void;
+    displayString(name: string, key: string, def: SettingDef): string;
+    resolve(name: string, schema: SettingsSchema): Record<string, unknown>;
+    globalBag(): SettingsBag;
+    isUrlOverride(name: string, key: string): boolean;
+    clear(name: string, key: string): void;
+}
+```
+
+```ts
+import { SettingsStore } from '@rs2b0t/api';
+SettingsStore.save('My Bot', 'target', 'Iron rocks');
+const saved = SettingsStore.saved('My Bot', 'target');
+const unsubscribe = SettingsStore.onChange((name, key, value) => {
+  // Observe changes.
+});
+unsubscribe();
+```
+
+Use `this.settings` for resolved run parameters and `globalBag()` for resolved Global settings.
