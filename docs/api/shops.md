@@ -1,92 +1,45 @@
 # Shops
 
-Declared package surface:
+The official external package exposes:
 
 ```ts
 Shop.isOpen(): boolean
-Shop.open(npcName): Promise<boolean>
+Shop.open(npcName: string): Promise<boolean>
 Shop.stock(): { name: string; count: number; slot: number }[]
-Shop.buy(name, n): Promise<number>
-Shop.sell(name, n): Promise<number>
+Shop.buy(name: string, n: number): Promise<number>
+Shop.buyById(id: number, n: number): Promise<number>
+Shop.sell(name: string, n: number): Promise<number>
+Shop.sellAll(name: string): Promise<number>
 Shop.close(): Promise<void>
 ```
 
-`Shop.open()` does not walk to the shopkeeper. Be near the NPC first.
-
-`buy()` and `sell()` return the quantity actually transacted, which may be lower than the requested amount. Always add the returned number to counters rather than assuming the full requested `n` was completed.
-
-## Buying or selling more than 10
-
-The `n` argument is a **target quantity**, not a single menu-operation size. Current shop menus expose 10, 5 and 1 operations, and the API combines those operations for you.
-
-For example:
+`open()` requires the NPC already to be nearby; it does not navigate to the shopkeeper. Purchases and sales return the number **actually** moved, which may be smaller than requested.
 
 ```ts
-const bought = await Shop.buy('Bronze arrow', 50);
-const sold = await Shop.sell('Oak longbow', 50);
+import { Shop } from '@rs2b0t/api';
+
+const bought = await Shop.buyById(428, 1);
+const sold = await Shop.sellAll('Oak longbow');
 ```
 
-A request for 50 does not require a literal `Buy 50` or `Sell 50` menu option. The current implementation can build a batch from repeated 10/5/1 operations, with at most five user-event packets in one player tick. If `Buy 10`/`Sell 10` is available, a target of 50 can therefore be dispatched as five x10 operations in one batch before the API waits a server tick and recounts.
+`buyById()` is useful where shop inventory contains two objects sharing one display name. `sellAll()` sells all matching inventory items with the implementation's batching and counts actual successful transfers.
 
-This is why values above 10 can be substantially faster than calling `Shop.buy(..., 10)` or `Shop.sell(..., 10)` from five separate bot loops. The API still returns the **actual** amount moved, so stock, inventory space, shop rules, missing menu operations or another state change can make the result lower than 50.
+## Batching
 
-A robust counter looks like:
+The current source uses available 10/5/1 shop operations in bounded batches, then confirms backpack change and advances through observed ticks. Prefer one full-quantity request rather than splitting a 50-item purchase into repeated small script loops.
 
-```ts
-const sold = await Shop.sell('Oak longbow', 50);
-if (sold > 0) {
-  this.totalSold += sold;
-}
-```
+## Narrow signature drift: optional sell selector
 
-Do not write `this.totalSold += 50` merely because 50 was requested.
+Official implementation supports a third optional `pick` predicate for `sell` and a second optional `pick` for `sellAll` to disambiguate noted/unnoted same-name backpack slots. The published declarations omit those optional parameters.
 
-## Runtime signature drift: `sell(..., pick)`
-
-The runtime implementation accepts an additional optional selector that the current package declaration omits:
+To use this implementation-specific extension while keeping the other types intact:
 
 ```ts
-Shop.sell(
-  name: string,
-  n: number,
-  pick?: (item: { id: number; count: number; slot: number }) => boolean
-): Promise<number>
-```
-
-`pick` selects among same-name backpack slots, which is useful for noted versus unnoted variants. Ordinary calls such as `Shop.sell('Oak longbow', 50)` are fully declared and need no cast. Only scripts using the third argument need to expose the signature drift locally:
-
-```ts
-const ShopRuntime = Shop as typeof Shop & {
-  sell(
-    name: string,
-    n: number,
-    pick?: (item: { id: number; count: number; slot: number }) => boolean
-  ): Promise<number>;
+type PickSlot = (item: { id: number; count: number; slot: number }) => boolean;
+const ShopWithSelector = Shop as typeof Shop & {
+  sell(name: string, count: number, pick?: PickSlot): Promise<number>;
+  sellAll(name: string, pick?: PickSlot): Promise<number>;
 };
 ```
 
-## Runtime-only exact-ID purchase
-
-Current source additionally implements:
-
-```ts
-Shop.buyById(id: number, n: number): Promise<number>
-```
-
-This matters for shops containing multiple objects with the same display name. The source specifically calls out Thessalia's two `Priest gown` halves: buying by name can select the first matching slot twice, whereas `buyById()` targets the exact object id.
-
-The method is not present in the inspected package `.d.ts`. External TypeScript scripts can expose only this missing member:
-
-```ts
-const ShopRuntime = Shop as typeof Shop & {
-  buyById(id: number, n: number): Promise<number>;
-};
-
-const bought = await ShopRuntime.buyById(428, 1);
-```
-
-## Transaction pacing
-
-The current implementation understands 10, 5 and 1 shop operations and sends at most five user-event packets per player tick because extra packets would be dropped by the engine. It then waits for inventory movement, settles for one server tick, recounts, and continues if the requested target has not yet been reached.
-
-Prefer `Shop.buy()` / `buyById()` / `sell()` with the full quantity you want over manually spamming component operations or adding tiny delays between individual x10 calls. The shop API already owns the batching and server-tick pacing.
+Only these optional selector signatures need a cast; `buyById` and standard `sellAll(name)` are fully declared.
