@@ -12,6 +12,8 @@ level: number
 index: number
 inCombat: boolean
 health: number
+size: number
+networkTile(): Tile
 
 tile(): Tile
 distance(): number
@@ -20,7 +22,7 @@ valid(): boolean
 interact(action): boolean | Promise<boolean>
 ```
 
-Current runtime additionally exposes:
+Also declared:
 
 ```ts
 id: number
@@ -28,11 +30,11 @@ targetsAnotherPlayer(): boolean
 targetsMe(): boolean
 ```
 
-These are useful for exact NPC identification and combat ownership. They are missing from the inspected external `.d.ts`.
+These are useful for exact NPC identification and combat ownership. They are declared in the current official package.
 
 ### `Player`
 
-Declared surface:
+Declared surface (including `combatLevel: number`):
 
 ```ts
 name: string | null
@@ -43,7 +45,7 @@ distance(): number
 actions(): string[]
 ```
 
-Current runtime additionally exposes:
+Also declared:
 
 ```ts
 index: number
@@ -104,7 +106,7 @@ inside({ minX, maxX, minZ, maxZ })
 where(predicate)
 ```
 
-Current implementation additionally provides:
+Additional declared query helpers:
 
 ```ts
 withinOf(origin: WorldTile, dist: number)
@@ -115,7 +117,7 @@ nearestPreferLocal(preferRadius: number)
 
 `nearestPreferLocal()` first restricts to entities within `preferRadius` of the player when that local cluster is non-empty, then chooses the nearest from that pool.
 
-Both methods exist on the current runtime-exported `EntityQuery` implementation, but the inspected `packages/rs2b0t-api/index.d.ts` does not declare them yet.
+Both methods are declared in the current official package.
 
 Terminals:
 
