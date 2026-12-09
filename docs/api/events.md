@@ -4,6 +4,7 @@ Event map:
 
 ```ts
 interface EventMap {
+  'script.finish': { reason: string };
   tick: { tick: number };
 
   'chat.message': { type: number; username: string | null; text: string };
@@ -33,3 +34,5 @@ this.on('skill.xp', event => {
 ```
 
 Callbacks fire during client processing. Keep them short: set flags/store state, then perform real actions from `loop()`.
+
+`events.off(event, callback)` also removes a subscription. Use `requestFinish(reason)` in a bot to request completion.
