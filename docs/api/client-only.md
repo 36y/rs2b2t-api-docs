@@ -1,58 +1,39 @@
-# Client-ABI-only APIs
+# Client ABI vs external package
 
-The client currently installs several useful objects/helpers into `globalThis.__rs2b0t` that are **not all re-exported by the public `@rs2b0t/api` shim**.
+The installed client object `globalThis.__rs2b0t` contains more than the public `@rs2b0t/api` entry point. An internal source export or ABI property does **not** imply an external import.
 
-They should not be documented as normal stable external imports unless the package exports and declarations are intentionally updated.
+Checked against [official rs2b2t/rs2b0t main](https://github.com/rs2b2t/rs2b0t/tree/main), tree `2fb49e8a2a6f40878d7d68e4567eab09fe24a640`.
 
-## `Prayer`
+## Now public external APIs
 
-```ts
-Prayer.points()
-Prayer.max()
-Prayer.full()
-Prayer.known(name)
-Prayer.available(name)
-Prayer.active(name)
-Prayer.set(name, on)
-Prayer.clear()
-```
+These were previously listed here incorrectly as ABI-only:
 
-## `Loadouts`
+- [`Prayer`](/api/skills) — prayer state and toggles.
+- [`Reachability`](/api/reachability) — same-scene reachability predicates.
+- [`SettingsStore`](/api/settings) — saved settings, change listeners, resolved Global settings.
 
-```ts
-Loadouts.all()
-Loadouts.names()
-Loadouts.byName(name)
-Loadouts.save(list)
-```
+All three now appear in `packages/rs2b0t-api/index.js` **and** `index.d.ts`. Import them directly from `@rs2b0t/api`.
 
-## Navigation/harness surfaces
+## Not exported from `@rs2b0t/api`
+
+The following names are installed on the client ABI (or exist inside its source), but are **not external package exports**:
 
 ```ts
-Reachability
-EssenceSession
 questLive
+EssenceSession
+Loadouts
 PathPublish
 isNavPathPaintEnabled
-SettingsStore
-```
-
-## Danger-zone utilities
-
-```ts
 KNOWN_DANGER_ZONES
 knownDangerZone
 knownDangerZoneIds
 resolveDangerZones
 tileInDangerZones
-```
-
-Normal external scripts can already pass danger zones through `Traversal` options without importing these internals directly.
-
-## Build metadata
-
-```ts
 BUILD_INFO
 ```
 
-A source symbol is public only when the intended external package surface exports and types it. See [Source of truth](/contributing/source-of-truth).
+These are **not** recommended `@rs2b0t/api` imports. Use supported higher-level alternatives such as `Traversal` options when possible.
+
+The internal `Paint` HUD toolkit is not an external export either. The external bot API supports `onPaint(ctx)` with standard Canvas 2D drawing; see [Canvas & Overlays](/api/canvas).
+
+Do not publish harness-only helpers or packet plumbing as supported external APIs.
