@@ -26,6 +26,7 @@ export default defineConfig({
         { text: 'Bots', link: '/api/bots' }, { text: 'Execution', link: '/api/execution' },
         { text: 'Game', link: '/api/game' }, { text: 'Entities & Queries', link: '/api/entities' },
         { text: 'Inventory', link: '/api/inventory' }, { text: 'Equipment', link: '/api/equipment' },
+        { text: 'Weapon Specials', link: '/api/combat-special' },
         { text: 'Skills', link: '/api/skills' }, { text: 'Banking', link: '/api/banking' },
         { text: 'Shops', link: '/api/shops' }, { text: 'Trade', link: '/api/trade' },
         { text: 'Dialogue', link: '/api/dialogue' }, { text: 'Quests', link: '/api/quests' },
