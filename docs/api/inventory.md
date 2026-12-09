@@ -9,6 +9,7 @@ name: string | null
 id: number
 slot: number
 count: number
+noted: boolean
 
 actions(): string[]
 interact(action): boolean | Promise<boolean>
@@ -61,7 +62,7 @@ Inventory.used(): number
 Inventory.isFull(): boolean
 ```
 
-Current runtime adds:
+Also declared:
 
 ```ts
 Inventory.countById(id: number): number
@@ -69,15 +70,6 @@ Inventory.free(): number
 ```
 
 `countById()` is useful when two item variants share a display name. `free()` reports free backpack slots and understands the bank-side backpack view while the bank is open.
-
-Until the package declaration catches up:
-
-```ts
-const InventoryRuntime = Inventory as typeof Inventory & {
-  countById(id: number): number;
-  free(): number;
-};
-```
 
 `count(name)` totals quantities across matching slots. `used()` counts occupied backpack slots.
 
