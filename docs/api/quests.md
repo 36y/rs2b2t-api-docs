@@ -1,43 +1,25 @@
 # Quests
 
-```ts
-type QuestStatus =
-  | 'notStarted'
-  | 'inProgress'
-  | 'complete'
-  | 'unknown';
-```
-
-Declared package surface:
+The official external API exposes:
 
 ```ts
+type QuestStatus = 'notStarted' | 'inProgress' | 'complete' | 'unknown';
+
 Quests.all(): { name: string; status: QuestStatus }[]
-Quests.status(name): QuestStatus
+Quests.status(name: string): QuestStatus
 Quests.points(): number
-```
-
-The quest-list colour gives only coarse state: red = not started, yellow = some in-progress state, green = complete. `unknown` means the quest tab has not provided a usable row; it does not mean not-started.
-
-## Runtime-only journal text
-
-Current source additionally implements:
-
-```ts
 Quests.journal(name: string): Promise<string[]>
 ```
 
-It finds the quest row, opens that quest's journal main modal and returns its rendered text lines. This is particularly useful because most quest mid-stage state is not transmitted as a convenient varp.
-
-The method is not present in the inspected external `.d.ts`:
+`journal()` is **public and declared** on the current upstream `main`; no type cast is required.
 
 ```ts
-const QuestsRuntime = Quests as typeof Quests & {
-  journal(name: string): Promise<string[]>;
-};
+import { Quests } from '@rs2b0t/api';
 
-const lines = await QuestsRuntime.journal('Some Quest');
+if (Quests.status('Some Quest') === 'inProgress') {
+  const lines = await Quests.journal('Some Quest');
+  // Parse current journal text for the relevant stage.
+}
 ```
 
-Opening a journal visibly changes the main modal, so do not poll it continuously. Prefer a unique inventory item, message, object state or other cheap oracle when one proves the same stage; use journal text when the interface is the only durable client-side evidence.
-
-Prefer `Quests.status()` to scripts that guess quest completion from unrelated varps.
+The quest list gives coarse status via its display colour; `unknown` means the list is unavailable or unreadable. `journal()` opens a visible main modal, so prefer a cheaper inventory or interface-state check when it provides the same proof. Avoid polling a quest journal on every frame.
