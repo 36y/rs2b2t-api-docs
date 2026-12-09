@@ -47,7 +47,7 @@ All datasets use { meta, records }. Each record has source provenance where avai
 - loc-locations: records[id] = "x,z,level;x,z,level;..." for interactive loc coordinates
 - shops: identifier, title, stock [{ identifier, id, name, count, price }], keepers [{ id, name, spawns }]
 - quests: identifier, name, startHint, requirements { skills, questPoints, itemsMentioned }, journalFile, partial
-- resources: skill, kind, level, experience, product, identifiers, spawns, nearestBank, source
+- resources: skill, kind, level, experience (player XP), experienceInternal (source tenths), product, identifiers, spawns, nearestBank, source
 - transport: id, identifier, name, actions, category, nextStage, spawnCount
 
 ## Query examples

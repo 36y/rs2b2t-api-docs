@@ -356,6 +356,7 @@ const resources = [];
 for (const row of dbRows) {
   if (row.table === 'woodcutting_trees') {
     const locIds = (row.data.tree ?? []).map(name => reverse.loc.get(name)).filter(v => v !== undefined);
+    const rawExp = Number(row.data.productexp?.[0] ?? 0);
     resources.push({
       skill: 'woodcutting',
       kind: 'tree',
@@ -364,7 +365,8 @@ for (const row of dbRows) {
       identifiers: row.data.tree ?? [],
       locIds,
       level: Number(row.data.levelrequired?.[0] ?? 0),
-      experience: Number(row.data.productexp?.[0] ?? 0),
+      experience: rawExp / 10,
+      experienceInternal: rawExp,
       product: row.data.product?.[0] ?? null,
       productId: reverse.obj.get(row.data.product?.[0] ?? '') ?? null,
       respawnTicks: Number(row.data.respawnrate?.[0] ?? 0),
@@ -377,6 +379,7 @@ for (const row of dbRows) {
     });
   } else if (row.table === 'mining_table') {
     const locIds = (row.data.rock ?? []).map(name => reverse.loc.get(name)).filter(v => v !== undefined);
+    const rawExp = Number(row.data.rock_exp?.[0] ?? 0);
     resources.push({
       skill: 'mining',
       kind: 'rock',
@@ -388,7 +391,8 @@ for (const row of dbRows) {
       product: row.data.rock_output?.[0] ?? null,
       productId: reverse.obj.get(row.data.rock_output?.[0] ?? '') ?? null,
       level: Number(row.data.rock_level?.[0] ?? 0),
-      experience: Number(row.data.rock_exp?.[0] ?? 0),
+      experience: rawExp / 10,
+      experienceInternal: rawExp,
       successChance: (row.data.rock_successchance ?? []).map(v => {
         const [low, high] = v.split(',');
         return { low: Number(low), high: Number(high) };
@@ -595,6 +599,7 @@ write('summary.json', {
   }
 });
 console.log(JSON.stringify(JSON.parse(fs.readFileSync(path.join(outDir, 'summary.json'), 'utf8')).counts, null, 2));
+
 
 
 

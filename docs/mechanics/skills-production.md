@@ -22,10 +22,10 @@ Skills.xp(name)
 
 Example source facts from revision 289:
 
-- Normal trees: level 0, 25 XP in the table's internal unit, product `logs`.
+- Normal trees: level 0, 25 player-facing XP (the source table stores 250 internal tenths), product `logs`.
 - Mining rows provide `rock_level`, `rock_exp`, `rock_output` and respawn values.
 
-The extracted JSON keeps the source numbers as published. Do not assume a particular XP scaling without checking the exact row.
+The engine stores XP in tenths and divides by 10 for the player-facing value. The extracted JSON exposes `experience` as player XP and `experienceInternal` as the original source value.
 
 ## Tools
 
@@ -57,3 +57,4 @@ The tables are revision 289 upstream data. Live rs2b2t may use different resourc
 - [Inventory](/api/reference/Inventory)
 - [Resources data](/game/resources)
 - [Cooking example](/cookbook/intermediate#production-script)
+

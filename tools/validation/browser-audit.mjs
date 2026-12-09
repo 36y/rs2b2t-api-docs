@@ -146,6 +146,9 @@ report.locsCoordinates = await evaluate(`(async () => {
   };
 })()`);
 
+report.pages.gameResources = await navigate(`${base}game/resources`, 5000);
+report.errors.gameResources = currentErrors;
+
 report.pages.ai = await navigate(`${base}ai/`);
 report.errors.ai = currentErrors;
 
@@ -205,6 +208,7 @@ console.log(JSON.stringify({ pages: Object.keys(report.pages), data: report.data
 ws.close();
 chrome.kill();
 process.exit(0);
+
 
 
 

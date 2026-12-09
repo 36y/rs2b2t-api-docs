@@ -12,7 +12,7 @@ See `docs/contributing/licensing.md` for the full licensing approach.
 
 ## Accuracy boundary
 
-- Records are source verified from the pinned revision or derived from it.
+- Records are source verified from the pinned revision or derived from it. Resource experience is player-facing XP; the engine's internal tenths are kept as experienceInternal.
 - They are **not** live rs2b2t server data and were not tested against the live game by this repository.
 - Map coordinates can include quest, minigame or instance map squares. They are not proof of reachability or access.
 - Conditional access requirements such as quests, keys, tolls and quest-locked areas are not fully modelled.
@@ -23,3 +23,4 @@ See `docs/contributing/licensing.md` for the full licensing approach.
 npm run upstream:fetch
 npm run extract:content
 ```
+

@@ -41,7 +41,8 @@
       "product": "blankrune",
       "productId": 1436,
       "level": 1,
-      "experience": 50,
+      "experience": 5,
+      "experienceInternal": 50,
       "successChance": [
         {
           "low": 256,
@@ -118,7 +119,8 @@
       "product": "clay",
       "productId": 434,
       "level": 1,
-      "experience": 50,
+      "experience": 5,
+      "experienceInternal": 50,
       "successChance": [
         {
           "low": 128,
@@ -369,7 +371,8 @@
       "product": "copper_ore",
       "productId": 436,
       "level": 1,
-      "experience": 175,
+      "experience": 17.5,
+      "experienceInternal": 175,
       "successChance": [
         {
           "low": 128,
@@ -842,7 +845,8 @@
       "product": "tin_ore",
       "productId": 438,
       "level": 1,
-      "experience": 175,
+      "experience": 17.5,
+      "experienceInternal": 175,
       "successChance": [
         {
           "low": 128,
@@ -1405,7 +1409,8 @@
       "product": "iron_ore",
       "productId": 440,
       "level": 15,
-      "experience": 350,
+      "experience": 35,
+      "experienceInternal": 350,
       "successChance": [
         {
           "low": 96,
@@ -2204,7 +2209,8 @@
       "product": "coal",
       "productId": 453,
       "level": 30,
-      "experience": 500,
+      "experience": 50,
+      "experienceInternal": 500,
       "successChance": [
         {
           "low": 16,
@@ -3823,7 +3829,8 @@
       "product": "gold_ore",
       "productId": 444,
       "level": 40,
-      "experience": 650,
+      "experience": 65,
+      "experienceInternal": 650,
       "successChance": [
         {
           "low": 7,
@@ -4134,7 +4141,8 @@
       "product": "silver_ore",
       "productId": 442,
       "level": 20,
-      "experience": 400,
+      "experience": 40,
+      "experienceInternal": 400,
       "successChance": [
         {
           "low": 25,
@@ -4379,7 +4387,8 @@
       "product": "mithril_ore",
       "productId": 447,
       "level": 55,
-      "experience": 800,
+      "experience": 80,
+      "experienceInternal": 800,
       "successChance": [
         {
           "low": 5,
@@ -4906,7 +4915,8 @@
       "product": "adamantite_ore",
       "productId": 449,
       "level": 70,
-      "experience": 950,
+      "experience": 95,
+      "experienceInternal": 950,
       "successChance": [
         {
           "low": 2,
@@ -5283,7 +5293,8 @@
       "product": "runite_ore",
       "productId": 451,
       "level": 85,
-      "experience": 1250,
+      "experience": 125,
+      "experienceInternal": 1250,
       "successChance": [
         {
           "low": 1,
@@ -5356,7 +5367,8 @@
       "product": "blurite_ore",
       "productId": 668,
       "level": 10,
-      "experience": 175,
+      "experience": 17.5,
+      "experienceInternal": 175,
       "successChance": [
         {
           "low": 95,
@@ -5423,7 +5435,8 @@
       "product": null,
       "productId": null,
       "level": 40,
-      "experience": 650,
+      "experience": 65,
+      "experienceInternal": 650,
       "successChance": [
         {
           "low": 28,
@@ -5506,7 +5519,8 @@
       "product": "thpunishrock",
       "productId": 1855,
       "level": 1,
-      "experience": 10,
+      "experience": 1,
+      "experienceInternal": 10,
       "successChance": [
         {
           "low": 128,
@@ -5925,7 +5939,8 @@
       "product": "limestone",
       "productId": 3211,
       "level": 10,
-      "experience": 265,
+      "experience": 26.5,
+      "experienceInternal": 265,
       "successChance": [
         {
           "low": 95,
@@ -6056,7 +6071,8 @@
       "product": "limestone",
       "productId": 3211,
       "level": 10,
-      "experience": 265,
+      "experience": 26.5,
+      "experienceInternal": 265,
       "successChance": [
         {
           "low": 95,
@@ -6121,7 +6137,8 @@
       "product": "limestone",
       "productId": 3211,
       "level": 10,
-      "experience": 265,
+      "experience": 26.5,
+      "experienceInternal": 265,
       "successChance": [
         {
           "low": 95,
@@ -6255,7 +6272,8 @@
         4820
       ],
       "level": 0,
-      "experience": 250,
+      "experience": 25,
+      "experienceInternal": 250,
       "product": "logs",
       "productId": 1511,
       "respawnTicks": 0,
@@ -84016,7 +84034,8 @@
         2893
       ],
       "level": 0,
-      "experience": 1000,
+      "experience": 100,
+      "experienceInternal": 1000,
       "product": "logs",
       "productId": 1511,
       "respawnTicks": 4,
@@ -85419,7 +85438,8 @@
         1384
       ],
       "level": 0,
-      "experience": 250,
+      "experience": 25,
+      "experienceInternal": 250,
       "product": "charcoal",
       "productId": 973,
       "respawnTicks": 0,
@@ -88010,7 +88030,8 @@
         2023
       ],
       "level": 0,
-      "experience": 250,
+      "experience": 25,
+      "experienceInternal": 250,
       "product": "achey_tree_logs",
       "productId": 2862,
       "respawnTicks": 0,
@@ -88225,7 +88246,8 @@
         1281
       ],
       "level": 15,
-      "experience": 375,
+      "experience": 37.5,
+      "experienceInternal": 375,
       "product": "oak_logs",
       "productId": 1521,
       "respawnTicks": 30,
@@ -94764,7 +94786,8 @@
         1308
       ],
       "level": 30,
-      "experience": 675,
+      "experience": 67.5,
+      "experienceInternal": 675,
       "product": "willow_logs",
       "productId": 1519,
       "respawnTicks": 30,
@@ -96545,7 +96568,8 @@
         1307
       ],
       "level": 45,
-      "experience": 1000,
+      "experience": 100,
+      "experienceInternal": 1000,
       "product": "maple_logs",
       "productId": 1517,
       "respawnTicks": 120,
@@ -97222,7 +97246,8 @@
         1309
       ],
       "level": 60,
-      "experience": 1750,
+      "experience": 175,
+      "experienceInternal": 1750,
       "product": "yew_logs",
       "productId": 1515,
       "respawnTicks": 200,
@@ -97629,7 +97654,8 @@
         1306
       ],
       "level": 75,
-      "experience": 2500,
+      "experience": 250,
+      "experienceInternal": 2500,
       "product": "magic_logs",
       "productId": 1513,
       "respawnTicks": 400,
@@ -97780,7 +97806,8 @@
         4060
       ],
       "level": 45,
-      "experience": 825,
+      "experience": 82.5,
+      "experienceInternal": 825,
       "product": "hollow_bark",
       "productId": 3239,
       "respawnTicks": 86,

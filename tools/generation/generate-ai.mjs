@@ -155,7 +155,7 @@ gameLines.push('- locs: id, identifier, name, actions, category, transport, inte
 gameLines.push('- loc-locations: records[id] = "x,z,level;x,z,level;..." for interactive loc coordinates');
 gameLines.push('- shops: identifier, title, stock [{ identifier, id, name, count, price }], keepers [{ id, name, spawns }]');
 gameLines.push('- quests: identifier, name, startHint, requirements { skills, questPoints, itemsMentioned }, journalFile, partial');
-gameLines.push('- resources: skill, kind, level, experience, product, identifiers, spawns, nearestBank, source');
+gameLines.push('- resources: skill, kind, level, experience (player XP), experienceInternal (source tenths), product, identifiers, spawns, nearestBank, source');
 gameLines.push('- transport: id, identifier, name, actions, category, nextStage, spawnCount');
 gameLines.push('');
 gameLines.push('## Query examples');
@@ -326,4 +326,5 @@ function copyExamples(dir) {
   }
 }
 copyExamples('examples');
+
 

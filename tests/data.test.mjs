@@ -38,14 +38,16 @@ test('representative resource and coordinate records match revision 289 source v
   const coal = resources.find(row => row.skill === 'mining' && row.row === 'coal_rock_table');
   assert.ok(coal, 'coal table exists');
   assert.equal(coal.level, 30);
-  assert.equal(coal.experience, 500);
+  assert.equal(coal.experience, 50);
+  assert.equal(coal.experienceInternal, 500);
   assert.equal(coal.product, 'coal');
   assert.equal(coal.respawnTicks, 100);
 
   const oak = resources.find(row => row.skill === 'woodcutting' && row.row === 'oak_tree_table');
   assert.ok(oak, 'oak table exists');
   assert.equal(oak.level, 15);
-  assert.equal(oak.experience, 375);
+  assert.equal(oak.experience, 37.5);
+  assert.equal(oak.experienceInternal, 375);
   assert.equal(oak.product, 'oak_logs');
   assert.equal(oak.respawnTicks, 30);
 
@@ -61,4 +63,5 @@ test('informational datasets carry provenance and revision metadata', () => {
     assert.ok(data.records.every(record => record.source), `${name} records have provenance`);
   }
 });
+
 

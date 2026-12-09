@@ -13,6 +13,7 @@ Woodcutting tree tables, mining rock tables and fishing spot NPCs from revision 
 - Woodcutting and mining rows come from public `.dbtable`/`.dbrow` definitions.
 - Fishing entries are fishing-spot NPCs identified by category or fishing actions; they are not a claim that every spot is reachable or active on rs2b2t.
 - Spawn coordinates for tree/rock tables are expanded from the loc IDs in the table row.
+- `experience` is player-facing XP. The source stores tenths of XP; the original value is kept as `experienceInternal`.
 - `nearestBank` is derived from public bank booth/chest spawn coordinates. It is an estimate, not proof that the bank is reachable or unlocked.
 
 
