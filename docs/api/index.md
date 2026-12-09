@@ -12,6 +12,7 @@ The supported external surface is defined by the intersection of the client ABI,
 | Entities | `Npcs`, `Players`, `Locs`, `GroundItems`, `EntityQuery` |
 | Inventory | `Inventory`, `InvItem` |
 | Equipment | `Equipment` |
+| Weapon special attacks | [`Special`](/api/combat-special) |
 | Skills | `Skills` |
 | Banking | `Bank`, `Banking`, helpers |
 | Shops | `Shop` |
