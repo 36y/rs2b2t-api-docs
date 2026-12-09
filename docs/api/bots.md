@@ -13,6 +13,9 @@ type LoopCadence =
   | { kind: 'time'; ms: number };
 
 abstract class AbstractBot {
+  readonly delegated: boolean;
+  requestFinish(reason: string): void;
+  stallDetails?(): string;
   loopDelay: number;
   loopCadence: LoopCadence | null;
   readonly settings: SettingsBag;
@@ -49,7 +52,7 @@ this.loopCadence = { kind: 'time', ms: 1500 };
 
 The current upstream reference docs describe this policy too.
 
-**Declaration drift:** the inspected `packages/rs2b0t-api/index.d.ts` still declares `loopDelay` but not `loopCadence`/`LoopCadence`. Because `AbstractBot` itself is the runtime-exported implementation class, the property exists at runtime, but external TypeScript consumers are currently under-typed.
+`LoopCadence` and `loopCadence` are now declared in the official external package.
 
 ## `LoopingBot`
 
