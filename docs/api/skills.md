@@ -1,21 +1,41 @@
-# Skills
+# Skills and Prayer
+
+## Skills
 
 ```ts
-Skills.index(name): number
-Skills.level(name): number
-Skills.effective(name): number
-Skills.xp(name): number
+Skills.index(name: string): number
+Skills.level(name: string): number
+Skills.effective(name: string): number
+Skills.xp(name: string): number
 Skills.hpFraction(): number
 ```
 
-`level()` is the base/unboosted level.
+`level()` is the base level; `effective()` includes boosts and drains. `hpFraction()` is effective divided by base hitpoints and returns 1 when stat data is unreadable.
 
-`effective()` is the current boosted/drained level.
+## Prayer (now public)
 
-`xp()` returns current experience.
+`Prayer` is exported by the official `@rs2b0t/api` runtime and declared in `index.d.ts`:
 
-`hpFraction()` returns effective hitpoints divided by base hitpoints. Treat login/stat-readiness separately rather than using this as a login detector.
+```ts
+Prayer.points(): number
+Prayer.max(): number
+Prayer.full(): boolean
+Prayer.known(name: string): boolean
+Prayer.available(name: string): boolean
+Prayer.active(name: string): boolean
+Prayer.set(name: string, on: boolean): Promise<boolean>
+Prayer.clear(): Promise<void>
+```
 
-## Prayer note
+`known()` checks whether the API recognises a prayer name. `available()` checks the prayer's level requirement and remaining points. `set()` toggles a prayer and waits for state confirmation, so always await it.
 
-The current client source and ABI contain a typed `Prayer` object, but the external `@rs2b0t/api` shim inspected on upstream `main` does not currently re-export it. See [Client-ABI-only APIs](/api/client-only).
+```ts
+import { Prayer } from '@rs2b0t/api';
+
+if (Prayer.available('Protect from Magic') && !Prayer.active('Protect from Magic')) {
+  const enabled = await Prayer.set('Protect from Magic', true);
+  if (!enabled) this.log('Prayer toggle not confirmed');
+}
+```
+
+The prayer implementation supports toggling through the loaded prayer overlay even if that side tab is not currently selected. `clear()` disables draining prayers.
