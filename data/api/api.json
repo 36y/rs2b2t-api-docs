@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T00:00:00.000Z",
+  "generatedAt": "2026-12-15T00:00:00.000Z",
   "source": {
     "repository": "https://github.com/rs2b2t/rs2b0t",
     "branch": "main",
-    "commit": "2fb49e8a2a6f40878d7d68e4567eab09fe24a640",
+    "commit": "9db3074085656d6a8e8f280663c4d4fbda39427a",
     "files": [
       "packages/rs2b0t-api/index.js",
       "packages/rs2b0t-api/index.d.ts",
@@ -135,9 +135,9 @@
       "declared": true,
       "abiInstalled": true,
       "kind": "class",
-      "description": "Base class for every bot. Usually extended via `LoopingBot`, `TaskBot`, or\r\n`TreeBot`.",
+      "description": "Base class for every bot. Usually extended via `LoopingBot`, `TaskBot`, or\n`TreeBot`.",
       "signature": "class AbstractBot",
-      "type": "export abstract class AbstractBot {\r\n    readonly delegated: boolean;\r\n    requestFinish(reason: string): void;\r\n    bindFinish(sink: (reason: string) => void): void;\r\n    /** Wall-clock ms between loop() iterations when loop() returns void. */\r\n    loopDelay: number;\r\n    /** When set, overrides the cadence derived from `loopDelay`. */\r\n    loopCadence: LoopCadence | null;\r\n    /** Resolved parameters for this run; read e.g. this.settings.bool('x'). */\r\n    readonly settings: SettingsBag;\r\n    ",
+      "type": "export abstract class AbstractBot {\n    readonly delegated: boolean;\n    requestFinish(reason: string): void;\n    bindFinish(sink: (reason: string) => void): void;\n    /** Wall-clock ms between loop() iterations when loop() returns void. */\n    loopDelay: number;\n    /** When set, overrides the cadence derived from `loopDelay`. */\n    loopCadence: LoopCadence | null;\n    /** Resolved parameters for this run; read e.g. this.settings.bool('x'). */\n    readonly settings: SettingsBag;\n    onStart?()",
       "tags": [],
       "members": [
         {
@@ -340,7 +340,7 @@
       "kind": "class",
       "description": "Task that acquires the first unmet ItemNeed (shop trip / ground pickup).",
       "signature": "class AcquireTask",
-      "type": "export class AcquireTask implements Task {\r\n    constructor(bot: AbstractBot, needs: ItemNeed[]);\r\n    validate(): boolean;\r\n    execute(): Promise<void>;\r\n}",
+      "type": "export class AcquireTask implements Task {\n    constructor(bot: AbstractBot, needs: ItemNeed[]);\n    validate(): boolean;\n    execute(): Promise<void>;\n}",
       "tags": [],
       "members": [
         {
@@ -389,7 +389,7 @@
       "kind": "class",
       "description": "A rectangular or circular map area with containment and random-tile helpers.",
       "signature": "class Area",
-      "type": "export abstract class Area {\r\n    static rectangular(a: WorldTile, b: WorldTile): Area;\r\n    static circular(center: WorldTile, radius: number): Area;\r\n    abstract contains(tile: WorldTile): boolean;\r\n    abstract getRandomTile(): Tile;\r\n}",
+      "type": "export abstract class Area {\n    static rectangular(a: WorldTile, b: WorldTile): Area;\n    static circular(center: WorldTile, radius: number): Area;\n    abstract contains(tile: WorldTile): boolean;\n    abstract getRandomTile(): Tile;\n}",
       "tags": [],
       "members": [
         {
@@ -641,7 +641,7 @@
           "readonly": false,
           "optional": false,
           "signature": "withdraw(name: string, op?: string): boolean | Promise<boolean>;",
-          "description": "Withdraw by context-menu op label (default `'Withdraw-1'`).\r\nPrefer `withdrawOp(item.ops, 'all'|'10'|'5'|'1'|'x'|'any')` for the label the bank shows.",
+          "description": "Withdraw by context-menu op label (default `'Withdraw-1'`).\nPrefer `withdrawOp(item.ops, 'all'|'10'|'5'|'1'|'x'|'any')` for the label the bank shows.",
           "tags": []
         },
         {
@@ -729,7 +729,7 @@
           "readonly": false,
           "optional": false,
           "signature": "depositAllMatching( match: (name: string, id: number) => boolean, log?: (msg: string) => void, batchSize?: 1 | 5 ): Promise<void>;",
-          "description": "Deposit every side-backpack item for which `match(name, id)` is true.\r\nPrefer building matchers with `depositAllExcept` / `depositMatcher`.",
+          "description": "Deposit every side-backpack item for which `match(name, id)` is true.\nPrefer building matchers with `depositAllExcept` / `depositMatcher`.",
           "tags": []
         },
         {
@@ -740,7 +740,7 @@
           "readonly": false,
           "optional": false,
           "signature": "openBooth( stand: WorldTile, boothName: string, op: string, log?: (msg: string) => void ): Promise<boolean>;",
-          "description": "Open a booth near a known stand tile (walk onto the counter if needed).\r\nPrefer `Banking.open({ stand, boothName, boothOp })` for script work.",
+          "description": "Open a booth near a known stand tile (walk onto the counter if needed).\nPrefer `Banking.open({ stand, boothName, boothOp })` for script work.",
           "tags": []
         },
         {
@@ -827,7 +827,7 @@
       "kind": "class",
       "description": "A decision node in a `TreeBot`.",
       "signature": "class BranchTask",
-      "type": "export abstract class BranchTask {\r\n    abstract validate(): boolean;\r\n    abstract success(): TreeNode;\r\n    abstract failure(): TreeNode;\r\n}",
+      "type": "export abstract class BranchTask {\n    abstract validate(): boolean;\n    abstract success(): TreeNode;\n    abstract failure(): TreeNode;\n}",
       "tags": [],
       "members": [
         {
@@ -1039,7 +1039,7 @@
           "readonly": false,
           "optional": false,
           "signature": "make(match?: string): Promise<boolean>;",
-          "description": "In a make menu, pick the product whose name contains `match` (or the\r\nfirst) at the largest fixed quantity offered (prefer 10).",
+          "description": "In a make menu, pick the product whose name contains `match` (or the\nfirst) at the largest fixed quantity offered (prefer 10).",
           "tags": []
         },
         {
@@ -1050,7 +1050,7 @@
           "readonly": false,
           "optional": false,
           "signature": "makeOne(match?: string): Promise<boolean>;",
-          "description": "In a make menu, pick Make-1 for the product whose name contains `match`\r\n(or the first). Never opens the Make-X count dialog.",
+          "description": "In a make menu, pick Make-1 for the product whose name contains `match`\n(or the first). Never opens the Make-X count dialog.",
           "tags": []
         },
         {
@@ -1175,7 +1175,7 @@
       "declared": true,
       "abiInstalled": true,
       "kind": "const",
-      "description": "Same-scene walking only. Prefer `Traversal` unless you specifically want a\r\nsingle click within the loaded scene.",
+      "description": "Same-scene walking only. Prefer `Traversal` unless you specifically want a\nsingle click within the loaded scene.",
       "signature": "DirectNavigator: { /** One same-scene walk click toward the tile (clamped into the scene). */ walk(dest: WorldTile): boolean | Promise<boolean>; /** Same-scene walk with stall re-clicking; prefer Traversal.walkTo. */ walkTo(dest: WorldTile, radius?: number, timeoutMs?: number): Promise<boolean>; }",
       "type": "{ /** One same-scene walk click toward the tile (clamped into the scene). */ walk(dest: WorldTile): boolean | Promise<boolean>; /** Same-scene walk with stall re-clicking; prefer Traversal.walkTo. */ walkTo(dest: WorldTile, radius?: number, timeoutMs?: number): Promise<boolean>; }",
       "tags": [],
@@ -1245,7 +1245,7 @@
       "kind": "class",
       "description": "Chain filters, then evaluate them against the current scene with nearest(), results(), exists(), etc.",
       "signature": "class EntityQuery",
-      "type": "export class EntityQuery<E extends QueryableEntity> {\r\n    private constructor();\r\n    /** Case-insensitive exact name match against any of the given names. */\r\n    name(...names: string[]): this;\r\n    /** Entity offers this action (case-insensitive). */\r\n    action(action: string): this;\r\n    /** Within `dist` tiles of the local player. */\r\n    within(dist: number): this;\r\n    /** Within `dist` tiles of an arbitrary tile (a camp pin, booth stand or furnace). */\r\n    withinOf(origin: WorldTile, ",
+      "type": "export class EntityQuery<E extends QueryableEntity> {\n    private constructor();\n    /** Case-insensitive exact name match against any of the given names. */\n    name(...names: string[]): this;\n    /** Entity offers this action (case-insensitive). */\n    action(action: string): this;\n    /** Within `dist` tiles of the local player. */\n    within(dist: number): this;\n    /** Within `dist` tiles of an arbitrary tile (a camp pin, booth stand or furnace). */\n    withinOf(origin: WorldTile, dist: num",
       "tags": [],
       "members": [
         {
@@ -2046,7 +2046,7 @@
       "kind": "class",
       "description": "An item lying on the ground in the loaded scene.",
       "signature": "class GroundItem",
-      "type": "export class GroundItem implements Interactable, Locatable {\r\n    readonly name: string | null;\r\n    readonly id: number;\r\n    readonly count: number;\r\n    tile(): Tile;\r\n    distance(): number;\r\n    actions(): string[];\r\n    interact(action: string): boolean | Promise<boolean>;\r\n}",
+      "type": "export class GroundItem implements Interactable, Locatable {\n    readonly name: string | null;\n    readonly id: number;\n    readonly count: number;\n    tile(): Tile;\n    distance(): number;\n    actions(): string[];\n    interact(action: string): boolean | Promise<boolean>;\n}",
       "tags": [],
       "members": [
         {
@@ -2196,7 +2196,7 @@
       "kind": "class",
       "description": "One backpack slot.",
       "signature": "class InvItem",
-      "type": "export class InvItem {\r\n    readonly name: string | null;\r\n    readonly id: number;\r\n    readonly slot: number;\r\n    readonly count: number;\r\n    readonly noted: boolean;\r\n    actions(): string[];\r\n    /** Held op by name, e.g. item.interact('Bury'). */\r\n    interact(action: string): boolean | Promise<boolean>;\r\n    /** Use this item on another item, scenery or an NPC. Returns false for off-scene scenery. */\r\n    useOn(target: InvItem | Loc | Npc): boolean | Promise<boolean>;\r\n}",
+      "type": "export class InvItem {\n    readonly name: string | null;\n    readonly id: number;\n    readonly slot: number;\n    readonly count: number;\n    readonly noted: boolean;\n    actions(): string[];\n    /** Held op by name, e.g. item.interact('Bury'). */\n    interact(action: string): boolean | Promise<boolean>;\n    /** Use this item on another item, scenery or an NPC. Returns false for off-scene scenery. */\n    useOn(target: InvItem | Loc | Npc): boolean | Promise<boolean>;\n}",
       "tags": [],
       "members": [
         {
@@ -2419,7 +2419,7 @@
       "kind": "class",
       "description": "An action node in a `TreeBot`.",
       "signature": "class LeafTask",
-      "type": "export abstract class LeafTask {\r\n    abstract execute(): void | Promise<void>;\r\n}",
+      "type": "export abstract class LeafTask {\n    abstract execute(): void | Promise<void>;\n}",
       "tags": [],
       "members": [
         {
@@ -2446,7 +2446,7 @@
       "kind": "class",
       "description": "A scenery object: door, tree, rock, bank booth, altar.",
       "signature": "class Loc",
-      "type": "export class Loc implements Interactable, Locatable {\r\n    readonly name: string | null;\r\n    readonly id: number;\r\n    tile(): Tile;\r\n    distance(): number;\r\n    actions(): string[];\r\n    interact(action: string): boolean | Promise<boolean>;\r\n}",
+      "type": "export class Loc implements Interactable, Locatable {\n    readonly name: string | null;\n    readonly id: number;\n    tile(): Tile;\n    distance(): number;\n    actions(): string[];\n    interact(action: string): boolean | Promise<boolean>;\n}",
       "tags": [],
       "members": [
         {
@@ -2555,7 +2555,7 @@
       "kind": "class",
       "description": "Implement loop() to run work repeatedly.",
       "signature": "class LoopingBot",
-      "type": "export abstract class LoopingBot extends AbstractBot {\r\n    /** Return a number to override loopDelay for the next iteration. */\r\n    abstract loop(): number | void | Promise<number | void>;\r\n}",
+      "type": "export abstract class LoopingBot extends AbstractBot {\n    /** Return a number to override loopDelay for the next iteration. */\n    abstract loop(): number | void | Promise<number | void>;\n}",
       "tags": [],
       "members": [
         {
@@ -2763,7 +2763,7 @@
       "kind": "class",
       "description": "A non-player character in the loaded scene.",
       "signature": "class Npc",
-      "type": "export class Npc implements Interactable, Locatable {\r\n    readonly name: string | null;\r\n    readonly id: number;\r\n    readonly level: number;\r\n    readonly index: number;\r\n    /** Tiles along each side of the footprint; `tile()` is the one under its centre. */\r\n    readonly size: number;\r\n    readonly inCombat: boolean;\r\n    readonly health: number;\r\n    tile(): Tile;\r\n    networkTile(): Tile;\r\n    distance(): number;\r\n    actions(): string[];\r\n    valid(): boolean;\r\n    /** This NPC's combat ",
+      "type": "export class Npc implements Interactable, Locatable {\n    readonly name: string | null;\n    readonly id: number;\n    readonly level: number;\n    readonly index: number;\n    /** Tiles along each side of the footprint; `tile()` is the one under its centre. */\n    readonly size: number;\n    readonly inCombat: boolean;\n    readonly health: number;\n    tile(): Tile;\n    networkTile(): Tile;\n    distance(): number;\n    actions(): string[];\n    valid(): boolean;\n    /** This NPC's combat target is the ",
       "tags": [],
       "members": [
         {
@@ -2991,7 +2991,7 @@
       "declared": true,
       "abiInstalled": true,
       "kind": "const",
-      "description": "Ready-made settingsSchema fragment for combat/loot scripts:\r\n`bankStrategy`, `bankEveryItems`, `bankEveryMinutes`, `bankCommonJunk`.",
+      "description": "Ready-made settingsSchema fragment for combat/loot scripts:\n`bankStrategy`, `bankEveryItems`, `bankEveryMinutes`, `bankCommonJunk`.",
       "signature": "PERIODIC_BANK_SETTINGS: SettingsSchema",
       "type": "SettingsSchema",
       "tags": [],
@@ -3068,7 +3068,7 @@
       "kind": "class",
       "description": "Another player in the loaded scene.",
       "signature": "class Player",
-      "type": "export class Player implements Locatable {\r\n    readonly name: string | null;\r\n    /** Slot in the client's player list. */\r\n    readonly index: number;\r\n    readonly inCombat: boolean;\r\n    readonly combatLevel: number;\r\n    tile(): Tile;\r\n    distance(): number;\r\n    actions(): string[];\r\n    /** This player's combat target is the local player. */\r\n    targetsMe(): boolean;\r\n}",
+      "type": "export class Player implements Locatable {\n    readonly name: string | null;\n    /** Slot in the client's player list. */\n    readonly index: number;\n    readonly inCombat: boolean;\n    readonly combatLevel: number;\n    tile(): Tile;\n    distance(): number;\n    actions(): string[];\n    /** This player's combat target is the local player. */\n    targetsMe(): boolean;\n}",
       "tags": [],
       "members": [
         {
@@ -3301,7 +3301,7 @@
       "declared": true,
       "abiInstalled": true,
       "kind": "const",
-      "description": "The quest tab. It's the authoritative source of quest progress; don't\r\ninfer it from varps.",
+      "description": "The quest tab. It's the authoritative source of quest progress; don't\ninfer it from varps.",
       "signature": "Quests: { /** Every quest on the quest tab with its journal-colour status. */ all(): { name: string; status: QuestStatus }[]; status(name: string): QuestStatus; /** Quest points shown on the tab. */ points(): number; /** Open the journal and read its lines. Prefer an item or message check when it proves progress. */ journal(name: string): Promise<string[]>; }",
       "type": "{ /** Every quest on the quest tab with its journal-colour status. */ all(): { name: string; status: QuestStatus }[]; status(name: string): QuestStatus; /** Quest points shown on the tab. */ points(): number; /** Open the journal and read its lines. Prefer an item or message check when it proves progress. */ journal(name: string): Promise<string[]>; }",
       "tags": [],
@@ -3808,7 +3808,7 @@
       "declared": true,
       "abiInstalled": true,
       "kind": "const",
-      "description": "Weapon special-attack state and controls.\r\nEnergy is expressed on the client scale 0–1000 (100 = 10%).",
+      "description": "Weapon special-attack state and controls.\nEnergy is expressed on the client scale 0–1000 (100 = 10%).",
       "signature": "Special: { /** Current special-attack energy, 0–1000. */ energy(): number; /** Whether a special is armed for the next attack. */ armed(): boolean; /** Currently wielded weapon name, or '' with no weapon equipped. */ wielded(): string; /** Special energy cost for a supported weapon, or null when unsupported. */ cost(weaponName: string): number | null; /** Whether current energy is sufficient for this weapon's special. */ ready(weaponName: string): boolean; /** Current weapon's special-bar component, or -1 when unavailable. */ barComponent(): number; /** Arm the current weapon's special attack for the next attack. */ arm(): Promise<boolean>; disarm(): Promise<boolean>; }",
       "type": "{ /** Current special-attack energy, 0–1000. */ energy(): number; /** Whether a special is armed for the next attack. */ armed(): boolean; /** Currently wielded weapon name, or '' with no weapon equipped. */ wielded(): string; /** Special energy cost for a supported weapon, or null when unsupported. */ cost(weaponName: string): number | null; /** Whether current energy is sufficient for this weapon's special. */ ready(weaponName: string): boolean; /** Current weapon's special-bar component, or -1 when unavailable. */ barComponent(): number; /** Arm the current weapon's special attack for the next attack. */ arm(): Promise<boolean>; disarm(): Promise<boolean>; }",
       "tags": [],
@@ -3974,7 +3974,7 @@
       "kind": "class",
       "description": "Runs the first task whose validate() returns true, once per loop.",
       "signature": "class TaskBot",
-      "type": "export abstract class TaskBot extends LoopingBot {\r\n    activeTaskName: string | null;\r\n    protected add(...tasks: Task[]): void;\r\n    loop(): Promise<number | void>;\r\n}",
+      "type": "export abstract class TaskBot extends LoopingBot {\n    activeTaskName: string | null;\n    protected add(...tasks: Task[]): void;\n    loop(): Promise<number | void>;\n}",
       "tags": [],
       "members": [
         {
@@ -4012,7 +4012,7 @@
       "kind": "class",
       "description": "A world tile with distance and translation helpers.",
       "signature": "class Tile",
-      "type": "export class Tile implements WorldTile {\r\n    readonly x: number;\r\n    readonly z: number;\r\n    readonly level: number;\r\n    constructor(x: number, z: number, level?: number);\r\n    static from(tile: WorldTile): Tile;\r\n    /** Chebyshev distance (game movement metric). */\r\n    distanceTo(other: WorldTile): number;\r\n    translate(dx: number, dz: number): Tile;\r\n    equals(other: WorldTile): boolean;\r\n    toString(): string;\r\n}",
+      "type": "export class Tile implements WorldTile {\n    readonly x: number;\n    readonly z: number;\n    readonly level: number;\n    constructor(x: number, z: number, level?: number);\n    static from(tile: WorldTile): Tile;\n    /** Chebyshev distance (game movement metric). */\n    distanceTo(other: WorldTile): number;\n    translate(dx: number, dz: number): Tile;\n    equals(other: WorldTile): boolean;\n    toString(): string;\n}",
       "tags": [],
       "members": [
         {
@@ -4125,7 +4125,7 @@
       "declared": true,
       "abiInstalled": true,
       "kind": "const",
-      "description": "Player-to-player trade screen. Both players must \"Trade with\" each other,\r\nthen both accept the offer screen and the confirm screen.",
+      "description": "Player-to-player trade screen. Both players must \"Trade with\" each other,\nthen both accept the offer screen and the confirm screen.",
       "signature": "Trade: { onOfferScreen(): boolean; onConfirmScreen(): boolean; active(): boolean; partner(): string | null; myOffer(): TradeItem[]; theirOffer(): TradeItem[]; /** Send \"Trade with\" to a nearby player by display name. */ request(playerName: string): Promise<boolean>; /** * Offer-All of `itemName` from the trade side-pack. * `pick` chooses among same-name slots (e.g. unnoted vs noted). */ offerAll( itemName: string, pick?: (i: { count: number; id: number; slot: number }) => boolean ): Promise<boolean>; /** Offer `n` via Offer-X + count dialog. */ offer( itemName: string, n: number, pick?: (i: { count: number; id: number; slot: number }) => boolean ): Promise<boolean>; /** Take everything back off your own side. */ removeAll(): Promise<boolean>; /** Accept the current offer or confirm screen. */ accept(): Promise<boolean>; decline(): Promise<void>; }",
       "type": "{ onOfferScreen(): boolean; onConfirmScreen(): boolean; active(): boolean; partner(): string | null; myOffer(): TradeItem[]; theirOffer(): TradeItem[]; /** Send \"Trade with\" to a nearby player by display name. */ request(playerName: string): Promise<boolean>; /** * Offer-All of `itemName` from the trade side-pack. * `pick` chooses among same-name slots (e.g. unnoted vs noted). */ offerAll( itemName: string, pick?: (i: { count: number; id: number; slot: number }) => boolean ): Promise<boolean>; /** Offer `n` via Offer-X + count dialog. */ offer( itemName: string, n: number, pick?: (i: { count: number; id: number; slot: number }) => boolean ): Promise<boolean>; /** Take everything back off your own side. */ removeAll(): Promise<boolean>; /** Accept the current offer or confirm screen. */ accept(): Promise<boolean>; decline(): Promise<void>; }",
       "tags": [],
@@ -4215,7 +4215,7 @@
           "readonly": false,
           "optional": false,
           "signature": "offerAll( itemName: string, pick?: (i: { count: number; id: number; slot: number }) => boolean ): Promise<boolean>;",
-          "description": "Offer-All of `itemName` from the trade side-pack.\r\n`pick` chooses among same-name slots (e.g. unnoted vs noted).",
+          "description": "Offer-All of `itemName` from the trade side-pack.\n`pick` chooses among same-name slots (e.g. unnoted vs noted).",
           "tags": []
         },
         {
@@ -4379,7 +4379,7 @@
       "kind": "class",
       "description": "Walks branches by validate() until a leaf, executes it, once per loop.",
       "signature": "class TreeBot",
-      "type": "export abstract class TreeBot extends LoopingBot {\r\n    abstract root(): TreeNode;\r\n    loop(): Promise<number | void>;\r\n}",
+      "type": "export abstract class TreeBot extends LoopingBot {\n    abstract root(): TreeNode;\n    loop(): Promise<number | void>;\n}",
       "tags": [],
       "members": [
         {
@@ -4820,7 +4820,7 @@
       "declared": true,
       "abiInstalled": true,
       "kind": "function",
-      "description": "Deposit predicate that keeps the named tools/consumables and banks everything else.\r\nPass the result to `Bank.depositAllMatching`.",
+      "description": "Deposit predicate that keeps the named tools/consumables and banks everything else.\nPass the result to `Bank.depositAllMatching`.",
       "signature": "export function depositAllExcept(keep: Iterable<string>): (name: string) => boolean;",
       "type": "(name: string) => boolean",
       "tags": [],
@@ -5773,7 +5773,7 @@
       "declared": true,
       "abiInstalled": true,
       "kind": "function",
-      "description": "Pick a withdraw menu label from a bank item's `ops` list.\r\nHandles both \"Withdraw-All\" and \"Withdraw All\" spellings.",
+      "description": "Pick a withdraw menu label from a bank item's `ops` list.\nHandles both \"Withdraw-All\" and \"Withdraw All\" spellings.",
       "signature": "export function withdrawOp( ops: readonly (string | null)[], amount: 'all' | '10' | '5' | '1' | 'x' | 'any' ): string | null;",
       "type": "string | null",
       "tags": [],
@@ -5786,7 +5786,7 @@
     {
       "name": "WorldTile",
       "kind": "interface",
-      "type": "export interface WorldTile {\r\n    x: number;\r\n    z: number;\r\n    level: number;\r\n}",
+      "type": "export interface WorldTile {\n    x: number;\n    z: number;\n    level: number;\n}",
       "signature": "interface WorldTile",
       "description": "World coordinates accepted by position-based APIs.",
       "tags": [],
@@ -5838,7 +5838,7 @@
     {
       "name": "CombatModeLabel",
       "kind": "interface",
-      "type": "export interface CombatModeLabel {\r\n    mode: number;\r\n    label: string;\r\n}",
+      "type": "export interface CombatModeLabel {\n    mode: number;\n    label: string;\n}",
       "signature": "interface CombatModeLabel",
       "description": "An available combat mode and its interface label.",
       "tags": [],
@@ -5870,7 +5870,7 @@
     {
       "name": "CombatStyleResolution",
       "kind": "interface",
-      "type": "export interface CombatStyleResolution {\r\n    /** Style requested by the script. */\r\n    requested: MeleeCombatStyle;\r\n    /** Selected style; may fall back to defence. */\r\n    effective: MeleeCombatStyle;\r\n    mode: number;\r\n}",
+      "type": "export interface CombatStyleResolution {\n    /** Style requested by the script. */\n    requested: MeleeCombatStyle;\n    /** Selected style; may fall back to defence. */\n    effective: MeleeCombatStyle;\n    mode: number;\n}",
       "signature": "interface CombatStyleResolution",
       "description": "",
       "tags": [],
@@ -5913,7 +5913,7 @@
     {
       "name": "Interactable",
       "kind": "interface",
-      "type": "export interface Interactable {\r\n    actions(): string[];\r\n    interact(action: string): boolean | Promise<boolean>;\r\n}",
+      "type": "export interface Interactable {\n    actions(): string[];\n    interact(action: string): boolean | Promise<boolean>;\n}",
       "signature": "interface Interactable",
       "description": "An entity with named right-click actions.",
       "tags": [],
@@ -5945,7 +5945,7 @@
     {
       "name": "Locatable",
       "kind": "interface",
-      "type": "export interface Locatable {\r\n    tile(): Tile;\r\n    distance(): number;\r\n}",
+      "type": "export interface Locatable {\n    tile(): Tile;\n    distance(): number;\n}",
       "signature": "interface Locatable",
       "description": "An entity with a world position and distance from the local player.",
       "tags": [],
@@ -5977,7 +5977,7 @@
     {
       "name": "BankItemSnapshot",
       "kind": "interface",
-      "type": "export interface BankItemSnapshot {\r\n    slot: number;\r\n    id: number;\r\n    name: string | null;\r\n    count: number;\r\n    ops: (string | null)[];\r\n    comId: number;\r\n}",
+      "type": "export interface BankItemSnapshot {\n    slot: number;\n    id: number;\n    name: string | null;\n    count: number;\n    ops: (string | null)[];\n    comId: number;\n}",
       "signature": "interface BankItemSnapshot",
       "description": "One row of the open bank.",
       "tags": [],
@@ -6053,7 +6053,7 @@
     {
       "name": "BankObjectAccess",
       "kind": "interface",
-      "type": "export interface BankObjectAccess {\r\n    name: string;\r\n    op: string;\r\n    openFirst?: { name: string; op: string };\r\n}",
+      "type": "export interface BankObjectAccess {\n    name: string;\n    op: string;\n    openFirst?: { name: string; op: string };\n}",
       "signature": "interface BankObjectAccess",
       "description": "Bank booth or chest access; some locations need openFirst.",
       "tags": [],
@@ -6105,7 +6105,7 @@
     {
       "name": "BankDestination",
       "kind": "interface",
-      "type": "export interface BankDestination {\r\n    name: string;\r\n    tile: WorldTile;\r\n    access?: BankObjectAccess;\r\n}",
+      "type": "export interface BankDestination {\n    name: string;\n    tile: WorldTile;\n    access?: BankObjectAccess;\n}",
       "signature": "interface BankDestination",
       "description": "",
       "tags": [],
@@ -6148,7 +6148,7 @@
     {
       "name": "BankTriggerState",
       "kind": "interface",
-      "type": "export interface BankTriggerState {\r\n    lootCount: number;\r\n    minutesSinceLastBank: number;\r\n    itemsThreshold: number;\r\n    minutesThreshold: number;\r\n}",
+      "type": "export interface BankTriggerState {\n    lootCount: number;\n    minutesSinceLastBank: number;\n    itemsThreshold: number;\n    minutesThreshold: number;\n}",
       "signature": "interface BankTriggerState",
       "description": "",
       "tags": [],
@@ -6202,7 +6202,7 @@
     {
       "name": "OpenBankOpts",
       "kind": "interface",
-      "type": "export interface OpenBankOpts {\r\n    /** Bank stand to use when no bank is nearby; see preferNearby. */\r\n    stand?: WorldTile | null;\r\n    boothName?: string;\r\n    boothOp?: string;\r\n    /** Obstacles to open on the way, e.g. ['door', 'gate']. Without these, use Traversal.walkResilient. */\r\n    obstacles?: string[];\r\n    /** Forced destination when no booth is in scene and `stand` is unset. */\r\n    destination?: BankDestination;\r\n    /** Use a nearby bank before walking to the preset stand. Def",
+      "type": "export interface OpenBankOpts {\n    /** Bank stand to use when no bank is nearby; see preferNearby. */\n    stand?: WorldTile | null;\n    boothName?: string;\n    boothOp?: string;\n    /** Obstacles to open on the way, e.g. ['door', 'gate']. Without these, use Traversal.walkResilient. */\n    obstacles?: string[];\n    /** Forced destination when no booth is in scene and `stand` is unset. */\n    destination?: BankDestination;\n    /** Use a nearby bank before walking to the preset stand. Default true",
       "signature": "interface OpenBankOpts",
       "description": "",
       "tags": [],
@@ -6318,7 +6318,7 @@
     {
       "name": "TradeItem",
       "kind": "interface",
-      "type": "export interface TradeItem {\r\n    id: number;\r\n    name: string | null;\r\n    count: number;\r\n}",
+      "type": "export interface TradeItem {\n    id: number;\n    name: string | null;\n    count: number;\n}",
       "signature": "interface TradeItem",
       "description": "",
       "tags": [],
@@ -6361,7 +6361,7 @@
     {
       "name": "WalkOptions",
       "kind": "interface",
-      "type": "export interface WalkOptions {\r\n    /** Arrive within this many tiles of dest (default 2). */\r\n    radius?: number;\r\n    timeoutMs?: number;\r\n    log?: (msg: string) => void;\r\n    /** A* expansion budget override. */\r\n    maxExpansions?: number;\r\n    /** Path policy (tele toggles, distanceBeforeTeleport, deny lists, ...). */\r\n    policy?: {\r\n        useTeleports?: boolean;\r\n        distanceBeforeTeleport?: number;\r\n        allowTeleportIds?: readonly string[];\r\n        useShips?: boolean;\r\n     ",
+      "type": "export interface WalkOptions {\n    /** Arrive within this many tiles of dest (default 2). */\n    radius?: number;\n    timeoutMs?: number;\n    log?: (msg: string) => void;\n    /** A* expansion budget override. */\n    maxExpansions?: number;\n    /** Path policy (tele toggles, distanceBeforeTeleport, deny lists, ...). */\n    policy?: {\n        useTeleports?: boolean;\n        distanceBeforeTeleport?: number;\n        allowTeleportIds?: readonly string[];\n        useShips?: boolean;\n        useShortcu",
       "signature": "interface WalkOptions",
       "description": "Options for a single web-walk.",
       "tags": [],
@@ -6429,7 +6429,7 @@
           "readonly": false,
           "optional": true,
           "signature": "useTeleportCatalog?: boolean;",
-          "description": "Include spell/jewellery tele edges in A*.\r\nDefault: Global `navTeleports` (off). Explicit true/false overrides;\r\n`policy.useTeleports: false` forces off.",
+          "description": "Include spell/jewellery tele edges in A*.\nDefault: Global `navTeleports` (off). Explicit true/false overrides;\n`policy.useTeleports: false` forces off.",
           "tags": []
         },
         {
@@ -6440,7 +6440,7 @@
           "readonly": false,
           "optional": true,
           "signature": "bankItemCounts?: Record<string, number>;",
-          "description": "Optional known bank item counts for the bank planner\r\n(tests / when bank is not open).",
+          "description": "Optional known bank item counts for the bank planner\n(tests / when bank is not open).",
           "tags": []
         },
         {
@@ -6451,7 +6451,7 @@
           "readonly": false,
           "optional": true,
           "signature": "avoidZones?: readonly ( | string | { minX: number; maxX: number; minZ: number; maxZ: number; level?: number } )[];",
-          "description": "Areas to avoid, by known ID (e.g. 'white-wolf-mountain') or rectangle. Catalog zones also depend on live player state.\r\nIdea credit:",
+          "description": "Areas to avoid, by known ID (e.g. 'white-wolf-mountain') or rectangle. Catalog zones also depend on live player state.\nIdea credit:",
           "tags": []
         }
       ]
@@ -6459,7 +6459,7 @@
     {
       "name": "WalkResilientOptions",
       "kind": "interface",
-      "type": "export interface WalkResilientOptions {\r\n    /** Arrive when within this Chebyshev distance of dest. */\r\n    radius: number;\r\n    /** Maximum baked-walk attempts; retries forever by default. */\r\n    attempts?: number;\r\n    /** Per baked-walk budget (default 90s). */\r\n    timeoutMs?: number;\r\n    /** Client-scene-walk arrival radius when bridging a baked gap (default = radius+1). */\r\n    sceneRadius?: number;\r\n    /** Node budget for the larger baked-walk retry (default 1.2M). */\r\n    maxBudget?:",
+      "type": "export interface WalkResilientOptions {\n    /** Arrive when within this Chebyshev distance of dest. */\n    radius: number;\n    /** Maximum baked-walk attempts; retries forever by default. */\n    attempts?: number;\n    /** Per baked-walk budget (default 90s). */\n    timeoutMs?: number;\n    /** Client-scene-walk arrival radius when bridging a baked gap (default = radius+1). */\n    sceneRadius?: number;\n    /** Node budget for the larger baked-walk retry (default 1.2M). */\n    maxBudget?: number;\n ",
       "signature": "interface WalkResilientOptions",
       "description": "Options for walking with retries and recovery.",
       "tags": [],
@@ -6579,7 +6579,7 @@
     {
       "name": "ReachOptions",
       "kind": "interface",
-      "type": "export interface ReachOptions {\r\n    maxSteps?: number;\r\n    adjacentOk?: boolean;\r\n}",
+      "type": "export interface ReachOptions {\n    maxSteps?: number;\n    adjacentOk?: boolean;\n}",
       "signature": "interface ReachOptions",
       "description": "Additional bounds for client-side reachability probes.",
       "tags": [],
@@ -6611,7 +6611,7 @@
     {
       "name": "ArrivalProbe",
       "kind": "interface",
-      "type": "export interface ArrivalProbe {\r\n    canReach(tile: WorldTile): boolean;\r\n    walkable(tile: WorldTile): boolean;\r\n    canReachAdjacent(tile: WorldTile): boolean;\r\n    probeable(tile: WorldTile): boolean;\r\n}",
+      "type": "export interface ArrivalProbe {\n    canReach(tile: WorldTile): boolean;\n    walkable(tile: WorldTile): boolean;\n    canReachAdjacent(tile: WorldTile): boolean;\n    probeable(tile: WorldTile): boolean;\n}",
       "signature": "interface ArrivalProbe",
       "description": "Same-scene reachability predicates used by the walker.",
       "tags": [],
@@ -6665,7 +6665,7 @@
     {
       "name": "ChatLine",
       "kind": "interface",
-      "type": "export interface ChatLine {\r\n    type: number;\r\n    username: string | null;\r\n    text: string;\r\n}",
+      "type": "export interface ChatLine {\n    type: number;\n    username: string | null;\n    text: string;\n}",
       "signature": "interface ChatLine",
       "description": "One line of game chat.",
       "tags": [],
@@ -6708,7 +6708,7 @@
     {
       "name": "EventMap",
       "kind": "interface",
-      "type": "export interface EventMap {\r\n    'script.finish': { reason: string };\r\n    tick: { tick: number };\r\n    'chat.message': ChatLine;\r\n    'skill.xp': { skill: number; name: string; xp: number; delta: number };\r\n    'skill.level': { skill: number; name: string; level: number; previous: number };\r\n    'inventory.changed': { slot: number; id: number; name: string | null; count: number; previousId: number; previousCount: number };\r\n    'varp.changed': { index: number; value: number; previous: number };",
+      "type": "export interface EventMap {\n    'script.finish': { reason: string };\n    tick: { tick: number };\n    'chat.message': ChatLine;\n    'skill.xp': { skill: number; name: string; xp: number; delta: number };\n    'skill.level': { skill: number; name: string; level: number; previous: number };\n    'inventory.changed': { slot: number; id: number; name: string | null; count: number; previousId: number; previousCount: number };\n    'varp.changed': { index: number; value: number; previous: number };\n}",
       "signature": "interface EventMap",
       "description": "Every event a bot can subscribe to, with its payload.",
       "tags": [],
@@ -6795,7 +6795,7 @@
     {
       "name": "SettingsBag",
       "kind": "interface",
-      "type": "export interface SettingsBag {\r\n    bool(key: string, fallback?: boolean): boolean;\r\n    num(key: string, fallback?: number): number;\r\n    str(key: string, fallback?: string): string;\r\n    list(key: string, fallback?: string[]): string[];\r\n    tile(key: string, fallback: Tile): Tile;\r\n    raw(): Record<string, unknown>;\r\n}",
+      "type": "export interface SettingsBag {\n    bool(key: string, fallback?: boolean): boolean;\n    num(key: string, fallback?: number): number;\n    str(key: string, fallback?: string): string;\n    list(key: string, fallback?: string[]): string[];\n    tile(key: string, fallback: Tile): Tile;\n    raw(): Record<string, unknown>;\n}",
       "signature": "interface SettingsBag",
       "description": "Run settings: manifest defaults, panel edits, then ?Script.key=... overrides.",
       "tags": [],
@@ -6880,7 +6880,7 @@
     {
       "name": "Task",
       "kind": "interface",
-      "type": "export interface Task {\r\n    readonly label?: string;\r\n    validate(): boolean | Promise<boolean>;\r\n    execute(): void | Promise<void>;\r\n}",
+      "type": "export interface Task {\n    readonly label?: string;\n    validate(): boolean | Promise<boolean>;\n    execute(): void | Promise<void>;\n}",
       "signature": "interface Task",
       "description": "A TaskBot task: validate() decides when execute() runs.",
       "tags": [],
@@ -6993,7 +6993,7 @@
     {
       "name": "SettingDef",
       "kind": "interface",
-      "type": "export interface SettingDef {\r\n    type: SettingType;\r\n    default: unknown;\r\n    label?: string;\r\n    min?: number;\r\n    max?: number;\r\n    step?: number;\r\n    help?: string;\r\n    options?: string[];\r\n    optionLabels?: Record<string, string>;\r\n    selectionMode?: 'includeExclude';\r\n    optionStatuses?: () => Record<string, 'complete' | 'incomplete' | 'unknown'>;\r\n    group?: string;\r\n    showIf?: { key: string; anyOf: string[] };\r\n    color?: boolean;\r\n    optionsFrom?: 'loadouts' | 'priceBook",
+      "type": "export interface SettingDef {\n    type: SettingType;\n    default: unknown;\n    label?: string;\n    min?: number;\n    max?: number;\n    step?: number;\n    help?: string;\n    options?: string[];\n    optionLabels?: Record<string, string>;\n    selectionMode?: 'includeExclude';\n    optionStatuses?: () => Record<string, 'complete' | 'incomplete' | 'unknown'>;\n    group?: string;\n    showIf?: { key: string; anyOf: string[] };\n    color?: boolean;\n    optionsFrom?: 'loadouts' | 'priceBooks';\n    csvTogg",
       "signature": "interface SettingDef",
       "description": "One declared parameter: its type, default, and presentation.",
       "tags": [],
@@ -7181,14 +7181,14 @@
       "kind": "type",
       "type": "Record<string, SettingDef>",
       "signature": "export type SettingsSchema = Record<string, SettingDef>;",
-      "description": "Parameter schema: shown as a form in the panel, overridable via\r\n?ScriptName.key=value. Read at runtime with this.settings.",
+      "description": "Parameter schema: shown as a form in the panel, overridable via\n?ScriptName.key=value. Read at runtime with this.settings.",
       "tags": [],
       "members": []
     },
     {
       "name": "BotManifestInput",
       "kind": "interface",
-      "type": "export interface BotManifestInput {\r\n    name: string;\r\n    description?: string;\r\n    version?: string;\r\n    /** Library category, e.g. \"Mining\"; defaults to \"Other\". */\r\n    category?: string;\r\n    /** Free-form labels for search/filtering in the library (e.g. \"f2p\"). */\r\n    tags?: string[];\r\n    settingsSchema?: SettingsSchema;\r\n    create(): AbstractBot;\r\n}",
+      "type": "export interface BotManifestInput {\n    name: string;\n    description?: string;\n    version?: string;\n    /** Library category, e.g. \"Mining\"; defaults to \"Other\". */\n    category?: string;\n    /** Free-form labels for search/filtering in the library (e.g. \"f2p\"). */\n    tags?: string[];\n    settingsSchema?: SettingsSchema;\n    create(): AbstractBot;\n}",
       "signature": "interface BotManifestInput",
       "description": "Script name, description, category, tags and parameter schema.",
       "tags": [],
@@ -7275,7 +7275,7 @@
     {
       "name": "BotManifest",
       "kind": "interface",
-      "type": "export interface BotManifest extends BotManifestInput {\r\n    __rs2b0tManifest: 1;\r\n}",
+      "type": "export interface BotManifest extends BotManifestInput {\n    __rs2b0tManifest: 1;\n}",
       "signature": "interface BotManifest",
       "description": "A validated manifest, as returned by `defineBot`.",
       "tags": [],
@@ -7296,7 +7296,7 @@
     {
       "name": "BankRequirement",
       "kind": "interface",
-      "type": "export interface BankRequirement {\r\n    skill?: { name: string; level: number };\r\n    quest?: string;\r\n}",
+      "type": "export interface BankRequirement {\n    skill?: { name: string; level: number };\n    quest?: string;\n}",
       "signature": "interface BankRequirement",
       "description": "Bank requirement (skill or quest) for a known bank stand.",
       "tags": [],
@@ -7328,7 +7328,7 @@
     {
       "name": "BankLocation",
       "kind": "interface",
-      "type": "export interface BankLocation {\r\n    name: string;\r\n    tile: Tile;\r\n    requires?: BankRequirement;\r\n    access?: BankObjectAccess;\r\n}",
+      "type": "export interface BankLocation {\n    name: string;\n    tile: Tile;\n    requires?: BankRequirement;\n    access?: BankObjectAccess;\n}",
       "signature": "interface BankLocation",
       "description": "A bank, its stand tile, and how to open it.",
       "tags": [],
@@ -7382,7 +7382,7 @@
     {
       "name": "ToolTier",
       "kind": "interface",
-      "type": "export interface ToolTier {\r\n    name: string;\r\n    level: number;\r\n    attackLevel?: number;\r\n}",
+      "type": "export interface ToolTier {\n    name: string;\n    level: number;\n    attackLevel?: number;\n}",
       "signature": "interface ToolTier",
       "description": "",
       "tags": [],
@@ -7486,7 +7486,7 @@
     {
       "name": "ToolVendor",
       "kind": "interface",
-      "type": "export interface ToolVendor {\r\n    keeper: string;\r\n    stand: Tile;\r\n    bankStand: Tile;\r\n    hopFrom?: Tile;\r\n    hopLoc?: string;\r\n    hopAction?: string;\r\n}",
+      "type": "export interface ToolVendor {\n    keeper: string;\n    stand: Tile;\n    bankStand: Tile;\n    hopFrom?: Tile;\n    hopLoc?: string;\n    hopAction?: string;\n}",
       "signature": "interface ToolVendor",
       "description": "",
       "tags": [],
@@ -7614,7 +7614,7 @@
     {
       "name": "AcquireWorld",
       "kind": "interface",
-      "type": "export interface AcquireWorld {\r\n    skillLevel: (skill: string) => number;\r\n    heldCount: (name: string) => number;\r\n    invCount: (name: string) => number;\r\n    bankCount: (name: string) => number;\r\n    worn: (name: string) => boolean;\r\n}",
+      "type": "export interface AcquireWorld {\n    skillLevel: (skill: string) => number;\n    heldCount: (name: string) => number;\n    invCount: (name: string) => number;\n    bankCount: (name: string) => number;\n    worn: (name: string) => boolean;\n}",
       "signature": "interface AcquireWorld",
       "description": "",
       "tags": [],
@@ -7784,7 +7784,7 @@
     {
       "name": "GatheringLocation",
       "kind": "interface",
-      "type": "export interface GatheringLocation {\r\n    name: string;\r\n    spot: Tile;\r\n    bankStand: Tile;\r\n    verified: boolean;\r\n    boothName?: string;\r\n    boothOp?: string;\r\n    obstacles?: string[];\r\n    resources?: readonly string[];\r\n    notes?: string;\r\n}",
+      "type": "export interface GatheringLocation {\n    name: string;\n    spot: Tile;\n    bankStand: Tile;\n    verified: boolean;\n    boothName?: string;\n    boothOp?: string;\n    obstacles?: string[];\n    resources?: readonly string[];\n    notes?: string;\n}",
       "signature": "interface GatheringLocation",
       "description": "",
       "tags": [],
@@ -7893,7 +7893,7 @@
     {
       "name": "FishingLocation",
       "kind": "interface",
-      "type": "export interface FishingLocation extends GatheringLocation {\r\n    rangeStand?: Tile;\r\n    rangeName?: string;\r\n}",
+      "type": "export interface FishingLocation extends GatheringLocation {\n    rangeStand?: Tile;\n    rangeName?: string;\n}",
       "signature": "interface FishingLocation",
       "description": "",
       "tags": [],
@@ -8127,7 +8127,7 @@
     {
       "name": "RuneRoute",
       "kind": "interface",
-      "type": "export interface RuneRoute {\r\n    rune: string;\r\n    talisman: string;\r\n    level: number;\r\n    bank: string;\r\n    ruins: Tile;\r\n}",
+      "type": "export interface RuneRoute {\n    rune: string;\n    talisman: string;\n    level: number;\n    bank: string;\n    ruins: Tile;\n}",
       "signature": "interface RuneRoute",
       "description": "",
       "tags": [],

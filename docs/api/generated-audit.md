@@ -4,7 +4,7 @@ title: Generated member audit
 
 # Generated API member audit
 
-Generated from the pinned public upstream at `2fb49e8a2a6f40878d7d68e4567eab09fe24a640`.
+Generated from the pinned public upstream at `9db3074085656d6a8e8f280663c4d4fbda39427a`.
 
 | Metric | Count |
 | --- | ---: |

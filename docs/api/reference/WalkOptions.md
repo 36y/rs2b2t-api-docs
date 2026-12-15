@@ -11,7 +11,7 @@ Options for a single web-walk.
 ## Declaration
 
 ```ts
-export interface WalkOptions { radius?: number; timeoutMs?: number; log?: (msg: string) => void; maxExpansions?: number; policy?: { useTeleports?: boolean; distanceBeforeTeleport?: number; allowTeleportIds?: readonly string[]; useShips?: boolean;
+export interface WalkOptions { radius?: number; timeoutMs?: number; log?: (msg: string) => void; maxExpansions?: number; policy?: { useTeleports?: boolean; distanceBeforeTeleport?: number; allowTeleportIds?: readonly string[]; useShips?: boolean; useShortcu
 ```
 
 ## Fields and members
@@ -29,5 +29,5 @@ export interface WalkOptions { radius?: number; timeoutMs?: number; log?: (msg: 
 
 ## Source
 
-- Declaration: [`packages/rs2b0t-api/index.d.ts`](https://github.com/rs2b2t/rs2b0t/blob/2fb49e8a2a6f40878d7d68e4567eab09fe24a640/packages/rs2b0t-api/index.d.ts)
-- Commit: `2fb49e8a2a6f40878d7d68e4567eab09fe24a640`
+- Declaration: [`packages/rs2b0t-api/index.d.ts`](https://github.com/rs2b2t/rs2b0t/blob/9db3074085656d6a8e8f280663c4d4fbda39427a/packages/rs2b0t-api/index.d.ts)
+- Commit: `9db3074085656d6a8e8f280663c4d4fbda39427a`

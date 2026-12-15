@@ -1,16 +1,16 @@
 {
   "meta": {
     "schemaVersion": 1,
-    "generatedAt": "2026-12-09T00:00:00.000Z",
+    "generatedAt": "2026-12-15T00:00:00.000Z",
     "revision": 289,
     "revisionLabel": "17 January 2005",
     "source": {
       "repository": "https://github.com/LostCityRS/Content",
       "branch": "289",
-      "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc",
+      "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d",
       "engineRepository": "https://github.com/LostCityRS/Engine-TS",
       "engineBranch": "289",
-      "engineCommit": "ddd01b3f32f0a04a18f05a468da962f57d0a1708"
+      "engineCommit": "c9fa180da55e207f730be45ef4f624f6e5bba1ba"
     },
     "evidence": {
       "source-verified": "Parsed directly from revision 289 Content config, map or pack files.",
@@ -46,7 +46,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -69,7 +69,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -90,7 +90,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -108,7 +108,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": true
     },
@@ -136,7 +136,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -162,7 +162,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -180,7 +180,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -227,7 +227,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -245,7 +245,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -267,7 +267,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -298,7 +298,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -332,7 +332,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -354,7 +354,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -408,7 +408,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": true
     },
@@ -431,7 +431,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -463,7 +463,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -481,7 +481,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -515,7 +515,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -533,7 +533,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -567,7 +567,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -595,7 +595,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -622,7 +622,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -644,7 +644,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -666,7 +666,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -688,7 +688,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -711,7 +711,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -736,7 +736,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": true
     },
@@ -759,7 +759,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -783,7 +783,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -807,7 +807,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -827,7 +827,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": true
     },
@@ -850,7 +850,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -874,7 +874,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -897,7 +897,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -919,7 +919,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": true
     },
@@ -942,7 +942,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -992,7 +992,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": true
     },
@@ -1019,7 +1019,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -1061,7 +1061,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": true
     },
@@ -1086,7 +1086,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -1187,7 +1187,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -1213,7 +1213,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -1238,7 +1238,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": true
     },
@@ -1246,7 +1246,7 @@
       "identifier": "mm",
       "folder": "scripts/quests/quest_mm",
       "name": "Monkey Madness",
-      "startHint": "In The Grand Tree, I exposed the treachery of King Narnode Shareen's then High Tree Guardian, Glough. Glough has since been deposed. To start this quest I must check how King Shareen is faring.",
+      "startHint": "I must complete The Grand Tree to start this quest. I must complete Tree Gnome Village to start this quest.",
       "requirements": {
         "skills": [],
         "questPoints": null,
@@ -1266,7 +1266,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -1287,7 +1287,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -1314,7 +1314,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -1334,7 +1334,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": true
     },
@@ -1357,7 +1357,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -1381,7 +1381,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -1416,7 +1416,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -1437,7 +1437,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -1466,7 +1466,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -1484,7 +1484,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -1515,7 +1515,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -1537,7 +1537,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -1555,7 +1555,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -1582,7 +1582,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -1606,7 +1606,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -1640,7 +1640,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -1661,7 +1661,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -1682,7 +1682,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -1705,7 +1705,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -1730,7 +1730,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -1783,7 +1783,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": true
     },
@@ -1805,7 +1805,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -1865,7 +1865,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -1909,7 +1909,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -1927,7 +1927,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": false
     },
@@ -1954,7 +1954,7 @@
       "source": {
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "c315d1929db435f6c764b230bfd332eb85c2e47d"
       },
       "partial": true
     }

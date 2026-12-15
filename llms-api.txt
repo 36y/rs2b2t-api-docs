@@ -1625,7 +1625,7 @@ export interface BankTriggerState { lootCount: number; minutesSinceLastBank: num
 ### OpenBankOpts
 
 ```ts
-export interface OpenBankOpts { stand?: WorldTile | null; boothName?: string; boothOp?: string; obstacles?: string[]; destination?: BankDestination; /** Use a nearby bank before walking to the preset stand. Def
+export interface OpenBankOpts { stand?: WorldTile | null; boothName?: string; boothOp?: string; obstacles?: string[]; destination?: BankDestination; /** Use a nearby bank before walking to the preset stand. Default true
 ```
 
 ### BankOpenRoute
@@ -1649,13 +1649,13 @@ export interface TradeItem { id: number; name: string | null; count: number; }
 ### WalkOptions
 
 ```ts
-export interface WalkOptions { radius?: number; timeoutMs?: number; log?: (msg: string) => void; maxExpansions?: number; policy?: { useTeleports?: boolean; distanceBeforeTeleport?: number; allowTeleportIds?: readonly string[]; useShips?: boolean;
+export interface WalkOptions { radius?: number; timeoutMs?: number; log?: (msg: string) => void; maxExpansions?: number; policy?: { useTeleports?: boolean; distanceBeforeTeleport?: number; allowTeleportIds?: readonly string[]; useShips?: boolean; useShortcu
 ```
 
 ### WalkResilientOptions
 
 ```ts
-export interface WalkResilientOptions { radius: number; attempts?: number; timeoutMs?: number; sceneRadius?: number; maxBudget?:
+export interface WalkResilientOptions { radius: number; attempts?: number; timeoutMs?: number; sceneRadius?: number; maxBudget?: number;
 ```
 
 ### ReachOptions
@@ -1679,7 +1679,7 @@ export interface ChatLine { type: number; username: string | null; text: string;
 ### EventMap
 
 ```ts
-export interface EventMap { 'script.finish': { reason: string }; tick: { tick: number }; 'chat.message': ChatLine; 'skill.xp': { skill: number; name: string; xp: number; delta: number }; 'skill.level': { skill: number; name: string; level: number; previous: number }; 'inventory.changed': { slot: number; id: number; name: string | null; count: number; previousId: number; previousCount: number }; 'varp.changed': { index: number; value: number; previous: number };
+export interface EventMap { 'script.finish': { reason: string }; tick: { tick: number }; 'chat.message': ChatLine; 'skill.xp': { skill: number; name: string; xp: number; delta: number }; 'skill.level': { skill: number; name: string; level: number; previous: number }; 'inventory.changed': { slot: number; id: number; name: string | null; count: number; previousId: number; previousCount: number }; 'varp.changed': { index: number; value: number; previous: number }; }
 ```
 
 ### SettingsBag
@@ -1727,7 +1727,7 @@ BranchTask | LeafTask
 ### SettingDef
 
 ```ts
-export interface SettingDef { type: SettingType; default: unknown; label?: string; min?: number; max?: number; step?: number; help?: string; options?: string[]; optionLabels?: Record<string, string>; selectionMode?: 'includeExclude'; optionStatuses?: () => Record<string, 'complete' | 'incomplete' | 'unknown'>; group?: string; showIf?: { key: string; anyOf: string[] }; color?: boolean; optionsFrom?: 'loadouts' | 'priceBook
+export interface SettingDef { type: SettingType; default: unknown; label?: string; min?: number; max?: number; step?: number; help?: string; options?: string[]; optionLabels?: Record<string, string>; selectionMode?: 'includeExclude'; optionStatuses?: () => Record<string, 'complete' | 'incomplete' | 'unknown'>; group?: string; showIf?: { key: string; anyOf: string[] }; color?: boolean; optionsFrom?: 'loadouts' | 'priceBooks'; csvTogg
 ```
 
 ### SettingsSchema

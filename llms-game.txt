@@ -2,7 +2,7 @@
 
 Evidence boundary: API signatures and game records are source-verified from the pinned public revisions. They are not tested against the live rs2b2t server. Upstream Lost City behaviour can differ from live behaviour.
 
-Source: https://github.com/LostCityRS/Content branch 289 commit 88f3a11a306f1ab5a6be65f2234a2faecf98b6cc. Engine: https://github.com/LostCityRS/Engine-TS branch 289 commit ddd01b3f32f0a04a18f05a468da962f57d0a1708.
+Source: https://github.com/LostCityRS/Content branch 289 commit c315d1929db435f6c764b230bfd332eb85c2e47d. Engine: https://github.com/LostCityRS/Engine-TS branch 289 commit c9fa180da55e207f730be45ef4f624f6e5bba1ba.
 
 ## Dataset counts
 

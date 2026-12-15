@@ -5,7 +5,7 @@ Evidence boundary: API signatures and game records are source-verified from the 
 All examples compile under strict TypeScript against the official declaration and build as ESM with @rs2b0t/api external.
 
 
-## examples\advanced\navigation-banking-pattern.ts
+## examples/advanced/navigation-banking-pattern.ts
 
 ```ts
 // Advanced 4: reusable navigation + banking helpers.
@@ -100,7 +100,7 @@ export default defineBot({
 ```
 
 
-## examples\advanced\recovery-retry.ts
+## examples/advanced/recovery-retry.ts
 
 ```ts
 // Advanced 3: retry and recovery helpers.
@@ -197,7 +197,7 @@ export default defineBot({
 ```
 
 
-## examples\advanced\state-machine.ts
+## examples/advanced/state-machine.ts
 
 ```ts
 // Advanced 1: a small explicit state machine.
@@ -315,7 +315,7 @@ export default defineBot({
 ```
 
 
-## examples\advanced\statistics-tracking.ts
+## examples/advanced/statistics-tracking.ts
 
 ```ts
 // Advanced 5: generic script statistics with events and a paint overlay.
@@ -402,7 +402,7 @@ export default defineBot({
 ```
 
 
-## examples\advanced\task-bot.ts
+## examples/advanced/task-bot.ts
 
 ```ts
 // Advanced 2: task-based architecture with TaskBot.
@@ -476,7 +476,7 @@ export default defineBot({
 ```
 
 
-## examples\beginner\basic-fisher.ts
+## examples/beginner/basic-fisher.ts
 
 ```ts
 // Beginner 4: fish at a nearby fishing spot and drop the catch.
@@ -552,7 +552,7 @@ export default defineBot({
 ```
 
 
-## examples\beginner\basic-miner.ts
+## examples/beginner/basic-miner.ts
 
 ```ts
 // Beginner 3: mine rocks and drop the ore.
@@ -625,7 +625,7 @@ export default defineBot({
 ```
 
 
-## examples\beginner\basic-woodcutter.ts
+## examples/beginner/basic-woodcutter.ts
 
 ```ts
 // Beginner 2: chop nearby trees and drop the logs.
@@ -691,7 +691,7 @@ export default defineBot({
 ```
 
 
-## examples\beginner\chicken-combat.ts
+## examples/beginner/chicken-combat.ts
 
 ```ts
 // Beginner 5: attack chickens and bury the bones they drop.
@@ -766,7 +766,7 @@ export default defineBot({
 ```
 
 
-## examples\beginner\event-subscription.ts
+## examples/beginner/event-subscription.ts
 
 ```ts
 // Beginner 8: subscribe to game events.
@@ -822,7 +822,7 @@ export default defineBot({
 ```
 
 
-## examples\beginner\inventory-management.ts
+## examples/beginner/inventory-management.ts
 
 ```ts
 // Beginner 6: inventory housekeeping.
@@ -879,7 +879,7 @@ export default defineBot({
 ```
 
 
-## examples\beginner\logging-bot.ts
+## examples/beginner/logging-bot.ts
 
 ```ts
 // Beginner 1: the smallest useful external script.
@@ -914,7 +914,7 @@ export default defineBot({
 ```
 
 
-## examples\beginner\settings-example.ts
+## examples/beginner/settings-example.ts
 
 ```ts
 // Beginner 7: declare script settings and read them at runtime.
@@ -983,7 +983,7 @@ export default defineBot({
 ```
 
 
-## examples\intermediate\banking-fisher.ts
+## examples/intermediate/banking-fisher.ts
 
 ```ts
 // Intermediate 2: fishing with banking.
@@ -1068,7 +1068,7 @@ export default defineBot({
 ```
 
 
-## examples\intermediate\banking-woodcutter.ts
+## examples/intermediate/banking-woodcutter.ts
 
 ```ts
 // Intermediate 1: woodcutting with banking.
@@ -1154,7 +1154,7 @@ export default defineBot({
 ```
 
 
-## examples\intermediate\dialogue-interaction.ts
+## examples/intermediate/dialogue-interaction.ts
 
 ```ts
 // Intermediate 6: talk to an NPC and advance a dialogue safely.
@@ -1226,7 +1226,7 @@ export default defineBot({
 ```
 
 
-## examples\intermediate\equipment-management.ts
+## examples/intermediate/equipment-management.ts
 
 ```ts
 // Intermediate 5: equip and unequip gear using the public Equipment API.
@@ -1287,7 +1287,7 @@ export default defineBot({
 ```
 
 
-## examples\intermediate\navigation.ts
+## examples/intermediate/navigation.ts
 
 ```ts
 // Intermediate 7: walk to a configurable destination.
@@ -1363,7 +1363,7 @@ export default defineBot({
 ```
 
 
-## examples\intermediate\paint-overlay.ts
+## examples/intermediate/paint-overlay.ts
 
 ```ts
 // Intermediate 9: draw a small status overlay with the Canvas 2D context.
@@ -1424,7 +1424,7 @@ export default defineBot({
 ```
 
 
-## examples\intermediate\prayer-management.ts
+## examples/intermediate/prayer-management.ts
 
 ```ts
 // Intermediate 8: keep a protection/stat prayer active while there are points.
@@ -1493,7 +1493,7 @@ export default defineBot({
 ```
 
 
-## examples\intermediate\production-script.ts
+## examples/intermediate/production-script.ts
 
 ```ts
 // Intermediate 3: basic production using an item on scenery.
@@ -1577,7 +1577,7 @@ export default defineBot({
 ```
 
 
-## examples\intermediate\shop-purchasing.ts
+## examples/intermediate/shop-purchasing.ts
 
 ```ts
 // Intermediate 4: buy an item from a shop.

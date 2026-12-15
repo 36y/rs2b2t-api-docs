@@ -1,6 +1,6 @@
 # rs2b2t developer hub - full core context
 
-Generated from the pinned public sources on 2026-12-09.
+Generated from the pinned public sources on 2026-12-15.
 
 Evidence boundary: API signatures and game records are source-verified from the pinned public revisions. They are not tested against the live rs2b2t server. Upstream Lost City behaviour can differ from live behaviour.
 
