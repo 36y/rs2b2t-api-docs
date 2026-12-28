@@ -8,7 +8,7 @@ Every name below is exported by the runtime `@rs2b0t/api` package and declared i
 
 - Runtime exports: **184**
 - Public external exports: **184**
-- Documented public members: **269**
+- Documented public members: **270**
 - Runtime/declaration drift: **0**
 - ABI-only names excluded from external docs: **11**
 

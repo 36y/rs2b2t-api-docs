@@ -1,16 +1,16 @@
 {
   "meta": {
     "schemaVersion": 1,
-    "generatedAt": "2026-12-09T00:00:00.000Z",
+    "generatedAt": "2026-12-28T00:00:00.000Z",
     "revision": 289,
     "revisionLabel": "17 January 2005",
     "source": {
       "repository": "https://github.com/LostCityRS/Content",
       "branch": "289",
-      "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc",
+      "commit": "a922d4220611f13384058fed2843c512cd06cca1",
       "engineRepository": "https://github.com/LostCityRS/Engine-TS",
       "engineBranch": "289",
-      "engineCommit": "ddd01b3f32f0a04a18f05a468da962f57d0a1708"
+      "engineCommit": "d27dc32057ef024149732132639e6db28ee86f2c"
     },
     "evidence": {
       "source-verified": "Parsed directly from revision 289 Content config, map or pack files.",
@@ -81,7 +81,7 @@
         "line": 1,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -333,7 +333,7 @@
         "line": 10,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -807,7 +807,7 @@
         "line": 26,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -1371,7 +1371,7 @@
         "line": 42,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -2169,7 +2169,7 @@
         "line": 58,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -3797,7 +3797,7 @@
         "line": 74,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -4109,7 +4109,7 @@
         "line": 91,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -4349,7 +4349,7 @@
         "line": 104,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -4877,7 +4877,7 @@
         "line": 117,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -5261,7 +5261,7 @@
         "line": 133,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -5339,7 +5339,7 @@
         "line": 149,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -5407,7 +5407,7 @@
         "line": 164,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -5493,7 +5493,7 @@
         "line": 175,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -5913,7 +5913,7 @@
         "line": 185,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -6045,7 +6045,7 @@
         "line": 195,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -6111,7 +6111,7 @@
         "line": 205,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank chest",
@@ -6195,7 +6195,7 @@
         "line": 215,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank chest",
@@ -84003,7 +84003,7 @@
         "line": 1,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -85415,7 +85415,7 @@
         "line": 43,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -88007,7 +88007,7 @@
         "line": 55,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -88223,7 +88223,7 @@
         "line": 70,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -94763,7 +94763,7 @@
         "line": 85,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -96545,7 +96545,7 @@
         "line": 100,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -97223,7 +97223,7 @@
         "line": 115,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -97631,7 +97631,7 @@
         "line": 130,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -97781,7 +97781,7 @@
         "line": 145,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -98317,7 +98317,7 @@
         "line": 160,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -98351,7 +98351,7 @@
         "line": 1,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -98384,7 +98384,7 @@
         "line": 17,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -98417,7 +98417,7 @@
         "line": 33,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -98450,7 +98450,7 @@
         "line": 49,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -98514,7 +98514,7 @@
         "line": 65,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -98573,7 +98573,7 @@
         "line": 86,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -98612,7 +98612,7 @@
         "line": 107,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -98696,7 +98696,7 @@
         "line": 128,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -98755,7 +98755,7 @@
         "line": 149,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -98799,7 +98799,7 @@
         "line": 170,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -98848,7 +98848,7 @@
         "line": 191,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -98897,7 +98897,7 @@
         "line": 212,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -98941,7 +98941,7 @@
         "line": 233,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -98990,7 +98990,7 @@
         "line": 254,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -99039,7 +99039,7 @@
         "line": 275,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -99078,7 +99078,7 @@
         "line": 296,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -99117,7 +99117,7 @@
         "line": 317,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -99161,7 +99161,7 @@
         "line": 338,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -99205,7 +99205,7 @@
         "line": 359,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -99249,7 +99249,7 @@
         "line": 380,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -99288,7 +99288,7 @@
         "line": 401,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -99322,7 +99322,7 @@
         "line": 422,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -99361,7 +99361,7 @@
         "line": 443,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -99400,7 +99400,7 @@
         "line": 464,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -99434,7 +99434,7 @@
         "line": 485,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -99473,7 +99473,7 @@
         "line": 506,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -99498,10 +99498,10 @@
       "spawns": [],
       "source": {
         "file": "scripts/macro events/configs/antimacro.npc",
-        "line": 1613,
+        "line": 1612,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       }
     },
     {
@@ -99519,10 +99519,10 @@
       "spawns": [],
       "source": {
         "file": "scripts/macro events/configs/antimacro.npc",
-        "line": 1632,
+        "line": 1631,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       }
     },
     {
@@ -99540,10 +99540,10 @@
       "spawns": [],
       "source": {
         "file": "scripts/macro events/configs/antimacro.npc",
-        "line": 1651,
+        "line": 1650,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       }
     },
     {
@@ -99561,10 +99561,10 @@
       "spawns": [],
       "source": {
         "file": "scripts/macro events/configs/antimacro.npc",
-        "line": 1670,
+        "line": 1669,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       }
     },
     {
@@ -99612,10 +99612,10 @@
       ],
       "source": {
         "file": "scripts/areas/area_fishing_platform/configs/fishing_platform.npc",
-        "line": 116,
+        "line": 117,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -99665,10 +99665,10 @@
       ],
       "source": {
         "file": "scripts/areas/area_fishing_platform/configs/fishing_platform.npc",
-        "line": 139,
+        "line": 140,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -99713,10 +99713,10 @@
       ],
       "source": {
         "file": "scripts/areas/area_fishing_platform/configs/fishing_platform.npc",
-        "line": 162,
+        "line": 163,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -99738,10 +99738,10 @@
       "spawns": [],
       "source": {
         "file": "scripts/areas/area_fishing_platform/configs/fishing_platform.npc",
-        "line": 185,
+        "line": 186,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       }
     },
     {
@@ -99788,7 +99788,7 @@
         "line": 543,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank chest",
@@ -99831,7 +99831,7 @@
         "line": 311,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -99874,7 +99874,7 @@
         "line": 564,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -99898,10 +99898,10 @@
       "spawns": [],
       "source": {
         "file": "scripts/skill_fishing/configs/fishing.npc",
-        "line": 580,
+        "line": 579,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       }
     },
     {
@@ -99929,10 +99929,10 @@
       ],
       "source": {
         "file": "scripts/skill_fishing/configs/fishing.npc",
-        "line": 595,
+        "line": 594,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -99967,10 +99967,10 @@
       ],
       "source": {
         "file": "scripts/skill_fishing/configs/fishing.npc",
-        "line": 610,
+        "line": 608,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -100000,10 +100000,10 @@
       ],
       "source": {
         "file": "scripts/skill_fishing/configs/fishing.npc",
-        "line": 625,
+        "line": 622,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -100049,10 +100049,10 @@
       ],
       "source": {
         "file": "scripts/skill_fishing/configs/fishing.npc",
-        "line": 640,
+        "line": 636,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank chest",
@@ -100103,10 +100103,10 @@
       ],
       "source": {
         "file": "scripts/skill_fishing/configs/fishing.npc",
-        "line": 661,
+        "line": 656,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank chest",
@@ -100147,10 +100147,10 @@
       ],
       "source": {
         "file": "scripts/skill_fishing/configs/fishing.npc",
-        "line": 682,
+        "line": 676,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank chest",
@@ -100200,10 +100200,10 @@
       ],
       "source": {
         "file": "scripts/skill_fishing/configs/fishing.npc",
-        "line": 765,
+        "line": 756,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -100258,10 +100258,10 @@
       ],
       "source": {
         "file": "scripts/skill_fishing/configs/fishing.npc",
-        "line": 784,
+        "line": 774,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -100316,10 +100316,10 @@
       ],
       "source": {
         "file": "scripts/skill_fishing/configs/fishing.npc",
-        "line": 803,
+        "line": 792,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -100360,10 +100360,10 @@
       ],
       "source": {
         "file": "scripts/skill_fishing/configs/fishing.npc",
-        "line": 702,
+        "line": 696,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -100409,10 +100409,10 @@
       ],
       "source": {
         "file": "scripts/skill_fishing/configs/fishing.npc",
-        "line": 723,
+        "line": 716,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -100458,10 +100458,10 @@
       ],
       "source": {
         "file": "scripts/skill_fishing/configs/fishing.npc",
-        "line": 744,
+        "line": 736,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -100510,7 +100510,7 @@
         "line": 1533,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank booth",
@@ -100541,10 +100541,10 @@
       ],
       "source": {
         "file": "scripts/skill_fishing/configs/fishing.npc",
-        "line": 822,
+        "line": 810,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank chest",
@@ -100575,10 +100575,10 @@
       ],
       "source": {
         "file": "scripts/skill_fishing/configs/fishing.npc",
-        "line": 843,
+        "line": 831,
         "repository": "https://github.com/LostCityRS/Content",
         "branch": "289",
-        "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc"
+        "commit": "a922d4220611f13384058fed2843c512cd06cca1"
       },
       "nearestBank": {
         "name": "Bank chest",

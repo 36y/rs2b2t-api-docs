@@ -4,9 +4,9 @@ Instructions for coding assistants working in this repository or generating scri
 
 ## Ground truth
 
-- Public API: https://github.com/rs2b2t/rs2b0t @ 2fb49e8a2a6f40878d7d68e4567eab09fe24a640.
-- Game data: https://github.com/LostCityRS/Content branch 289 @ 88f3a11a306f1ab5a6be65f2234a2faecf98b6cc.
-- Engine: https://github.com/LostCityRS/Engine-TS branch 289 @ ddd01b3f32f0a04a18f05a468da962f57d0a1708.
+- Public API: https://github.com/rs2b2t/rs2b0t @ 2ced1337953a1c57fe306d1f531ad6b4941c530c.
+- Game data: https://github.com/LostCityRS/Content branch 289 @ a922d4220611f13384058fed2843c512cd06cca1.
+- Engine: https://github.com/LostCityRS/Engine-TS branch 289 @ d27dc32057ef024149732132639e6db28ee86f2c.
 - Evidence boundary: API signatures and game records are source-verified from the pinned public revisions. They are not tested against the live rs2b2t server. Upstream Lost City behaviour can differ from live behaviour.
 
 ## Generate scripts safely

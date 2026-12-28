@@ -11,7 +11,7 @@ One declared parameter: its type, default, and presentation.
 ## Declaration
 
 ```ts
-export interface SettingDef { type: SettingType; default: unknown; label?: string; min?: number; max?: number; step?: number; help?: string; options?: string[]; optionLabels?: Record<string, string>; selectionMode?: 'includeExclude'; optionStatuses?: () => Record<string, 'complete' | 'incomplete' | 'unknown'>; group?: string; showIf?: { key: string; anyOf: string[] }; color?: boolean; optionsFrom?: 'loadouts' | 'priceBook
+export interface SettingDef { type: SettingType; default: unknown; label?: string; min?: number; max?: number; step?: number; help?: string; options?: string[]; optionLabels?: Record<string, string>; selectionMode?: 'includeExclude'; optionStatuses?: () => Record<string, 'complete' | 'incomplete' | 'unknown'>; group?: string; showIf?: { key: string; anyOf: string[] }; color?: boolean; optionsFrom?: 'loadouts' | 'priceBooks'; csvTogg
 ```
 
 ## Fields and members
@@ -37,5 +37,5 @@ export interface SettingDef { type: SettingType; default: unknown; label?: strin
 
 ## Source
 
-- Declaration: [`packages/rs2b0t-api/index.d.ts`](https://github.com/rs2b2t/rs2b0t/blob/2fb49e8a2a6f40878d7d68e4567eab09fe24a640/packages/rs2b0t-api/index.d.ts)
-- Commit: `2fb49e8a2a6f40878d7d68e4567eab09fe24a640`
+- Declaration: [`packages/rs2b0t-api/index.d.ts`](https://github.com/rs2b2t/rs2b0t/blob/2ced1337953a1c57fe306d1f531ad6b4941c530c/packages/rs2b0t-api/index.d.ts)
+- Commit: `2ced1337953a1c57fe306d1f531ad6b4941c530c`

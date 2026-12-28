@@ -16,10 +16,10 @@ All game datasets use the same envelope:
     "source": {
       "repository": "https://github.com/LostCityRS/Content",
       "branch": "289",
-      "commit": "88f3a11a306f1ab5a6be65f2234a2faecf98b6cc",
+      "commit": "a922d4220611f13384058fed2843c512cd06cca1",
       "engineRepository": "https://github.com/LostCityRS/Engine-TS",
       "engineBranch": "289",
-      "engineCommit": "ddd01b3f32f0a04a18f05a468da962f57d0a1708"
+      "engineCommit": "d27dc32057ef024149732132639e6db28ee86f2c"
     },
     "evidence": { "source-verified": "...", "derived": "...", "unverified": "..." },
     "limitations": ["..."]

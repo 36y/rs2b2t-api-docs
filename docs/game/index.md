@@ -4,7 +4,7 @@ title: Game Database
 
 # Revision 289 game database
 
-This database is extracted from the public Lost City Content repository at revision **289** (17 January 2005), pinned at commit `88f3a11a306f1ab5a6be65f2234a2faecf98b6cc`. The engine used by the Lost City launcher for this revision is Engine-TS branch `289`, pinned at `ddd01b3f32f0a04a18f05a468da962f57d0a1708`.
+This database is extracted from the public Lost City Content repository at revision **289** (17 January 2005), pinned at commit `a922d4220611f13384058fed2843c512cd06cca1`. The engine used by the Lost City launcher for this revision is Engine-TS branch `289`, pinned at `d27dc32057ef024149732132639e6db28ee86f2c`.
 
 Everything here is **upstream-derived**. It is not a dump of the live rs2b2t server, and upstream data can differ from the live world. See [provenance and accuracy](/contributing/provenance).
 

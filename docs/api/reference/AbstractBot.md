@@ -4,7 +4,7 @@ title: AbstractBot
 
 # AbstractBot
 
-<div class="api-meta"><span class="api-pill">Public external API</span><span class="api-pill">class</span><span class="api-pill">17 members</span></div>
+<div class="api-meta"><span class="api-pill">Public external API</span><span class="api-pill">class</span><span class="api-pill">18 members</span></div>
 
 Base class for every bot. Usually extended via `LoopingBot`, `TaskBot`, or
 `TreeBot`.
@@ -30,6 +30,7 @@ class AbstractBot
 | `onPause` | `onPause?(): void;` |  |
 | `onResume` | `onResume?(): void;` |  |
 | `stallDetails` | `stallDetails?(): string;` |  |
+| `failureEvidence` | `failureEvidence?(): Record<string, unknown>;` |  |
 | `onPaint` | `onPaint?(ctx: CanvasRenderingContext2D): void;` | Draw on the overlay canvas; called every client redraw while running. |
 | `recoveryAnchor` | `recoveryAnchor?(): Tile \| null;` | Return the tile recovery should walk back to. Implement this when the script has a working location. |
 | `grindTargets` | `grindTargets(): string[];` | NPCs the bot fights intentionally; the random-event guard ignores them. |
@@ -50,6 +51,6 @@ class AbstractBot
 
 ## Source
 
-- Declaration: [`packages/rs2b0t-api/index.d.ts`](https://github.com/rs2b2t/rs2b0t/blob/2fb49e8a2a6f40878d7d68e4567eab09fe24a640/packages/rs2b0t-api/index.d.ts)
-- Commit: `2fb49e8a2a6f40878d7d68e4567eab09fe24a640`
+- Declaration: [`packages/rs2b0t-api/index.d.ts`](https://github.com/rs2b2t/rs2b0t/blob/2ced1337953a1c57fe306d1f531ad6b4941c530c/packages/rs2b0t-api/index.d.ts)
+- Commit: `2ced1337953a1c57fe306d1f531ad6b4941c530c`
 - ABI boundary: `src/bot/runtime/abi.ts`

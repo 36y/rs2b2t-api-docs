@@ -4,7 +4,7 @@ title: Generated member audit
 
 # Generated API member audit
 
-Generated from the pinned public upstream at `2fb49e8a2a6f40878d7d68e4567eab09fe24a640`.
+Generated from the pinned public upstream at `2ced1337953a1c57fe306d1f531ad6b4941c530c`.
 
 | Metric | Count |
 | --- | ---: |
@@ -12,7 +12,7 @@ Generated from the pinned public upstream at `2fb49e8a2a6f40878d7d68e4567eab09fe
 | declaredExports | 240 |
 | publicExports | 184 |
 | runtimeDrift | 0 |
-| documentedMembers | 269 |
+| documentedMembers | 270 |
 | abiInstalled | 195 |
 | abiOnly | 11 |
 | declaredButNotRuntime | 56 |
